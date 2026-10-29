@@ -1,0 +1,6 @@
+# Container images: too large for git; location set in config/pipeline.env
+*.sif
+*.sif.sha256
+*.tar
+   
+
