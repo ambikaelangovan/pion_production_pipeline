@@ -1,0 +1,11 @@
+name: pion-pipeline
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - uproot #(root lib)
+  - awkward #(uproot array lib)

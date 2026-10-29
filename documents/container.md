@@ -13,16 +13,18 @@ Python analysis uses a separate conda environment (`envs/`).
 
 ## Building the .sif
     mkdir -p logs
-    sbatch slurm/00_build_sif.slurm	# ~<minutes from sacct> min, <MaxRSS> peak memory
+    sbatch slurm/00_build_sif.slurm	# ~18 min, 8 GiB peak memory (job 573923)
 
 The job checks the tarball exists, builds to a temporary name, and writes
-`<sif>.sha256` on success. Set `FORCE=1` to rebuild.
+`<sif>.sha256` on success. Set `FORCE=1` to rebuild. Peak memory reached the
+full 8G request on the first build; see `documents/benchmarks.md`.
 
 
 ## Contents
 | Component | Version |
 |---|---|
-| Singularity (host) |singularity-ce version 4.1.2-1.el9 |
+| Singularity used to build the SIF (compute node bo33) | singularity-ce 4.4.2-1.el9 |
+| Singularity on the login node (`bora`) | singularity-ce 4.1.2-1.el9 |
 | Base OS | "Ubuntu 25.10" |
 | Geant4 | 11.4.2 |
 | ROOT | 6.38.00 |

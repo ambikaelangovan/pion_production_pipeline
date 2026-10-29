@@ -29,3 +29,76 @@ download data -> build environment -> simulate (SLURM array) -> analyze -> compa
 - `slurm/`: SLURM array-job submissions and configuration.
 - `logs/`: scheduler and workflow logs.
 - `results/`: simulation, analysis, comparison, and report products.
+
+## Download experimental data
+
+Bootstrap checksums only after independently reviewing the first downloads:
+
+```bash
+scripts/download_data.sh --record
+```
+
+Later runs verify every SHA-256 before extracting. Add `--force` to fetch the
+sources again. The tab-separated `config/data_sources.tsv` has exactly five
+columns per dataset; supported archive types are `tar.gz`, `gz`, and `none`.
+Each run writes a timestamped log under `logs/`.
+
+The first successful run creates `data/raw/checksums.sha256` from the configured
+archive files. Commit that manifest. Every later run invokes
+`sha256sum -c data/raw/checksums.sha256` and stops before extraction if a digest
+or expected manifest entry differs.
+
+## Parse publication tables
+
+Generate normalized experimental CSVs after downloading the raw sources:
+
+```bash
+python3 scripts/02_parse_data.py
+```
+
+The command writes four CSVs to `data/processed/`; their shared schema and units
+are documented in `data/processed/README.md`.
+
+## Analysis environment
+
+Python analysis runs in the `pion-pipeline` Conda environment. Create it from
+the pinned lock file so every package version matches:
+
+```bash
+module load miniforge3
+eval $(conda shell.bash hook)
+conda env create -f envs/environment.lock.yml
+conda activate pion-pipeline
+```
+
+`envs/environment.yml` lists only the direct dependencies (Python 3.11, numpy,
+pandas, scipy, matplotlib, uproot, awkward); `envs/environment.lock.yml` pins
+the full resolved set from conda-forge. After changing `environment.yml`,
+re-solve and regenerate the lock with
+`conda env export -n pion-pipeline --no-builds | grep -v '^prefix:' > envs/environment.lock.yml`.
+
+## Simulation container
+
+Geant4 simulations run inside a Singularity image built from the
+`g4numi-11.4.2.tar` docker archive. Image locations are set in
+`config/pipeline.env`; the images themselves are not stored in git.
+
+```bash
+sbatch slurm/00_build_sif.slurm          # builds the .sif and its .sha256; FORCE=1 to rebuild
+sbatch --output=logs/container_info_%j.out \
+    --wrap="bash scripts/00_container_info.sh"   # regenerates documents/container_versions.txt
+```
+
+Verify an existing image with `sha256sum -c <sif>.sha256`. Software versions,
+checksums, and `g4na49` usage are documented in `documents/container.md`.
+
+## HPC job benchmarks
+
+Every job script in `slurm/` sources `slurm/lib/benchmark_hook.sh`. When the job
+ends (any outcome), a small `bench_<jobid>` follow-up job appends its runtime,
+CPU, memory, disk I/O and node details from `sacct` to `documents/benchmarks.md`.
+Set `NO_BENCHMARK=1` at submission to skip this. To record a job manually:
+
+```bash
+scripts/record_benchmark.sh <jobid>          # FORCE=1 to record it again
+```
