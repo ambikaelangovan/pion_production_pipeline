@@ -28,3 +28,18 @@
 
 - Update `README.md` automatically when a change affects installation, environment setup, dependencies, configuration, commands, workflows, outputs, or user-visible behavior.
 - Keep README changes focused and accurate. Do not make unrelated documentation edits when no README update is warranted.
+
+## HPC job benchmarks
+
+- Update `documents/benchmarks.md` every time a job is run on an HPC system (batch, array, or interactive allocation), including failed or cancelled jobs.
+- Recording is automatic for job scripts that source `slurm/lib/benchmark_hook.sh`: it queues a small dependent job that runs `scripts/record_benchmark.sh <jobid>` after the job ends. Every new script in `slurm/` must source this hook right after `cd "${SLURM_SUBMIT_DIR}"`.
+- For jobs run without the hook (interactive allocations, ad-hoc `sbatch`), run `scripts/record_benchmark.sh <jobid>` yourself after the job ends.
+- After any job, complete its "Environment / notes" row by hand; the recorder cannot fill it in.
+- Record the details after the job finishes, using scheduler accounting (for example `sacct -j <jobid> --format=JobID,JobName,Partition,NodeList,AllocCPUS,ReqMem,MaxRSS,Elapsed,TotalCPU,State,ExitCode`) rather than estimates.
+- Each entry must include:
+  - Date, job ID, job name, and the script or command that was run.
+  - Cluster, partition, and node(s) used.
+  - Requested resources: CPUs, memory, GPUs (if any), and time limit.
+  - Actual usage: wall-clock time, CPU time, and peak memory (`MaxRSS`).
+  - Software environment: container image or Conda environment, and key module versions.
+  - Input size or dataset processed, final state and exit code, and any notes (bottlenecks, failures, or recommended resource changes for future runs).
