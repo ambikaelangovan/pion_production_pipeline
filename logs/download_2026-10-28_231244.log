@@ -1,0 +1,8 @@
+Using existing download: na49_pc_158gev_hep-ex-0606028.tar.gz
+Using existing download: na61shine_pc_31gev_1102.0983.tar.gz
+data/raw/na49_pc_158gev_hep-ex-0606028.tar.gz: OK
+data/raw/na61shine_pc_31gev_1102.0983.tar.gz: OK
+Unpacked data/raw/na49_pc_158gev_hep-ex-0606028.tar.gz into /sciclone/home/aelangovan/pion_production_pipeline/data/raw/extracted/na49_pc_158gev
+Unpacked data/raw/na61shine_pc_31gev_1102.0983.tar.gz into /sciclone/home/aelangovan/pion_production_pipeline/data/raw/extracted/na61shine_pc_31gev
+Sources recorded in /sciclone/home/aelangovan/pion_production_pipeline/data/raw/SOURCES.md
+Log written to /sciclone/home/aelangovan/pion_production_pipeline/logs/download_2026-10-28_231244.log

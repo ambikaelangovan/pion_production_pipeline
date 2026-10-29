@@ -1,0 +1,31 @@
+Downloading na49_pc_158gev
+
+     0K .......... .......... .......... .......... .......... 28% 6.36M 0s
+    50K .......... .......... .......... .......... .......... 57% 6.54M 0s
+   100K .......... .......... .......... .......... .......... 86% 31.2M 0s
+   150K .......... .......... ..                              100%  103M=0.02s2026-10-28 23:09:22 URL:https://arxiv.org/src/hep-ex/0606028 [177045/177045] -> "/sciclone/home/aelangovan/pion_production_pipeline/data/raw/na49_pc_158gev_hep-ex-0606028.tar.gz.part" [1]
+Recorded SHA-256 for na49_pc_158gev_hep-ex-0606028.tar.gz after format validation
+Unpacked na49_pc_158gev_hep-ex-0606028.tar.gz into /sciclone/home/aelangovan/pion_production_pipeline/data/raw/extracted/na49_pc_158gev
+Downloading na61shine_pc_31gev
+
+     0K .......... .......... .......... .......... ..........  6% 6.17M 0s
+    50K .......... .......... .......... .......... .......... 12% 6.72M 0s
+   100K .......... .......... .......... .......... .......... 18% 28.7M 0s
+   150K .......... .......... .......... .......... .......... 24% 51.9M 0s
+   200K .......... .......... .......... .......... .......... 30% 9.99M 0s
+   250K .......... .......... .......... .......... .......... 36%  107M 0s
+   300K .......... .......... .......... .......... .......... 42% 49.2M 0s
+   350K .......... .......... .......... .......... .......... 48% 80.8M 0s
+   400K .......... .......... .......... .......... .......... 55% 51.8M 0s
+   450K .......... .......... .......... .......... .......... 61% 50.1M 0s
+   500K .......... .......... .......... .......... .......... 67% 14.1M 0s
+   550K .......... .......... .......... .......... .......... 73%  129M 0s
+   600K .......... .......... .......... .......... .......... 79%  372M 0s
+   650K .......... .......... .......... .......... .......... 85% 79.7M 0s
+   700K .......... .......... .......... .......... .......... 91%  126M 0s
+   750K .......... .......... .......... .......... .......... 97% 92.7M 0s
+   800K .......... .......                                    100%  268M=0.03s2026-10-28 23:09:23 URL:https://arxiv.org/src/1102.0983 [837383/837383] -> "/sciclone/home/aelangovan/pion_production_pipeline/data/raw/na61shine_pc_31gev_1102.0983.tar.gz.part" [1]
+Recorded SHA-256 for na61shine_pc_31gev_1102.0983.tar.gz after format validation
+Unpacked na61shine_pc_31gev_1102.0983.tar.gz into /sciclone/home/aelangovan/pion_production_pipeline/data/raw/extracted/na61shine_pc_31gev
+Sources recorded in /sciclone/home/aelangovan/pion_production_pipeline/data/raw/SOURCES.md
+Log written to /sciclone/home/aelangovan/pion_production_pipeline/logs/download_2026-10-28_230922.log

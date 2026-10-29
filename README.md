@@ -29,3 +29,32 @@ download data -> build environment -> simulate (SLURM array) -> analyze -> compa
 - `slurm/`: SLURM array-job submissions and configuration.
 - `logs/`: scheduler and workflow logs.
 - `results/`: simulation, analysis, comparison, and report products.
+
+## Download experimental data
+
+Bootstrap checksums only after independently reviewing the first downloads:
+
+```bash
+scripts/download_data.sh --record
+```
+
+Later runs verify every SHA-256 before extracting. Add `--force` to fetch the
+sources again. The tab-separated `config/data_sources.tsv` has exactly five
+columns per dataset; supported archive types are `tar.gz`, `gz`, and `none`.
+Each run writes a timestamped log under `logs/`.
+
+The first successful run creates `data/raw/checksums.sha256` from the configured
+archive files. Commit that manifest. Every later run invokes
+`sha256sum -c data/raw/checksums.sha256` and stops before extraction if a digest
+or expected manifest entry differs.
+
+## Parse publication tables
+
+Generate normalized experimental CSVs after downloading the raw sources:
+
+```bash
+python3 scripts/02_parse_data.py
+```
+
+The command writes four CSVs to `data/processed/`; their shared schema and units
+are documented in `data/processed/README.md`.
