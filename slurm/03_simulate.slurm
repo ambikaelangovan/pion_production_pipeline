@@ -1,0 +1,122 @@
+#!/bin/bash
+#SBATCH --job-name=sim_pC
+#SBATCH --array=0-2
+#SBATCH --time=00:30:00
+#SBATCH --mem=4G
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --output=logs/sim_%A_%a.out
+#SBATCH --error=logs/sim_%A_%a.err
+# =============================================================================
+# 03_simulate.slurm -- Stage 3: simulate p + C -> X with g4na49 (Geant4)
+#
+# One array task per beam energy. Task i runs ENERGIES[i] (default 31 120 158
+# GeV). Each task writes one ROOT file plus a small run-info file to SIM_DIR.
+#
+# Usage (from the repo root):
+#   mkdir -p logs
+#   sbatch slurm/03_simulate.slurm                          # 1000 protons/energy
+#   sbatch --export=ALL,N_PROTONS=10000 slurm/03_simulate.slurm
+#   sbatch --export=ALL,FORCE=1 slurm/03_simulate.slurm     # overwrite outputs
+#
+# The resource requests above are sized for the ~1k-proton test run. Update
+# them from `sacct` after benchmarking larger runs.
+# =============================================================================
+set -euo pipefail
+
+# --- setup --------------------------------------------------------------------
+cd "${SLURM_SUBMIT_DIR:?run this with sbatch from the repo root}"
+PROJECT_DIR="$(pwd)"
+source config/pipeline.env                 # provides SIF (and optional overrides)
+
+# Settings: each can be overridden in config/pipeline.env or with --export
+read -r -a ENERGIES <<< "${ENERGIES:-31 120 158}"   # GeV, one per array task
+N_PROTONS="${N_PROTONS:-1000}"             # beam protons per energy
+TARGET="${TARGET:-C}"                      # g4na49 predefined target (carbon)
+PARTICLE="${PARTICLE:-proton}"
+SEED_BASE="${SEED_BASE:-1000}"             # run ID = SEED_BASE + task index
+PHYSICS_LIST="${PHYSICS_LIST:-}"           # empty = g4na49 default (FTFP_BERT)
+SIM_DIR="${SIM_DIR:-data/sim}"             # relative to repo root
+FORCE="${FORCE:-0}"
+G4NA49_DIR="${G4NA49_DIR:-/opt/build/g4numi}"   # inside the image (documents/container.md)
+
+TASK="${SLURM_ARRAY_TASK_ID:?this script must be submitted as an array job}"
+(( TASK < ${#ENERGIES[@]} )) || {
+    echo "ERROR: array task ${TASK} has no energy (ENERGIES has ${#ENERGIES[@]} entries)" >&2
+    exit 1
+}
+E="${ENERGIES[$TASK]}"
+# Fixed (not job-ID based) so re-running the pipeline gives identical results.
+# NOTE: confirm in documents/container.md that -x controls the random seed.
+RUN_ID=$(( SEED_BASE + TASK ))
+
+TAG="p${E}GeV_${TARGET}_N${N_PROTONS}"
+OUT="${SIM_DIR}/${TAG}.root"
+PARTIAL="${TAG}.partial.root"              # g4na49 writes here; renamed on success
+INFO="${SIM_DIR}/${TAG}.runinfo.txt"
+
+mkdir -p "${SIM_DIR}"
+
+log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"; }
+
+log "task ${TASK}/${#ENERGIES[@]}: ${PARTICLE} on ${TARGET} at ${E} GeV, N=${N_PROTONS}, run ID ${RUN_ID}"
+log "job ${SLURM_ARRAY_JOB_ID:-?}_${TASK} on $(hostname)"
+
+# --- skip if already done (flow control) --------------------------------------
+if [[ -s "${OUT}" && "${FORCE}" != 1 ]]; then
+    log "SKIP: ${OUT} already exists (submit with FORCE=1 to overwrite)"
+    exit 0
+fi
+
+# --- checks -------------------------------------------------------------------
+command -v singularity >/dev/null || module load singularity   # match 00_build_sif.slurm
+[[ -f "${SIF}" ]] || { log "ERROR: image not found: ${SIF} (run slurm/00_build_sif.slurm)"; exit 1; }
+
+# --- build the g4na49 command -------------------------------------------------
+# Flags: see documents/container.md
+#   -t target  -p beam particle  -e energy [GeV]  -n events  -y no prompt
+#   -f output file name  -k output directory  -x run ID  -l physics list
+g4_args=( -t "${TARGET}" -p "${PARTICLE}" -e "${E}" -n "${N_PROTONS}" -y
+          -f "${PARTIAL}" -k "/work/${SIM_DIR}" -x "${RUN_ID}" )
+[[ -n "${PHYSICS_LIST}" ]] && g4_args+=( -l "${PHYSICS_LIST}" )
+
+log "command: g4na49 ${g4_args[*]}"
+rm -f "${SIM_DIR}/${PARTIAL}"
+
+# --- run ----------------------------------------------------------------------
+# --bind repo -> /work so the container can write into SIM_DIR
+# </dev/null: if g4na49 ever asks a question anyway, it fails instead of hanging
+start=$(date +%s)
+# Inside the container: add g4na49's library folder to LD_LIBRARY_PATH, then
+# run it. $0 = G4NA49_DIR, "$@" = the g4na49 arguments (passed safely, no quoting issues).
+singularity exec --bind "${PROJECT_DIR}:/work" --pwd /work "${SIF}" \
+    bash -c 'export LD_LIBRARY_PATH="$0:${LD_LIBRARY_PATH:-}"; exec "$0/g4na49" "$@"' \
+    "${G4NA49_DIR}" "${g4_args[@]}" < /dev/null
+elapsed=$(( $(date +%s) - start ))
+
+# --- check the output and finish -----------------------------------------------
+[[ -s "${SIM_DIR}/${PARTIAL}" ]] || {
+    log "ERROR: g4na49 finished but ${SIM_DIR}/${PARTIAL} is missing or empty"
+    exit 1
+}
+mv "${SIM_DIR}/${PARTIAL}" "${OUT}"
+
+# small provenance file next to the output, read by later stages
+cat > "${INFO}" <<EOF
+energy_GeV=${E}
+n_protons=${N_PROTONS}
+target=${TARGET}
+particle=${PARTICLE}
+run_id=${RUN_ID}
+physics_list=${PHYSICS_LIST:-default}
+sif=${SIF}
+job=${SLURM_ARRAY_JOB_ID:-?}_${TASK}
+host=$(hostname)
+date=$(date '+%Y-%m-%d %H:%M:%S')
+elapsed_s=${elapsed}
+output=${OUT}
+output_bytes=$(stat -c %s "${OUT}")
+EOF
+
+log "done in ${elapsed}s -> ${OUT} ($(du -h "${OUT}" | cut -f1))"

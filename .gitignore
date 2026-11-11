@@ -12,3 +12,4 @@ data/raw/*
 # Logs
 logs/*
 !logs/.gitkeep
+data/sim/*

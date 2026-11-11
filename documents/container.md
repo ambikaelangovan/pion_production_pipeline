@@ -49,7 +49,7 @@ every secondary particle.
 | `-l` | Geant4 physics list|not set (default `FTFP_BERT`) |
 | `-y` | interactive y/n checking configuration | always set |
 | `-f` | output ROOT file name | `p<E>_C_N<N>.root` |
-| `-k` | Directory to write the output file into (verify) | `data/sim/` |
+| `-k` | Directory to write the output file into | `data/sim/` |
 | `-x` | Run number / ID, recorded in the output | (default=1) |
 
 
