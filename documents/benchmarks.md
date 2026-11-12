@@ -58,3 +58,57 @@ Slurm accounting (`sacct`, `scontrol`). Fill in the "Environment / notes" row by
 | State / exit code | COMPLETED / 0:0 |
 | Logs | `logs/*_574003.out`, `logs/*_574003.err` |
 | Environment / notes | `g4numi_11.4.2.sif` via singularity-ce 4.4.2-1.el9 on the node; no Conda env. Hashes the 2.7 GiB tarball and the 2.2 GiB SIF, then runs `geant4-config`/`root-config` inside the image to regenerate `documents/container_versions.txt`. Disk I/O shows 0 because sacct does not count reads from `/sciclone/pscr`. 1 CPU and 1G are plenty; the runtime is mostly the two SHA-256 passes. |
+
+## 574006_0 — sim_pC (2026-10-29)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `unknown` |
+| Cluster / partition / node(s) | bora / batch / bo14 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:08 (0% of limit) |
+| CPU time | 00:03.981 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 24 MiB (1% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-10-29T13:39:36 / 2026-10-29T13:39:36 / 2026-10-29T13:39:44 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_574006_0.out`, `logs/*_574006_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (`/sciclone/pscr/aelangovan/pion-pipeline/container/`; Geant4 11.4.2, ROOT 6.38.00), `g4na49` with default physics list (FTFP_BERT). Array task 0 of 3 (energies 31/120/158 GeV): 31 GeV proton on C, N_PROTONS=1000, run ID 1000; output `data/sim/p31GeV_C_N1000.root` (30568 bytes), g4na49 time 7 s (from `.runinfo.txt`). Ran before `slurm/03_simulate.slurm` sourced the benchmark hook (and before the script was committed, so commit unknown); recorded retroactively on 2026-11-11 by task ID. Resources: ~7 s per task against a 30 min / 4G request (peak RSS under 0.1 GiB), so the request is far larger than this 1k-proton test needs; reduce `--time`/`--mem` in `slurm/03_simulate.slurm` after the Week 11 scaling runs. |
+
+## 574006_1 — sim_pC (2026-10-29)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `unknown` |
+| Cluster / partition / node(s) | bora / batch / bo14 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:07 (0% of limit) |
+| CPU time | 00:03.993 (57% CPU efficiency) |
+| Peak memory (MaxRSS) | 23 MiB (1% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-10-29T13:39:36 / 2026-10-29T13:39:37 / 2026-10-29T13:39:44 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_574006_1.out`, `logs/*_574006_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (`/sciclone/pscr/aelangovan/pion-pipeline/container/`; Geant4 11.4.2, ROOT 6.38.00), `g4na49` with default physics list (FTFP_BERT). Array task 1 of 3 (energies 31/120/158 GeV): 120 GeV proton on C, N_PROTONS=1000, run ID 1001; output `data/sim/p120GeV_C_N1000.root` (31804 bytes), g4na49 time 7 s (from `.runinfo.txt`). Ran before `slurm/03_simulate.slurm` sourced the benchmark hook (and before the script was committed, so commit unknown); recorded retroactively on 2026-11-11 by task ID. Resources: ~7 s per task against a 30 min / 4G request (peak RSS under 0.1 GiB), so the request is far larger than this 1k-proton test needs; reduce `--time`/`--mem` in `slurm/03_simulate.slurm` after the Week 11 scaling runs. |
+
+## 574006_2 — sim_pC (2026-10-29)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `unknown` |
+| Cluster / partition / node(s) | bora / batch / bo14 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:07 (0% of limit) |
+| CPU time | 00:04.022 (57% CPU efficiency) |
+| Peak memory (MaxRSS) | 89 MiB (2% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-10-29T13:39:36 / 2026-10-29T13:39:37 / 2026-10-29T13:39:44 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_574006_2.out`, `logs/*_574006_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (`/sciclone/pscr/aelangovan/pion-pipeline/container/`; Geant4 11.4.2, ROOT 6.38.00), `g4na49` with default physics list (FTFP_BERT). Array task 2 of 3 (energies 31/120/158 GeV): 158 GeV proton on C, N_PROTONS=1000, run ID 1002; output `data/sim/p158GeV_C_N1000.root` (32069 bytes), g4na49 time 7 s (from `.runinfo.txt`). Ran before `slurm/03_simulate.slurm` sourced the benchmark hook (and before the script was committed, so commit unknown); recorded retroactively on 2026-11-11 by task ID. Resources: ~7 s per task against a 30 min / 4G request (peak RSS under 0.1 GiB), so the request is far larger than this 1k-proton test needs; reduce `--time`/`--mem` in `slurm/03_simulate.slurm` after the Week 11 scaling runs. |
