@@ -94,9 +94,21 @@ checksums, and `g4na49` usage are documented in `documents/container.md`.
 
 ## HPC job benchmarks
 
+Every job script in `slurm/` requests `#SBATCH --partition=batch`; without it the
+cluster may place a job on any partition, so timings would not be comparable.
+To use another partition, set `SBATCH_PARTITION` in `config/pipeline.env` and
+export it in the submitting shell (sbatch gives it priority over `#SBATCH`), or
+pass `--partition` on the command line:
+
+```bash
+set -a; source config/pipeline.env; set +a
+sbatch slurm/03_simulate.slurm
+```
+
 Every job script in `slurm/` sources `slurm/lib/benchmark_hook.sh`. When the job
 ends (any outcome), a small `bench_<jobid>` follow-up job appends its runtime,
 CPU, memory, disk I/O and node details from `sacct` to `documents/benchmarks.md`.
+The recorder job runs on the same partition as the job it records.
 Array jobs get one entry per task, headed `<array>_<task>` (for example
 `574006_1`) to match the `logs/` file names. Set `NO_BENCHMARK=1` at submission
 to skip this. To record a job manually:

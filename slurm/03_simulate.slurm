@@ -1,5 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=sim_pC
+#SBATCH --partition=batch     # override: SBATCH_PARTITION in config/pipeline.env (see README)
 #SBATCH --array=0-2
 #SBATCH --time=00:30:00
 #SBATCH --mem=4G

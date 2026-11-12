@@ -1,6 +1,7 @@
 #!/bin/bash
 
 #SBATCH --job-name=build_sif
+#SBATCH --partition=batch     # override: SBATCH_PARTITION in config/pipeline.env (see README)
 #SBATCH --time=01:00:00
 #SBATCH --mem=8G
 #SBATCH --cpus-per-task=2

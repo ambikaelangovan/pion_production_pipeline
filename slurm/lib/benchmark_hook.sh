@@ -5,6 +5,7 @@
 # including failure, timeout or cancellation) and appends its sacct figures to
 # documents/benchmarks.md via scripts/record_benchmark.sh.
 # Set NO_BENCHMARK=1 at submission to skip recording.
+# The recorder runs on the same partition as the job it records.
 
 if [[ -n "${SLURM_JOB_ID:-}" && "${NO_BENCHMARK:-0}" != 1 ]]; then
     _bench_commit="$(git -C "${SLURM_SUBMIT_DIR}" rev-parse --short HEAD 2>/dev/null || echo unknown)"
@@ -21,6 +22,7 @@ if [[ -n "${SLURM_JOB_ID:-}" && "${NO_BENCHMARK:-0}" != 1 ]]; then
     sbatch --quiet --parsable \
         --dependency="afterany:${SLURM_JOB_ID}" \
         --job-name="bench_${SLURM_JOB_ID}" \
+        --partition="${SLURM_JOB_PARTITION:-batch}" \
         --time=00:05:00 --mem=256M --cpus-per-task=1 \
         --chdir="${SLURM_SUBMIT_DIR}" \
         --output="logs/bench_%j.out" --error="logs/bench_%j.out" \
