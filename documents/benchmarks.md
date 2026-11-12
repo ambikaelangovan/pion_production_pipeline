@@ -346,3 +346,273 @@ Slurm accounting (`sacct`, `scontrol`). Fill in the "Environment / notes" row by
 | State / exit code | COMPLETED / 0:0 |
 | Logs | `logs/*_625386.out`, `logs/*_625386.err` |
 | Environment / notes | Probe via `srun`: same run as 625385 with `memory.stat` sampled every 0.2 s (19 samples). Peak 462.7 MiB; max anon 85.6 MiB, max file (page cache) 363.1 MiB. So the cgroup peak is mostly page cache from the image. |
+
+## 625389 — inspect_sim (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun -p batch -c 1 --mem=2G -t 00:15:00 -J inspect_sim bash logs/inspect_sim/run.sh` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `0987ff4` |
+| Cluster / partition / node(s) | bora / batch / bo18 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:11 (1% of limit) |
+| CPU time | 00:01.278 (9% CPU efficiency) |
+| Peak memory (MaxRSS) | 51 MiB (2% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T09:55:24 / 2026-11-12T09:55:24 / 2026-11-12T09:55:35 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_625389.out`, `logs/*_625389.err` |
+| Environment / notes | Conda env `pion-pipeline` (miniforge3, `which python` checked; uproot from `envs/environment.lock.yml`) + `g4numi_11.4.2.sif` for the source copy. Interactive `srun` from the login shell (no hook). Input `data/sim/p158GeV_C_N1000.root` (14 `hAinfo` entries). FAILED: my inspection script called `min()` on the string branches of `setup` (numpy `_UFuncNoLoopError`); the `hAinfo` dump had already printed. Fixed and rerun as 625390. Output in `logs/inspect_sim/out.txt` (not the default log names above). |
+
+## 625390 — inspect_sim (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun -p batch -c 1 --mem=2G -t 00:15:00 -J inspect_sim bash logs/inspect_sim/run.sh` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `0987ff4` |
+| Cluster / partition / node(s) | bora / batch / bo18 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:01.411 (25% CPU efficiency) |
+| Peak memory (MaxRSS) | 2 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T09:55:43 / 2026-11-12T09:55:43 / 2026-11-12T09:55:47 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625390.out`, `logs/*_625390.err` |
+| Environment / notes | Rerun of 625389 with the string fix. Same env/image. Dumped every branch of `hAinfo` and `setup` in `data/sim/p158GeV_C_N1000.root`, then `singularity exec ... cp -r /opt/src/g4numi` to `logs/inspect_sim/g4numi_src/` (166 files). Output in `logs/inspect_sim/out2.txt`. Results in `documents/sim_output.md`. MaxRSS 2 MiB is below sacct's sampling resolution for a 4 s job; 1 CPU / 2G / 15 min is far more than needed. |
+
+## 625391 — inspect_xf (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun -p batch -c 1 --mem=2G -t 00:15:00 -J inspect_xf bash logs/inspect_sim/run2.sh` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `0987ff4` |
+| Cluster / partition / node(s) | bora / batch / bo18 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:01.347 (33% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T09:56:52 / 2026-11-12T09:56:52 / 2026-11-12T09:56:55 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625391.out`, `logs/*_625391.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Recomputed x_F and p_T from the stored 4-momenta in all three `data/sim/p{31,120,158}GeV_C_N1000.root` and compared with the stored `xf`/`pt` branches (see `documents/sim_output.md`). Output in `logs/inspect_sim/out3.txt`. 3 s wall time; MaxRSS 1 MiB is below sacct's sampling resolution. |
+
+## 625462_2 — sim_pC (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --export=ALL,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `0987ff4+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo44 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:05 (0% of limit) |
+| CPU time | 00:03.876 (80% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T10:13:23 / 2026-11-12T10:13:24 / 2026-11-12T10:13:29 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625462_2.out`, `logs/*_625462_2.err` |
+| Environment / notes | `g4numi_11.4.2.sif`, default physics list (FTFP_BERT), N_PROTONS=1000, FORCE=1. First run with momentum → kinetic-energy conversion: p = 158 GeV/c passed as `-e` T (see `.runinfo.txt`), run ID 1002. Replaced `data/sim/p158GeV_C_N1000.root`; beam momentum verified in job 625474. Submitted with a clean environment (no `VIRTUAL_ENV`). |
+
+## 625462_1 — sim_pC (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --export=ALL,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `0987ff4+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo44 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:05 (0% of limit) |
+| CPU time | 00:03.901 (80% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T10:13:23 / 2026-11-12T10:13:24 / 2026-11-12T10:13:29 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625462_1.out`, `logs/*_625462_1.err` |
+| Environment / notes | `g4numi_11.4.2.sif`, default physics list (FTFP_BERT), N_PROTONS=1000, FORCE=1. First run with momentum → kinetic-energy conversion: p = 120 GeV/c passed as `-e` T (see `.runinfo.txt`), run ID 1001. Replaced `data/sim/p120GeV_C_N1000.root`; beam momentum verified in job 625474. Submitted with a clean environment (no `VIRTUAL_ENV`). |
+
+## 625462_0 — sim_pC (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --export=ALL,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `0987ff4+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo44 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:06 (0% of limit) |
+| CPU time | 00:03.876 (67% CPU efficiency) |
+| Peak memory (MaxRSS) | 5 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T10:13:23 / 2026-11-12T10:13:23 / 2026-11-12T10:13:29 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625462_0.out`, `logs/*_625462_0.err` |
+| Environment / notes | `g4numi_11.4.2.sif`, default physics list (FTFP_BERT), N_PROTONS=1000, FORCE=1. First run with momentum → kinetic-energy conversion: p = 31 GeV/c passed as `-e` T (see `.runinfo.txt`), run ID 1000. Replaced `data/sim/p31GeV_C_N1000.root`; beam momentum verified in job 625474. Submitted with a clean environment (no `VIRTUAL_ENV`). |
+
+## 625457 — seed_src (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun -p batch -c 1 --mem=2G -t 00:15:00 -J seed_src bash logs/seedcheck/find.sh` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `0987ff4` |
+| Cluster / partition / node(s) | bora / batch / bo44 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.511 (25% CPU efficiency) |
+| Peak memory (MaxRSS) | 142 MiB (7% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T10:11:11 / 2026-11-12T10:11:11 / 2026-11-12T10:11:15 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625457.out`, `logs/*_625457.err` |
+| Environment / notes | Interactive `srun` (no hook); image `g4numi_11.4.2.sif`. Searched the image for Geant4 sources (`G4RunMessenger.cc`); none installed, only `/opt/geant4-install` headers and libraries. Script `logs/seedcheck/find.sh`. |
+
+## 625458 — seed_tc (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun -p batch -c 1 --mem=2G -t 00:15:00 -J seed_tc bash logs/seedcheck/tc.sh` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `0987ff4` |
+| Cluster / partition / node(s) | bora / batch / bo44 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:01 (0% of limit) |
+| CPU time | 00:00.438 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 2 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T10:11:33 / 2026-11-12T10:11:33 / 2026-11-12T10:11:34 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625458.out`, `logs/*_625458.err` |
+| Environment / notes | Interactive `srun` (no hook); image `g4numi_11.4.2.sif`. Checked for a compiler: `/usr/bin/g++`, `cmake`, `geant4-config` present. Script `logs/seedcheck/tc.sh`. |
+
+## 625459 — seed_test (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun -p batch -c 1 --mem=4G -t 00:15:00 -J seed_test bash logs/seedcheck/build_run.sh` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `0987ff4` |
+| Cluster / partition / node(s) | bora / batch / bo44 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:02.372 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 2 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T10:11:49 / 2026-11-12T10:11:49 / 2026-11-12T10:11:53 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625459.out`, `logs/*_625459.err` |
+| Environment / notes | Interactive `srun` (no hook); image `g4numi_11.4.2.sif`. Compiled `logs/seedcheck/seedtest.cc` against Geant4 11.4.2 and applied `/random/setSeeds` with decimal first values: accepted (rc=0), integer part kept (`30.075902`≡`30`, `157.9`≡`157`). So nominal momenta 31/120/158 GeV/c get first seeds 30/119/157. |
+
+## 625460 — seed_check2 (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun -p batch -c 1 --mem=2G -t 00:15:00 -J seed_check2 bash logs/seedcheck/repro.sh` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `0987ff4` |
+| Cluster / partition / node(s) | bora / batch / bo44 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:02.205 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T10:12:21 / 2026-11-12T10:12:21 / 2026-11-12T10:12:25 (queue wait 0 s) |
+| State / exit code | FAILED / 6:0 |
+| Logs | `logs/*_625460.out`, `logs/*_625460.err` |
+| Environment / notes | Interactive `srun` (no hook); image `g4numi_11.4.2.sif` + Conda `pion-pipeline`. FAILED (exit 134): bug in my test script, `bash -c` took `-t` as `$0` so g4na49 got malformed arguments and aborted. Fixed and rerun as 625461. |
+
+## 625461 — seed_check2 (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun -p batch -c 1 --mem=2G -t 00:15:00 -J seed_check2 bash logs/seedcheck/repro.sh` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `0987ff4` |
+| Cluster / partition / node(s) | bora / batch / bo44 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:19 (2% of limit) |
+| CPU time | 00:14.446 (74% CPU efficiency) |
+| Peak memory (MaxRSS) | 91 MiB (4% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T10:12:33 / 2026-11-12T10:12:33 / 2026-11-12T10:12:52 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625461.out`, `logs/*_625461.err` |
+| Environment / notes | Interactive `srun` (no hook); image `g4numi_11.4.2.sif` + Conda `pion-pipeline` (checked). Same-seed check at T = 30.075902 GeV (31 GeV/c), N=200, node-local `/tmp`: `-x 5000` twice identical (3 entries), `-x 5001` different (5); no refused commands. Also printed G4Proton mass 938.272013 MeV. Output `logs/seedcheck/repro_out.txt`. |
+
+## 625474 — p_check (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun -p batch -c 1 --mem=2G -t 00:15:00 -J p_check bash logs/seedcheck/pcheck.sh` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `0987ff4` |
+| Cluster / partition / node(s) | bora / batch / bo44 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:01.261 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T10:15:46 / 2026-11-12T10:15:46 / 2026-11-12T10:15:48 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625474.out`, `logs/*_625474.err` |
+| Environment / notes | Interactive `srun`, Conda `pion-pipeline` (checked). Read the 625462 outputs: `setup.energy` (T) gives p_beam = 31.000000/120.000000/158.000000 GeV/c; per-event Σp_z of secondaries 30.995–31.000, 119.44–120.00, 157.998–158.001 GeV/c (one 120 GeV event lacks 0.56 GeV/c). Max npart 42/42/53. Output `logs/seedcheck/pcheck_out.txt`. |
+
+## 625489 — analyze (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `0987ff4+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo44 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:09 (1% of limit) |
+| CPU time | 00:01.533 (22% CPU efficiency) |
+| Peak memory (MaxRSS) | 40 MiB (2% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T10:25:29 / 2026-11-12T10:25:29 / 2026-11-12T10:25:38 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_625489.out`, `logs/*_625489.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked in the script). `sbatch slurm/04_analyze.slurm`, first runs of `scripts/04_analyze.py` on the job-625462 N=1000 files. FAILED (exit 1) in the NA49 edge step, a bug in my script: after snapping, the shared box's lower edge is exactly p_T = 0.05, and the strict `lo < c` test put the excluded centre (0.25, 0.05) in no box. Changed to half-open `[lo, hi)` and resubmitted as 625492. |
+
+## 625492 — analyze (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `0987ff4+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo44 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:01.636 (67% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T10:25:57 / 2026-11-12T10:25:57 / 2026-11-12T10:26:00 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_625492.out`, `logs/*_625492.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked in the script). `sbatch slurm/04_analyze.slurm`, first runs of `scripts/04_analyze.py` on the job-625462 N=1000 files. FAILED (exit 1) on a real check: in `bin_scheme.eps` the x_F = 0.125 boxes (0.1125–0.1375) and x_F = 0.15 boxes (0.13–0.17) overlap by 0.0075 in x_F at p_T 0.35–0.45, 0.45–0.55, 0.55–0.65 GeV/c (17 PostScript units, well above the 1-unit resolution). Waiting for the user's decision; no outputs written beyond the check. 3 s wall time; 2G / 15 min ample. |
+
+## 625494 — analyze (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `0987ff4+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo44 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:06 (1% of limit) |
+| CPU time | 00:04.659 (83% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T10:30:17 / 2026-11-12T10:30:17 / 2026-11-12T10:30:23 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625494.out`, `logs/*_625494.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked in the script). `sbatch slurm/04_analyze.slurm` on the job-625462 N=1000 files, after the standing NA49 edge rule was added. COMPLETED: 264 NA49 bins placed (6 overlapping, kept), 6 excluded; 10 CSVs in `results/hist/`. f_QE 0.06/0.08/0.07 at 31/120/158 GeV/c; σ_G4,prod 272/192/208 mb. 6 s wall time; 2G / 15 min is ample at this N. |
