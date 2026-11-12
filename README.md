@@ -92,12 +92,13 @@ sbatch --output=logs/container_info_%j.out \
 Verify an existing image with `sha256sum -c <sif>.sha256`. Software versions,
 checksums, and `g4na49` usage are documented in `documents/container.md`.
 
-## Simulate and analyze
+## Simulate, analyze and compare
 
 ```bash
 sbatch slurm/03_simulate.slurm      # p = 31, 120, 158 GeV/c (ENERGIES are beam momenta)
 sbatch slurm/04_analyze.slurm       # reads data/sim/p<p>GeV_C_N<N>.root, writes results/hist/
 sbatch --export=ALL,N_PROTONS=100000 slurm/04_analyze.slurm   # analyse a larger run
+sbatch slurm/05_compare.slurm       # figures in results/figures/, agreement table in results/benchmarks/
 ```
 
 `03_simulate.slurm` converts each momentum to the kinetic energy that g4na49's
@@ -109,6 +110,16 @@ sbatch --export=ALL,N_PROTONS=100000 slurm/04_analyze.slurm   # analyse a larger
 - the NA49 bin edges read from the paper's binning figure;
 - `summary.csv` (event counts, quasi-elastic fraction, Geant4 production cross
   section).
+
+`05_compare.slurm` runs `scripts/05_compare.py`, which overlays the simulation on
+the data and writes:
+- NA49 at 158 GeV/c in x_F slices and NA61 at 31 GeV/c in θ slices, each with
+  sim/data ratio panels;
+- the 120 GeV/c Geant4 prediction on both grids, with absolute normalisation;
+- `results/benchmarks/accuracy_test_N<N>.csv`: χ²/ndf, the mean and all-bins
+  sim/data ratios, and bins used and skipped.
+
+While N is small, the figures are labelled as a functional test.
 
 The output tree is described in `documents/sim_output.md`, and the method and
 the column definitions in `documents/analysis_plan.md`.
