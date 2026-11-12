@@ -616,3 +616,75 @@ Slurm accounting (`sacct`, `scontrol`). Fill in the "Environment / notes" row by
 | State / exit code | COMPLETED / 0:0 |
 | Logs | `logs/*_625494.out`, `logs/*_625494.err` |
 | Environment / notes | Conda env `pion-pipeline` (checked in the script). `sbatch slurm/04_analyze.slurm` on the job-625462 N=1000 files, after the standing NA49 edge rule was added. COMPLETED: 264 NA49 bins placed (6 overlapping, kept), 6 excluded; 10 CSVs in `results/hist/`. f_QE 0.06/0.08/0.07 at 31/120/158 GeV/c; σ_G4,prod 272/192/208 mb. 6 s wall time; 2G / 15 min is ample at this N. |
+
+## 625520 — compare (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `6795f10` |
+| Cluster / partition / node(s) | bora / batch / bo44 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:32 (4% of limit) |
+| CPU time | 00:23.857 (75% CPU efficiency) |
+| Peak memory (MaxRSS) | 231 MiB (11% of request) |
+| Disk read / write (max step) | 88 MiB / 2 MiB |
+| Submitted / started / ended | 2026-11-12T10:43:54 / 2026-11-12T10:43:54 / 2026-11-12T10:44:26 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625520.out`, `logs/*_625520.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked; matplotlib Agg). `sbatch slurm/05_compare.slurm` on the job-625494 histograms (N=1000): 8 figures (PNG+PDF) in `results/figures/`, `results/benchmarks/accuracy_test_N1000.csv`. ~30 s, mostly matplotlib import and PDF output; 2G / 15 min is ample. First run: completed, but the ratio panels (linear 0–2.5) hid most points and the top margin was too large. Superseded by 625531. |
+
+## 625524 — compare (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `6795f10+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo34 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:32 (4% of limit) |
+| CPU time | 00:28.179 (88% CPU efficiency) |
+| Peak memory (MaxRSS) | 365 MiB (18% of request) |
+| Disk read / write (max step) | 89 MiB / 2 MiB |
+| Submitted / started / ended | 2026-11-12T10:45:33 / 2026-11-12T10:45:33 / 2026-11-12T10:46:05 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625524.out`, `logs/*_625524.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked; matplotlib Agg). `sbatch slurm/05_compare.slurm` on the job-625494 histograms (N=1000): 8 figures (PNG+PDF) in `results/figures/`, `results/benchmarks/accuracy_test_N1000.csv`. ~30 s, mostly matplotlib import and PDF output; 2G / 15 min is ample. Log-scale ratio axis, figure legend, trimmed margins, and `integrated_ratio` added to the accuracy CSV. Ratio-panel x labels were hidden by the next row. Superseded. |
+
+## 625528 — compare (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `6795f10+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo21 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:45 (5% of limit) |
+| CPU time | 00:28.431 (62% CPU efficiency) |
+| Peak memory (MaxRSS) | 366 MiB (18% of request) |
+| Disk read / write (max step) | 88 MiB / 1 MiB |
+| Submitted / started / ended | 2026-11-12T10:46:25 / 2026-11-12T10:46:25 / 2026-11-12T10:47:10 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625528.out`, `logs/*_625528.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked; matplotlib Agg). `sbatch slurm/05_compare.slurm` on the job-625494 histograms (N=1000): 8 figures (PNG+PDF) in `results/figures/`, `results/benchmarks/accuracy_test_N1000.csv`. ~30 s, mostly matplotlib import and PDF output; 2G / 15 min is ample. Nested grids so each data/ratio pair has its own x axis. NA61 legend still listed NA49-only entries. Superseded. |
+
+## 625531 — compare (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `6795f10+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo21 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:31 (3% of limit) |
+| CPU time | 00:28.470 (90% CPU efficiency) |
+| Peak memory (MaxRSS) | 4 MiB (0% of request) |
+| Disk read / write (max step) | 89 MiB / 2 MiB |
+| Submitted / started / ended | 2026-11-12T10:47:24 / 2026-11-12T10:47:24 / 2026-11-12T10:47:55 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625531.out`, `logs/*_625531.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked; matplotlib Agg). `sbatch slurm/05_compare.slurm` on the job-625494 histograms (N=1000): 8 figures (PNG+PDF) in `results/figures/`, `results/benchmarks/accuracy_test_N1000.csv`. ~30 s, mostly matplotlib import and PDF output; 2G / 15 min is ample. Final run for this commit: dataset-specific legends. Agreement (functional test only): χ²/ndf 0.64/0.74 (158 π+/π−), 0.84/0.91 (31 π+/π−); all-bins sim/data 0.98±0.15, 1.12±0.18, 1.18±0.23, 1.37±0.26. |
