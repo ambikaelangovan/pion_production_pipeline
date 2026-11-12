@@ -112,3 +112,39 @@ Slurm accounting (`sacct`, `scontrol`). Fill in the "Environment / notes" row by
 | State / exit code | COMPLETED / 0:0 |
 | Logs | `logs/*_574006_2.out`, `logs/*_574006_2.err` |
 | Environment / notes | Singularity image `g4numi_11.4.2.sif` (`/sciclone/pscr/aelangovan/pion-pipeline/container/`; Geant4 11.4.2, ROOT 6.38.00), `g4na49` with default physics list (FTFP_BERT). Array task 2 of 3 (energies 31/120/158 GeV): 158 GeV proton on C, N_PROTONS=1000, run ID 1002; output `data/sim/p158GeV_C_N1000.root` (32069 bytes), g4na49 time 7 s (from `.runinfo.txt`). Ran before `slurm/03_simulate.slurm` sourced the benchmark hook (and before the script was committed, so commit unknown); recorded retroactively on 2026-11-11 by task ID. Resources: ~7 s per task against a 30 min / 4G request (peak RSS under 0.1 GiB), so the request is far larger than this 1k-proton test needs; reduce `--time`/`--mem` in `slurm/03_simulate.slurm` after the Week 11 scaling runs. |
+
+## 622111 — tree_check (2026-11-11)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun --job-name=tree_check --partition=batch --ntasks=1 --cpus-per-task=1 --mem=2G --time=00:15:00 bash -s` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `8feab52` |
+| Cluster / partition / node(s) | bora / batch / bo06 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:01.605 (40% CPU efficiency) |
+| Peak memory (MaxRSS) | 88 MiB (4% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-11T19:21:08 / 2026-11-11T19:41:08 / 2026-11-11T19:41:13 (queue wait 1200 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_622111.out`, `logs/*_622111.err` |
+| Environment / notes | Conda env `pion-pipeline` (uproot 5.7.7), run via `srun ... bash -s` from the login node. Read the three 574006 outputs `data/sim/p{31,120,158}GeV_C_N1000.root` (~31 KB each): each has TTree `hAinfo` (21 / 13 / 14 entries at 31 / 120 / 158 GeV; branches npart, pdg, x, p, xf, pt, ff) and `setup` (1 entry). Few entries for 1000 protons, as expected for a thin target; larger N is needed for usable statistics. 2G / 15 min is ample. |
+
+## 622123 — seed_check (2026-11-11)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun --job-name=seed_check --partition=batch --ntasks=1 --cpus-per-task=1 --mem=2G --time=00:15:00 bash -s` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `8feab52` |
+| Cluster / partition / node(s) | bora / batch / bo06 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:18 (2% of limit) |
+| CPU time | 00:13.364 (72% CPU efficiency) |
+| Peak memory (MaxRSS) | 76 MiB (4% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-11T19:31:28 / 2026-11-11T19:41:08 / 2026-11-11T19:41:26 (queue wait 580 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_622123.out`, `logs/*_622123.err` |
+| Environment / notes | `g4numi_11.4.2.sif` (g4na49, default physics list) + Conda env `pion-pipeline` for the comparison, run via `srun ... bash -s`. Seed check: 31 GeV proton on C, N=200, three runs (`-x 5000` twice, `-x 5001`) in node-local `/tmp`, deleted afterwards; 4–7 s each. Same `-x` gave identical tree contents (`hAinfo` 7 entries), different `-x` gave different ones (7 vs 4). With `SINGULARITYENV_TMPDIR` pointing inside the bind, the "unable to make temporary file" error from job 574006 did not appear. |

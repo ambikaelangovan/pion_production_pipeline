@@ -50,12 +50,20 @@ every secondary particle.
 | `-y` | interactive y/n checking configuration | always set |
 | `-f` | output ROOT file name | `p<E>GeV_C_N<N>.root` (e.g. `p31GeV_C_N1000.root`) |
 | `-k` | Directory to write the output file into | `data/sim/` |
-| `-x` | Run number / ID, recorded in the output | (default=1) |
+| `-x` | Run number; also the 2nd random seed (`/random/setSeeds <energy> <run number>` in `g4na49.cc`), so the same `-e`/`-x` reproduces a run exactly and a different `-x` gives an independent one. Verified 2026-11-11 (job 622123: 31 GeV, N=200, `-x 5000` twice gave identical trees, `-x 5001` differed). Files are not byte-identical (ROOT header metadata), so compare contents, not checksums | `SEED_BASE` + array task index (1000, 1001, 1002); g4na49 default 1 |
 
 
 ## Known issues
 - Momenta and p_T in the output tree are in MeV (Geant4 internal units); the beam
   energy given with -e is in GeV
+- ROOT's interpreter (Cling, `/opt/root/lib/libCling.so`), loaded by g4na49 at
+  startup, needs a writable `TMPDIR`. Singularity passes the host `TMPDIR` into
+  the container, and the host path (e.g. `/local/scr/...`) is not visible there,
+  so ROOT printed `error: unable to make temporary file` (job 574006; the run
+  itself still completed). `slurm/03_simulate.slurm` now sets
+  `SINGULARITYENV_TMPDIR` to a per-task directory
+  `data/sim/.tmp_<jobid>_<task>/`, created before the run and removed when the
+  task ends. Do the same when running g4na49 by hand.
 
 
 ## Citations

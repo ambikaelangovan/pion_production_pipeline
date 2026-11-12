@@ -49,7 +49,7 @@ TASK="${SLURM_ARRAY_TASK_ID:?this script must be submitted as an array job}"
 }
 E="${ENERGIES[$TASK]}"
 # Fixed (not job-ID based) so re-running the pipeline gives identical results.
-# NOTE: confirm in documents/container.md that -x controls the random seed.
+# -x is g4na49's 2nd random seed (1st is the energy); see documents/container.md.
 RUN_ID=$(( SEED_BASE + TASK ))
 
 TAG="p${E}GeV_${TARGET}_N${N_PROTONS}"
@@ -85,12 +85,22 @@ g4_args=( -t "${TARGET}" -p "${PARTICLE}" -e "${E}" -n "${N_PROTONS}" -y
 log "command: g4na49 ${g4_args[*]}"
 rm -f "${SIM_DIR}/${PARTIAL}"
 
+# --- per-task temp directory -------------------------------------------------
+# ROOT's interpreter (Cling, loaded by g4na49) needs a writable TMPDIR. The
+# host TMPDIR (e.g. /local/scr/...) is not visible inside the container, which
+# caused "error: unable to make temporary file", so give each task its own
+# directory inside the bound repo and remove it when the task ends.
+TASK_TMP="${SIM_DIR}/.tmp_${SLURM_ARRAY_JOB_ID:-${SLURM_JOB_ID:-local}}_${TASK}"
+mkdir -p "${TASK_TMP}"
+trap 'rm -rf "${TASK_TMP:?}"' EXIT
+
 # --- run ----------------------------------------------------------------------
 # --bind repo -> /work so the container can write into SIM_DIR
 # </dev/null: if g4na49 ever asks a question anyway, it fails instead of hanging
 start=$(date +%s)
 # Inside the container: add g4na49's library folder to LD_LIBRARY_PATH, then
 # run it. $0 = G4NA49_DIR, "$@" = the g4na49 arguments (passed safely, no quoting issues).
+SINGULARITYENV_TMPDIR="/work/${TASK_TMP}" \
 singularity exec --bind "${PROJECT_DIR}:/work" --pwd /work "${SIF}" \
     bash -c 'export LD_LIBRARY_PATH="$0:${LD_LIBRARY_PATH:-}"; exec "$0/g4na49" "$@"' \
     "${G4NA49_DIR}" "${g4_args[@]}" < /dev/null
