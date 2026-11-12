@@ -44,18 +44,20 @@ every secondary particle.
 |---|---|---|
 | `-t` | target | carbon |
 | `-p` | beam particle | proton |
-| `-e` | beam energy (GeV) | 31, 120, 158 |
+| `-e` | beam **kinetic** energy T (GeV): g4na49 passes it to `/gun/energy` (`g4na49.cc:85`), which Geant4 reads as kinetic energy | T = sqrt(p² + m_p²) − m_p for p = 31, 120, 158 GeV/c, computed in `slurm/03_simulate.slurm` (30.075924, 119.065396, 157.064514; m_p = 938.272013 MeV, G4Proton's mass in this image) |
 | `-n` | number of events | 1000 (test) |
 | `-l` | Geant4 physics list|not set (default `FTFP_BERT`) |
 | `-y` | interactive y/n checking configuration | always set |
 | `-f` | output ROOT file name | `p<E>GeV_C_N<N>.root` (e.g. `p31GeV_C_N1000.root`) |
 | `-k` | Directory to write the output file into | `data/sim/` |
-| `-x` | Run number; also the 2nd random seed (`/random/setSeeds <energy> <run number>` in `g4na49.cc`), so the same `-e`/`-x` reproduces a run exactly and a different `-x` gives an independent one. Verified 2026-11-11 (job 622123: 31 GeV, N=200, `-x 5000` twice gave identical trees, `-x 5001` differed). Files are not byte-identical (ROOT header metadata), so compare contents, not checksums | `SEED_BASE` + array task index (1000, 1001, 1002); g4na49 default 1 |
+| `-x` | Run number; also the 2nd random seed (`/random/setSeeds <energy> <run number>` in `g4na49.cc`), so the same `-e`/`-x` reproduces a run exactly and a different `-x` gives an independent one. Verified 2026-11-11 (job 622123: 31 GeV, N=200, `-x 5000` twice gave identical trees, `-x 5001` differed). Files are not byte-identical (ROOT header metadata), so compare contents, not checksums. The 1st seed is the `-e` string: `/random/setSeeds` accepts a decimal value and keeps its integer part (job 625459: `30.075902` and `30` give the same engine state), so the three momenta get seeds 30, 119, 157. Same-seed check repeated at T = 30.075902 GeV (job 625461): `-x 5000` twice identical, `-x 5001` different | `SEED_BASE` + array task index (1000, 1001, 1002); g4na49 default 1 |
 
 
 ## Known issues
-- Momenta and p_T in the output tree are in MeV (Geant4 internal units); the beam
-  energy given with -e is in GeV
+- Momenta and p_T in the output tree are in MeV (Geant4 internal units); the value
+  given with -e is kinetic energy in GeV, and `setup.energy` stores that same T.
+  Runs before 2026-11-12 (job 574006) passed the momentum itself as -e, so they
+  simulated p = 31.92 / 120.93 / 158.94 GeV/c; they were replaced by job 625462
 - ROOT's interpreter (Cling, `/opt/root/lib/libCling.so`), loaded by g4na49 at
   startup, needs a writable `TMPDIR`. Singularity passes the host `TMPDIR` into
   the container, and the host path (e.g. `/local/scr/...`) is not visible there,

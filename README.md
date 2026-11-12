@@ -16,7 +16,7 @@ download data -> build environment -> simulate (SLURM array) -> analyze -> compa
 | --- | --- | --- |
 | Download data | Beam momenta (31, 120, and 158 GeV/c); dataset/source definitions | Raw experimental data and associated metadata in `data/` |
 | Build environment | Environment specification and required simulation/analysis dependencies | Reproducible runtime environment, recorded under `envs/` |
-| Simulate (SLURM array) | Built environment; physics configuration; beam momentum; array job configuration | One `p<E>GeV_C_N<N>.root` file plus `.runinfo.txt` per beam momentum in `data/sim/`; scheduler logs in `logs/` |
+| Simulate (SLURM array) | Built environment; physics configuration; beam momenta `ENERGIES` (GeV/c, default 31 120 158; converted to the kinetic energy g4na49's `-e` expects); array job configuration | One `p<E>GeV_C_N<N>.root` file plus `.runinfo.txt` (beam momentum and kinetic energy) per beam momentum in `data/sim/`; scheduler logs in `logs/` |
 | Analyze | Raw data and simulation outputs; analysis configuration | Processed observables, plots, and analysis products in `results/` |
 | Compare | Experimental observables and simulated observables for all three momenta | Momentum-dependent comparisons, including agreement and differences between data and simulation |
 | Benchmark | Slurm accounting (`sacct`, `scontrol`) for every finished pipeline job | One entry per job in `documents/benchmarks.md` (runtime, CPU, peak memory, node, resources requested), written by `scripts/record_benchmark.sh` |
@@ -91,6 +91,27 @@ sbatch --output=logs/container_info_%j.out \
 
 Verify an existing image with `sha256sum -c <sif>.sha256`. Software versions,
 checksums, and `g4na49` usage are documented in `documents/container.md`.
+
+## Simulate and analyze
+
+```bash
+sbatch slurm/03_simulate.slurm      # p = 31, 120, 158 GeV/c (ENERGIES are beam momenta)
+sbatch slurm/04_analyze.slurm       # reads data/sim/p<p>GeV_C_N<N>.root, writes results/hist/
+sbatch --export=ALL,N_PROTONS=100000 slurm/04_analyze.slurm   # analyse a larger run
+```
+
+`03_simulate.slurm` converts each momentum to the kinetic energy that g4na49's
+`-e` expects. `04_analyze.slurm` runs `scripts/04_analyze.py` in the
+`pion-pipeline` environment and writes:
+- CSV histograms in the NA49 (x_F, p_T) binning (158 and 120 GeV/c) and the NA61
+  (p, θ) binning (31 and 120 GeV/c), each with a paper-normalised and an
+  absolute value;
+- the NA49 bin edges read from the paper's binning figure;
+- `summary.csv` (event counts, quasi-elastic fraction, Geant4 production cross
+  section).
+
+The output tree is described in `documents/sim_output.md`, and the method and
+the column definitions in `documents/analysis_plan.md`.
 
 ## HPC job benchmarks
 
