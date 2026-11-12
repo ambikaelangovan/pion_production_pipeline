@@ -108,7 +108,14 @@ sbatch slurm/03_simulate.slurm
 Every job script in `slurm/` sources `slurm/lib/benchmark_hook.sh`. When the job
 ends (any outcome), a small `bench_<jobid>` follow-up job appends its runtime,
 CPU, memory, disk I/O and node details from `sacct` to `documents/benchmarks.md`.
-The recorder job runs on the same partition as the job it records.
+The recorder job runs on the same partition as the job it records. `sacct`
+samples memory every 30 s, so very short jobs can show MaxRSS 0; the simulate
+stage therefore also writes `peak_mem_cgroup_bytes` / `peak_mem_cgroup_mib` to
+each `data/sim/*.runinfo.txt`. This is the job cgroup's `memory.peak`: the whole
+task's peak including page cache, the quantity Slurm checks `--mem` against, so
+use it to size `--mem`. It is a safe upper bound: page cache is reclaimed before
+an out-of-memory kill, and sacct's MaxRSS is closer to the process memory alone.
+It is `n/a` if the node does not expose `memory.peak`.
 Array jobs get one entry per task, headed `<array>_<task>` (for example
 `574006_1`) to match the `logs/` file names. Set `NO_BENCHMARK=1` at submission
 to skip this. To record a job manually:

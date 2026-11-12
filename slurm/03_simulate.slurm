@@ -107,6 +107,31 @@ singularity exec --bind "${PROJECT_DIR}:/work" --pwd /work "${SIF}" \
     "${G4NA49_DIR}" "${g4_args[@]}" < /dev/null
 elapsed=$(( $(date +%s) - start ))
 
+# --- peak memory ----------------------------------------------------------------
+# memory.peak of this job's cgroup (cgroup v2) is the whole task's peak memory:
+# every process (bash, singularity, g4na49) plus page cache, e.g. pages read
+# from the .sif. That total is what Slurm checks --mem against, so it is the
+# right number for sizing --mem (a safe upper bound: the kernel reclaims page
+# cache before an out-of-memory kill; job 625381 peaked at ~529 MiB while
+# g4na49's own memory was ~86 MiB). It is exact even for tasks shorter than sacct's
+# 30 s sampling interval (where MaxRSS can read 0), but it is not g4na49's own
+# RSS. Reads the job_<id> cgroup (where the --mem limit applies), else this
+# task's own; if neither is readable, records n/a and carries on.
+peak_mem_bytes=n/a; peak_mem_mib=n/a
+cg="$(awk -F: '$1 == "0" {print $3}' /proc/self/cgroup 2>/dev/null || true)"
+cg_candidates=()
+[[ "${cg}" =~ ^(.*/job_[0-9]+)(/|$) ]] && cg_candidates+=("/sys/fs/cgroup${BASH_REMATCH[1]}")
+[[ -n "${cg}" ]] && cg_candidates+=("/sys/fs/cgroup${cg}")
+for d in "${cg_candidates[@]}"; do
+    if [[ -r "${d}/memory.peak" ]]; then
+        peak_mem_bytes="$(< "${d}/memory.peak")"
+        peak_mem_mib="$(awk -v b="${peak_mem_bytes}" 'BEGIN { printf "%.1f", b / 1048576 }')"
+        log "peak memory ${peak_mem_mib} MiB from ${d}/memory.peak"
+        break
+    fi
+done
+[[ "${peak_mem_bytes}" != n/a ]] || log "WARNING: cgroup memory.peak not found; recording peak memory as n/a"
+
 # --- check the output and finish -----------------------------------------------
 [[ -s "${SIM_DIR}/${PARTIAL}" ]] || {
     log "ERROR: g4na49 finished but ${SIM_DIR}/${PARTIAL} is missing or empty"
@@ -127,8 +152,10 @@ job=${SLURM_ARRAY_JOB_ID:-?}_${TASK}
 host=$(hostname)
 date=$(date '+%Y-%m-%d %H:%M:%S')
 elapsed_s=${elapsed}
+peak_mem_cgroup_bytes=${peak_mem_bytes}
+peak_mem_cgroup_mib=${peak_mem_mib}
 output=${OUT}
 output_bytes=$(stat -c %s "${OUT}")
 EOF
 
-log "done in ${elapsed}s -> ${OUT} ($(du -h "${OUT}" | cut -f1))"
+log "done in ${elapsed}s (peak memory ${peak_mem_mib} MiB) -> ${OUT} ($(du -h "${OUT}" | cut -f1))"

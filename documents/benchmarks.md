@@ -220,3 +220,129 @@ Slurm accounting (`sacct`, `scontrol`). Fill in the "Environment / notes" row by
 | State / exit code | COMPLETED / 0:0 |
 | Logs | `logs/*_622232.out`, `logs/*_622232.err` |
 | Environment / notes | Conda env `pion-pipeline` (uproot 5.7.7), via `srun ... bash -s`. Tree check of the job 622218 N=100 outputs: `hAinfo` 2 / 0 / 1 entries at 31 / 120 / 158 GeV, `setup` 1 entry each. |
+
+## 622311_0 — sim_pC (2026-11-11)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --array=0 --export=ALL,N_PROTONS=100 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `e69492f+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo06 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:06 (0% of limit) |
+| CPU time | 00:03.859 (67% CPU efficiency) |
+| Peak memory (MaxRSS) | 2 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-11T20:10:23 / 2026-11-11T20:26:27 / 2026-11-11T20:26:33 (queue wait 964 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_622311_0.out`, `logs/*_622311_0.err` |
+| Environment / notes | `g4numi_11.4.2.sif` (g4na49, default physics list). One-task test of the uncommitted partition + `/usr/bin/time -v` changes: `sbatch --array=0 --export=ALL,N_PROTONS=100 slurm/03_simulate.slurm` (31 GeV, run ID 1000, same settings as 622218_0; identical 12069-byte output). Ran on batch, and the hook's recorder (622372) also ran on batch. `/usr/bin/time` is not installed on compute nodes, so `peak_rss_kib=n/a`; sacct MaxRSS (1.7 MiB, one sample) is not a real peak either. Output deleted; logs kept. |
+
+## 622393 — time_probe (2026-11-11)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun --partition=batch --ntasks=1 --cpus-per-task=1 --mem=256M --time=00:02:00 --job-name=time_probe bash -c hostname; ls -l /usr/bin/time; rpm -q time 2>&1` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `e69492f+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo30 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 256M memory, no GPU, 00:02:00 time limit |
+| Wall-clock time | 00:00:01 (1% of limit) |
+| CPU time | 00:00.018 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-11T20:26:54 / 2026-11-11T20:27:58 / 2026-11-11T20:27:59 (queue wait 64 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_622393.out`, `logs/*_622393.err` |
+| Environment / notes | Probe via `srun`: checked for `/usr/bin/time` on a batch node (bo30). Not installed (`package time is not installed`), unlike on the login node. |
+
+## 622416 — rss_probe (2026-11-11)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun --partition=batch --ntasks=1 --cpus-per-task=1 --mem=256M --time=00:02:00 --job-name=rss_probe bash -s` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `e69492f+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 256M memory, no GPU, 00:02:00 time limit |
+| Wall-clock time | 00:00:02 (2% of limit) |
+| CPU time | 00:00.222 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 67 MiB (26% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-11T20:28:12 / 2026-11-11T20:28:22 / 2026-11-11T20:28:24 (queue wait 10 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_622416.out`, `logs/*_622416.err` |
+| Environment / notes | Probe via `srun`: alternatives to GNU time on bo10. Not in the image either; cgroup v2 `memory.peak` is readable in the job cgroup; host `python3` on PATH resolved to `~/.conda/envs/flye-env` (a user env leaking into jobs). |
+
+## 625381_0 — sim_pC (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --array=0 --export=ALL,N_PROTONS=100 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `e69492f+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo18 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:06 (0% of limit) |
+| CPU time | 00:03.946 (67% CPU efficiency) |
+| Peak memory (MaxRSS) | 66 MiB (2% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T09:39:27 / 2026-11-12T09:39:29 / 2026-11-12T09:39:35 (queue wait 2 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625381_0.out`, `logs/*_625381_0.err` |
+| Environment / notes | `g4numi_11.4.2.sif` (g4na49, default physics list). One-task test of the uncommitted cgroup peak-memory change: `sbatch --array=0 --export=ALL,N_PROTONS=100 slurm/03_simulate.slurm` (31 GeV, run ID 1000, same as 622311; identical 12069-byte output). Ran on batch; recorder 625382 also on batch. `.runinfo.txt`: `peak_mem_cgroup_bytes=554659840` (529.0 MiB, from `job_625381/memory.peak`), against sacct MaxRSS 65.6 MiB. Probes 625385/625386 show the cgroup peak is ~86 MiB process memory + ~363 MiB page cache, so it is a safe upper bound for `--mem`. Submitted from a clean environment (no `VIRTUAL_ENV`). Output deleted; logs kept. |
+
+## 625384 — path_probe (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun --partition=batch --ntasks=1 --cpus-per-task=1 --mem=256M --time=00:02:00 --job-name=path_probe bash -s` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `e69492f+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo18 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 256M memory, no GPU, 00:02:00 time limit |
+| Wall-clock time | 00:00:01 (1% of limit) |
+| CPU time | 00:00.010 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T09:39:58 / 2026-11-12T09:39:58 / 2026-11-12T09:39:59 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625384.out`, `logs/*_625384.err` |
+| Environment / notes | Probe via `srun`: PATH and conda variables inside a job. `python3` resolved to `/usr/bin/python3`, with no `flye-env` and no `CONDA_*`/`VIRTUAL_ENV` set; `.bashrc` is not sourced (non-interactive shell, no `BASH_ENV`). |
+
+## 625385 — memstat_probe (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun --partition=batch --ntasks=1 --cpus-per-task=1 --mem=4G --time=00:05:00 --job-name=memstat_probe bash -s` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `e69492f+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo18 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:05:00 time limit |
+| Wall-clock time | 00:00:05 (2% of limit) |
+| CPU time | 00:03.793 (80% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T09:41:00 / 2026-11-12T09:41:00 / 2026-11-12T09:41:05 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625385.out`, `logs/*_625385.err` |
+| Environment / notes | Probe via `srun`: g4na49 31 GeV, N=100 in node-local `/tmp` (deleted). Job cgroup `memory.peak` 462.2 MiB; `memory.stat` read after exit is ~0, so it cannot show what made up the peak. |
+
+## 625386 — memstat_probe2 (2026-11-12)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun --partition=batch --ntasks=1 --cpus-per-task=1 --mem=4G --time=00:05:00 --job-name=memstat_probe2 bash -s` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `e69492f+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo18 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:05:00 time limit |
+| Wall-clock time | 00:00:06 (2% of limit) |
+| CPU time | 00:03.866 (67% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-12T09:41:18 / 2026-11-12T09:41:18 / 2026-11-12T09:41:24 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_625386.out`, `logs/*_625386.err` |
+| Environment / notes | Probe via `srun`: same run as 625385 with `memory.stat` sampled every 0.2 s (19 samples). Peak 462.7 MiB; max anon 85.6 MiB, max file (page cache) 363.1 MiB. So the cgroup peak is mostly page cache from the image. |
