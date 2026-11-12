@@ -48,7 +48,7 @@ every secondary particle.
 | `-n` | number of events | 1000 (test) |
 | `-l` | Geant4 physics list|not set (default `FTFP_BERT`) |
 | `-y` | interactive y/n checking configuration | always set |
-| `-f` | output ROOT file name | `p<E>_C_N<N>.root` |
+| `-f` | output ROOT file name | `p<E>GeV_C_N<N>.root` (e.g. `p31GeV_C_N1000.root`) |
 | `-k` | Directory to write the output file into | `data/sim/` |
 | `-x` | Run number / ID, recorded in the output | (default=1) |
 

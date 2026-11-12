@@ -9,16 +9,17 @@ How does pion production in proton--carbon (p+C) interactions change as the prot
 The analysis proceeds through the following pipeline:
 
 ```text
-download data -> build environment -> simulate (SLURM array) -> analyze -> compare -> report
+download data -> build environment -> simulate (SLURM array) -> analyze -> compare -> benchmark -> report
 ```
 
 | Step | Inputs | Outputs |
 | --- | --- | --- |
 | Download data | Beam momenta (31, 120, and 158 GeV/c); dataset/source definitions | Raw experimental data and associated metadata in `data/` |
 | Build environment | Environment specification and required simulation/analysis dependencies | Reproducible runtime environment, recorded under `envs/` |
-| Simulate (SLURM array) | Built environment; physics configuration; beam momentum; array job configuration | Per-job simulation outputs and scheduler logs in `results/` and `logs/` |
+| Simulate (SLURM array) | Built environment; physics configuration; beam momentum; array job configuration | One `p<E>GeV_C_N<N>.root` file plus `.runinfo.txt` per beam momentum in `data/sim/`; scheduler logs in `logs/` |
 | Analyze | Raw data and simulation outputs; analysis configuration | Processed observables, plots, and analysis products in `results/` |
 | Compare | Experimental observables and simulated observables for all three momenta | Momentum-dependent comparisons, including agreement and differences between data and simulation |
+| Benchmark | Slurm accounting (`sacct`, `scontrol`) for every finished pipeline job | One entry per job in `documents/benchmarks.md` (runtime, CPU, peak memory, node, resources requested), written by `scripts/record_benchmark.sh` |
 | Report | Comparison figures, derived results, and analysis notes | A documented conclusion addressing the change in pion production from 31 to 120 to 158 GeV/c |
 
 ## Directory roles

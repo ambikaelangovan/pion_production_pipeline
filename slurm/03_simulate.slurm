@@ -27,6 +27,7 @@ set -euo pipefail
 
 # --- setup --------------------------------------------------------------------
 cd "${SLURM_SUBMIT_DIR:?run this with sbatch from the repo root}"
+source slurm/lib/benchmark_hook.sh   # records this job in documents/benchmarks.md when it ends
 PROJECT_DIR="$(pwd)"
 source config/pipeline.env                 # provides SIF (and optional overrides)
 
