@@ -148,3 +148,75 @@ Slurm accounting (`sacct`, `scontrol`). Fill in the "Environment / notes" row by
 | State / exit code | COMPLETED / 0:0 |
 | Logs | `logs/*_622123.out`, `logs/*_622123.err` |
 | Environment / notes | `g4numi_11.4.2.sif` (g4na49, default physics list) + Conda env `pion-pipeline` for the comparison, run via `srun ... bash -s`. Seed check: 31 GeV proton on C, N=200, three runs (`-x 5000` twice, `-x 5001`) in node-local `/tmp`, deleted afterwards; 4–7 s each. Same `-x` gave identical tree contents (`hAinfo` 7 entries), different `-x` gave different ones (7 vs 4). With `SINGULARITYENV_TMPDIR` pointing inside the bind, the "unable to make temporary file" error from job 574006 did not appear. |
+
+## 622218_0 — sim_pC (2026-11-11)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --export=ALL,N_PROTONS=100 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `9b0b3b9` |
+| Cluster / partition / node(s) | bora / hima / hi06 |
+| Node hardware | 32 CPUs, 251.29 GiB RAM, Linux 5.14.0-687.12.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:07 (0% of limit) |
+| CPU time | 00:03.860 (57% CPU efficiency) |
+| Peak memory (MaxRSS) | 62 MiB (2% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-11T19:53:43 / 2026-11-11T19:54:10 / 2026-11-11T19:54:17 (queue wait 27 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_622218_0.out`, `logs/*_622218_0.err` |
+| Environment / notes | `g4numi_11.4.2.sif` (g4na49, default physics list FTFP_BERT). End-to-end test of `slurm/03_simulate.slurm` at commit `9b0b3b9`: `sbatch --export=ALL,N_PROTONS=100`, entry written automatically by the benchmark hook. Array task 0 of 3: 31 GeV proton on C, N_PROTONS=100, run ID 1000; g4na49 time 5 s. `hAinfo` had 2 entries (job 622232). No "unable to make temporary file" error with the per-task `SINGULARITYENV_TMPDIR`; temp dir removed. Ran on partition hima (no partition requested). Output deleted after the test; logs `logs/sim_622218_0.*` kept. |
+
+## 622218_1 — sim_pC (2026-11-11)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --export=ALL,N_PROTONS=100 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `9b0b3b9` |
+| Cluster / partition / node(s) | bora / hima / hi06 |
+| Node hardware | 32 CPUs, 251.29 GiB RAM, Linux 5.14.0-687.12.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:06 (0% of limit) |
+| CPU time | 00:03.872 (67% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-11T19:53:43 / 2026-11-11T19:55:10 / 2026-11-11T19:55:16 (queue wait 87 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_622218_1.out`, `logs/*_622218_1.err` |
+| Environment / notes | `g4numi_11.4.2.sif` (g4na49, default physics list FTFP_BERT). End-to-end test of `slurm/03_simulate.slurm` at commit `9b0b3b9`: `sbatch --export=ALL,N_PROTONS=100`, entry written automatically by the benchmark hook. Array task 1 of 3: 120 GeV proton on C, N_PROTONS=100, run ID 1001; g4na49 time 4 s. `hAinfo` had 0 entries (job 622232). Empty tree is statistical: thin target gives ~1–2 interactions per 100 protons, and the fixed seed reproduces it. No "unable to make temporary file" error with the per-task `SINGULARITYENV_TMPDIR`; temp dir removed. Ran on partition hima (no partition requested). MaxRSS 0: the ~6 s task ended before the first accounting sample. Output deleted after the test; logs `logs/sim_622218_1.*` kept. |
+
+## 622218_2 — sim_pC (2026-11-11)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --export=ALL,N_PROTONS=100 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `9b0b3b9` |
+| Cluster / partition / node(s) | bora / hima / hi06 |
+| Node hardware | 32 CPUs, 251.29 GiB RAM, Linux 5.14.0-687.12.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:06 (0% of limit) |
+| CPU time | 00:03.856 (67% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-11T19:53:43 / 2026-11-11T19:56:10 / 2026-11-11T19:56:16 (queue wait 147 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_622218_2.out`, `logs/*_622218_2.err` |
+| Environment / notes | `g4numi_11.4.2.sif` (g4na49, default physics list FTFP_BERT). End-to-end test of `slurm/03_simulate.slurm` at commit `9b0b3b9`: `sbatch --export=ALL,N_PROTONS=100`, entry written automatically by the benchmark hook. Array task 2 of 3: 158 GeV proton on C, N_PROTONS=100, run ID 1002; g4na49 time 4 s. `hAinfo` had 1 entries (job 622232). No "unable to make temporary file" error with the per-task `SINGULARITYENV_TMPDIR`; temp dir removed. Ran on partition hima (no partition requested). MaxRSS 0: the ~6 s task ended before the first accounting sample. Output deleted after the test; logs `logs/sim_622218_2.*` kept. |
+
+## 622232 — tree_check_n100 (2026-11-11)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun --job-name=tree_check_n100 --partition=batch --ntasks=1 --cpus-per-task=1 --mem=2G --time=00:15:00 bash -s` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `9b0b3b9` |
+| Cluster / partition / node(s) | bora / batch / bo06 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:01.538 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-11T19:59:39 / 2026-11-11T20:04:31 / 2026-11-11T20:04:35 (queue wait 292 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_622232.out`, `logs/*_622232.err` |
+| Environment / notes | Conda env `pion-pipeline` (uproot 5.7.7), via `srun ... bash -s`. Tree check of the job 622218 N=100 outputs: `hAinfo` 2 / 0 / 1 entries at 31 / 120 / 158 GeV, `setup` 1 entry each. |
