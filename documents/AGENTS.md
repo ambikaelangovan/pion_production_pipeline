@@ -16,6 +16,16 @@
   ```
 
 - Use `eval $(conda shell.bash hook)` to enable Conda for the current shell; do not modify the user's shell startup files (including `.bashrc`).
+- Every SLURM script (or `srun`/`--wrap` command) that runs Python must load `miniforge3`, activate `pion-pipeline` explicitly, and check that `which python` points into that environment before running anything, failing otherwise:
+
+  ```bash
+  module load miniforge3
+  eval $(conda shell.bash hook)
+  conda activate pion-pipeline
+  [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] || { echo "ERROR: wrong python: $(which python)" >&2; exit 1; }
+  ```
+
+  Jobs inherit the submitting shell's environment (`sbatch`/`srun` default to `--export=ALL`), so a plain `python3` can silently resolve to whatever environment was active at submission (jobs 622218 and 622311 inherited `VIRTUAL_ENV=~/.conda/envs/flye-env`).
 
 ## Prompt and action log
 
@@ -23,6 +33,10 @@
 - Add an entry whenever the user makes a request and whenever the agent makes a change. If a request results in several changes, record both the request and a concise summary of the completed changes.
 - Every entry must include the date, the model version, and a brief description of the prompt or action. Use the most specific model identifier available; if only the model family is known, record that fact rather than guessing a more specific version.
 - Do not place secrets, credentials, or sensitive data in the log.
+
+## Failed checks
+
+- If any check the user asked for fails (or cannot be completed), report it with the evidence and wait for the user's go-ahead before committing or pushing, even if the request also asked for a commit or push. This applies even when the failure looks harmless or expected.
 
 ## README maintenance
 
