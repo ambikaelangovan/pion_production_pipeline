@@ -96,8 +96,14 @@ checksums, and `g4na49` usage are documented in `documents/container.md`.
 Every job script in `slurm/` sources `slurm/lib/benchmark_hook.sh`. When the job
 ends (any outcome), a small `bench_<jobid>` follow-up job appends its runtime,
 CPU, memory, disk I/O and node details from `sacct` to `documents/benchmarks.md`.
-Set `NO_BENCHMARK=1` at submission to skip this. To record a job manually:
+Array jobs get one entry per task, headed `<array>_<task>` (for example
+`574006_1`) to match the `logs/` file names. Set `NO_BENCHMARK=1` at submission
+to skip this. To record a job manually:
 
 ```bash
-scripts/record_benchmark.sh <jobid>          # FORCE=1 to record it again
+scripts/record_benchmark.sh <jobid>          # FORCE=1 to replace an existing entry
 ```
+
+`<jobid>` can be a plain job ID, an array task (`<array>_<task>` or its raw job
+ID), or an array's parent ID, which records every task. `FORCE=1` rewrites the
+entry in place and keeps its hand-written "Environment / notes" row.

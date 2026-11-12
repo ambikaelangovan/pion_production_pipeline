@@ -3,6 +3,10 @@
 # using scheduler accounting (sacct/scontrol) rather than estimates.
 # Usage (from repo root):  scripts/record_benchmark.sh <jobid> [git-commit]
 #                          FORCE=1 scripts/record_benchmark.sh <jobid>   # re-record
+# <jobid> may be a plain job, an array task (<array>_<task>, or its raw job ID),
+# or an array's parent ID, which records one entry per task.
+# FORCE=1 replaces an existing entry in place and keeps its hand-written
+# "Environment / notes" row (and its recorded commit, if none is given).
 # Normally run automatically by slurm/lib/benchmark_hook.sh after each job ends.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -10,16 +14,27 @@ cd "$(dirname "$0")/.."
 jobid="${1:?usage: $0 <jobid> [git-commit]}"
 commit="${2:-unknown}"
 out=documents/benchmarks.md
-fmt=JobID,JobName,Cluster,Partition,NodeList,AllocCPUS,ReqMem,ReqTRES,AllocTRES,Timelimit,Elapsed,TotalCPU,MaxRSS,MaxDiskRead,MaxDiskWrite,State,ExitCode,Submit,Start,End,SubmitLine,WorkDir
+fmt=JobID,JobName,Cluster,Partition,NodeList,AllocCPUS,ReqMem,ReqTRES,AllocTRES,Timelimit,Elapsed,TotalCPU,MaxRSS,MaxDiskRead,MaxDiskWrite,State,ExitCode,Submit,Start,End,SubmitLine,WorkDir,JobIDRaw
 
 # Accounting can lag a few seconds behind job completion; wait until it is final.
+# Array tasks are listed as <array>_<task>; JobIDRaw (field 23) holds each task's
+# own job ID, which is what $SLURM_JOB_ID is inside the task.
 for _ in $(seq 1 24); do
     rows="$(sacct -j "${jobid}" -n -P --format="${fmt}" 2>/dev/null || true)"
-    state="$(awk -F'|' -v id="${jobid}" '$1==id {print $16}' <<<"${rows}")"
+    # Array parent ID: record each task separately. Checked before JobIDRaw
+    # because one task's raw ID equals the parent ID.
+    tasks="$(awk -F'|' -v id="${jobid}" '$1 ~ ("^" id "_[0-9]+$") {print $1}' <<<"${rows}")"
+    if [[ -n "${tasks}" ]]; then
+        for task in ${tasks}; do "$0" "${task}" "${commit}"; done
+        exit 0
+    fi
+    state="$(awk -F'|' -v id="${jobid}" '$1==id || $23==id {print $16; exit}' <<<"${rows}")"
     [[ -n "${state}" && ! "${state}" =~ ^(PENDING|RUNNING|REQUEUED|SUSPENDED|COMPLETING) ]] && break
     sleep 5
 done
 [[ -n "${state:-}" ]] || { echo "ERROR: no accounting data for job ${jobid}" >&2; exit 1; }
+# Name the entry by the ID sacct displays (e.g. 574006_1), matching the log file names.
+jobid="$(awk -F'|' -v id="${jobid}" '$1==id || $23==id {print $1; exit}' <<<"${rows}")"
 
 # One "key=value" per line: job-level fields plus the step maxima for memory and disk I/O.
 summary="$(awk -F'|' -v id="${jobid}" '
@@ -30,7 +45,7 @@ summary="$(awk -F'|' -v id="${jobid}" '
         if (u == "G") return n * 1024;  if (u == "T") return n * 1048576
         return n / 1048576
     }
-    $1 == id {
+    $1 == id && !seen++ {
         print "name="$2; print "cluster="$3; print "partition="$4; print "nodes="$5
         print "cpus="$6; print "reqmem="$7; print "reqtres="$8; print "alloctres="$9
         print "timelimit="$10; print "elapsed="$11; print "totalcpu="$12
@@ -96,8 +111,32 @@ EOF
 # Serialise concurrent writers (several jobs may finish at once).
 exec 9>>"${out}"
 flock 9
-if grep -q "^## ${jobid} " "${out}" && [[ "${FORCE:-0}" != 1 ]]; then
-    echo "job ${jobid} already recorded in ${out} (set FORCE=1 to append again)"; exit 0
+if grep -q "^## ${jobid} " "${out}"; then
+    [[ "${FORCE:-0}" == 1 ]] || { echo "job ${jobid} already recorded in ${out} (set FORCE=1 to replace it)"; exit 0; }
+    # Replace the existing entry in place, keeping its hand-written notes row
+    # and, when no commit was passed, its recorded commit.
+    tmp="$(mktemp "${out}.XXXXXX")"
+    ENTRY="${entry}" awk -v head="## ${jobid} " -v keepcommit="$([[ "${commit}" == unknown ]] && echo 1)" '
+        BEGIN { n = split(ENVIRON["ENTRY"], new, "\n") }
+        function flush(   i, line) {
+            for (i = 1; i <= n; i++) {
+                line = new[i]
+                if (line ~ /^\| Environment \/ notes \|/ && notes != "") line = notes
+                if (line ~ /^\| Working dir \/ commit \|/ && keepcommit && wd != "") line = wd
+                print line
+            }
+            notes = wd = ""
+        }
+        index($0, head) == 1     { inside = 1; next }
+        inside && /^## /         { flush(); print ""; inside = 0 }
+        inside && /^\| Environment \/ notes \|/ && !/_to be completed/ { notes = $0 }
+        inside && /^\| Working dir \/ commit \|/ { wd = $0 }
+        !inside                  { print }
+        END { if (inside) flush() }
+    ' "${out}" >"${tmp}"
+    cat "${tmp}" >"${out}"; rm -f "${tmp}"
+    echo "replaced entry for job ${jobid} in ${out}"
+else
+    printf '\n%s\n' "${entry}" >>"${out}"
+    echo "recorded job ${jobid} in ${out}"
 fi
-printf '\n%s\n' "${entry}" >>"${out}"
-echo "recorded job ${jobid} in ${out}"

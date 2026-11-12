@@ -11,14 +11,21 @@ if [[ -n "${SLURM_JOB_ID:-}" && "${NO_BENCHMARK:-0}" != 1 ]]; then
     if ! git -C "${SLURM_SUBMIT_DIR}" diff --quiet HEAD 2>/dev/null; then
         _bench_commit="${_bench_commit}+dirty"
     fi
+    # Array tasks: record by <array>_<task>. SLURM_JOB_ID is the task's raw ID,
+    # and for one task that equals the array ID, which would record every task.
+    # The dependency below still waits on this task alone.
+    _bench_id="${SLURM_JOB_ID}"
+    if [[ -n "${SLURM_ARRAY_TASK_ID:-}" ]]; then
+        _bench_id="${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}"
+    fi
     sbatch --quiet --parsable \
         --dependency="afterany:${SLURM_JOB_ID}" \
         --job-name="bench_${SLURM_JOB_ID}" \
         --time=00:05:00 --mem=256M --cpus-per-task=1 \
         --chdir="${SLURM_SUBMIT_DIR}" \
         --output="logs/bench_%j.out" --error="logs/bench_%j.out" \
-        --wrap="scripts/record_benchmark.sh ${SLURM_JOB_ID} ${_bench_commit}" \
+        --wrap="scripts/record_benchmark.sh ${_bench_id} ${_bench_commit}" \
         >/dev/null \
-        || echo "WARNING: could not queue benchmark recorder for job ${SLURM_JOB_ID}" >&2
-    unset _bench_commit
+        || echo "WARNING: could not queue benchmark recorder for job ${_bench_id}" >&2
+    unset _bench_commit _bench_id
 fi
