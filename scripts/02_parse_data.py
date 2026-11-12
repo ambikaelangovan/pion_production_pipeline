@@ -159,7 +159,7 @@ def main() -> None:
     na49_source = RAW / "na49_pc_158gev" / "pcpaper.tex"
     na61_source = RAW / "na61shine_pc_31gev" / "submit.tex"
     if not na49_source.is_file() or not na61_source.is_file():
-        raise FileNotFoundError("Raw TeX sources are missing; run scripts/download_data.sh first.")
+        raise FileNotFoundError("Raw TeX sources are missing; run scripts/01_download_data.sh first.")
 
     OUT.mkdir(parents=True, exist_ok=True)
     na49_text = na49_source.read_text(encoding="latin-1")

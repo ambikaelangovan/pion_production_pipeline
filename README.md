@@ -32,10 +32,8 @@ download data -> build environment -> simulate (SLURM array) -> analyze -> compa
 
 ## Download experimental data
 
-Bootstrap checksums only after independently reviewing the first downloads:
-
 ```bash
-scripts/download_data.sh --record
+scripts/01_download_data.sh
 ```
 
 Later runs verify every SHA-256 before extracting. Add `--force` to fetch the
@@ -43,10 +41,11 @@ sources again. The tab-separated `config/data_sources.tsv` has exactly five
 columns per dataset; supported archive types are `tar.gz`, `gz`, and `none`.
 Each run writes a timestamped log under `logs/`.
 
-The first successful run creates `data/raw/checksums.sha256` from the configured
-archive files. Commit that manifest. Every later run invokes
-`sha256sum -c data/raw/checksums.sha256` and stops before extraction if a digest
-or expected manifest entry differs.
+If `data/raw/checksums.sha256` is missing or empty, the run creates it
+automatically from the downloaded archives (there is no separate flag for this).
+Review those first downloads independently before committing the manifest.
+Every later run invokes `sha256sum -c data/raw/checksums.sha256` and stops
+before extraction if a digest or expected manifest entry differs.
 
 ## Parse publication tables
 
