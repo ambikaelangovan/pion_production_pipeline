@@ -12,8 +12,11 @@
 # =============================================================================
 # 03_simulate.slurm -- Stage 3: simulate p + C -> X with g4na49 (Geant4)
 #
-# One array task per beam energy. Task i runs ENERGIES[i] (default 31 120 158
-# GeV). Each task writes one ROOT file plus a small run-info file to SIM_DIR.
+# One array task per beam momentum. Task i runs ENERGIES[i] (default 31 120 158),
+# read as beam MOMENTUM in GeV/c. g4na49's -e is Geant4 kinetic energy, so each
+# momentum p is converted to T = sqrt(p^2 + m_p^2) - m_p before it is passed on
+# (see documents/container.md). Each task writes one ROOT file plus a small
+# run-info file to SIM_DIR.
 #
 # Usage (from the repo root):
 #   mkdir -p logs
@@ -33,7 +36,7 @@ PROJECT_DIR="$(pwd)"
 source config/pipeline.env                 # provides SIF (and optional overrides)
 
 # Settings: each can be overridden in config/pipeline.env or with --export
-read -r -a ENERGIES <<< "${ENERGIES:-31 120 158}"   # GeV, one per array task
+read -r -a ENERGIES <<< "${ENERGIES:-31 120 158}"   # beam momenta, GeV/c, one per array task
 N_PROTONS="${N_PROTONS:-1000}"             # beam protons per energy
 TARGET="${TARGET:-C}"                      # g4na49 predefined target (carbon)
 PARTICLE="${PARTICLE:-proton}"
@@ -48,9 +51,16 @@ TASK="${SLURM_ARRAY_TASK_ID:?this script must be submitted as an array job}"
     echo "ERROR: array task ${TASK} has no energy (ENERGIES has ${#ENERGIES[@]} entries)" >&2
     exit 1
 }
-E="${ENERGIES[$TASK]}"
+E="${ENERGIES[$TASK]}"                     # beam momentum p [GeV/c]; also the file-name tag
+# Kinetic energy for -e. M_PROTON_GEV is G4Proton's PDG mass in the image
+# (938.272013 MeV, printed by a test program on 2026-11-12), so Geant4 turns T
+# back into exactly p. T is rounded to 1e-6 GeV (momentum error < 1e-6 GeV/c).
+M_PROTON_GEV=0.938272013
+T_KIN=$(awk -v p="${E}" -v m="${M_PROTON_GEV}" 'BEGIN { printf "%.6f", sqrt(p*p + m*m) - m }')
 # Fixed (not job-ID based) so re-running the pipeline gives identical results.
-# -x is g4na49's 2nd random seed (1st is the energy); see documents/container.md.
+# -x is g4na49's 2nd random seed. The 1st is the -e value: Geant4's
+# /random/setSeeds keeps only its integer part (30, 119, 157 for 31/120/158 GeV/c),
+# so the three momenta still get different seeds; see documents/container.md.
 RUN_ID=$(( SEED_BASE + TASK ))
 
 TAG="p${E}GeV_${TARGET}_N${N_PROTONS}"
@@ -62,7 +72,7 @@ mkdir -p "${SIM_DIR}"
 
 log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"; }
 
-log "task ${TASK}/${#ENERGIES[@]}: ${PARTICLE} on ${TARGET} at ${E} GeV, N=${N_PROTONS}, run ID ${RUN_ID}"
+log "task ${TASK}/${#ENERGIES[@]}: ${PARTICLE} on ${TARGET} at p = ${E} GeV/c (T = ${T_KIN} GeV), N=${N_PROTONS}, run ID ${RUN_ID}"
 log "job ${SLURM_ARRAY_JOB_ID:-?}_${TASK} on $(hostname)"
 
 # --- skip if already done (flow control) --------------------------------------
@@ -77,9 +87,9 @@ command -v singularity >/dev/null || module load singularity   # match 00_build_
 
 # --- build the g4na49 command -------------------------------------------------
 # Flags: see documents/container.md
-#   -t target  -p beam particle  -e energy [GeV]  -n events  -y no prompt
+#   -t target  -p beam particle  -e kinetic energy [GeV]  -n events  -y no prompt
 #   -f output file name  -k output directory  -x run ID  -l physics list
-g4_args=( -t "${TARGET}" -p "${PARTICLE}" -e "${E}" -n "${N_PROTONS}" -y
+g4_args=( -t "${TARGET}" -p "${PARTICLE}" -e "${T_KIN}" -n "${N_PROTONS}" -y
           -f "${PARTIAL}" -k "/work/${SIM_DIR}" -x "${RUN_ID}" )
 [[ -n "${PHYSICS_LIST}" ]] && g4_args+=( -l "${PHYSICS_LIST}" )
 
@@ -141,7 +151,9 @@ mv "${SIM_DIR}/${PARTIAL}" "${OUT}"
 
 # small provenance file next to the output, read by later stages
 cat > "${INFO}" <<EOF
-energy_GeV=${E}
+beam_momentum_GeV_c=${E}
+kinetic_energy_GeV=${T_KIN}
+proton_mass_GeV=${M_PROTON_GEV}
 n_protons=${N_PROTONS}
 target=${TARGET}
 particle=${PARTICLE}
