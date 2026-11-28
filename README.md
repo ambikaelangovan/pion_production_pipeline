@@ -92,6 +92,24 @@ Every job also queues a `bench_<id>` job that appends its Slurm accounting to
 | uproot, awkward | 5.7.7, 2.14.0 | same |
 | Slurm cluster | W&M bora, `batch` partition | `documents/benchmarks.md` |
 
+## Benchmarks in brief
+
+- **Runtime:** a simulate task costs ~7 s fixed (container, Geant4 and Slurm start-up) plus
+  22–32 µs per proton, so start-up dominates below ~2·10⁵ protons.
+- **Memory:** flat with N, because events are written as they are made. g4na49 uses ~86 MiB;
+  the job peak (0.5 GiB, 1.6–1.8 GiB at 2.5·10⁷) is mostly file cache.
+- **Array vs sequential:** the CPU cost is the same. One task per momentum returns results 2–3×
+  sooner for a few seconds of extra Slurm overhead each, so the array is the default.
+- **Why 10⁸ in 4 chunks:** 10⁸ protons is the first N where the simulation's error is below
+  half the data error in ≥90% of bins (95–100%). One 10⁸ task would need ~50 min, near the 1-h
+  limit, so each momentum runs as 4 exactly merged chunks of 2.5·10⁷: 21 min and 6.1 GB in total.
+- **Accuracy:** Geant4 FTFP_BERT is high in both datasets. It is 1.10× (π⁺) and 1.24× (π⁻)
+  NA49 at 158 GeV/c, and 1.36× and 1.50× NA61 at 31 GeV/c. χ²/ndf is 7–18, and the shape
+  differs too, which the 2.5% normalisation cannot absorb.
+
+Details: [`documents/performance.md`](documents/performance.md) and
+[`documents/results.md`](documents/results.md).
+
 ## Reproduce
 
 Run everything from the repository root on the cluster's login node. Every step that takes
