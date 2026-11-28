@@ -29,6 +29,7 @@ inputs=(data/raw/extracted/na49_pc_158gev/pcpaper.tex data/raw/extracted/na61shi
 flow_require "run slurm/01_download.slurm first" "${inputs[@]}" scripts/02_parse_data.py
 outputs=()
 for s in na49_158gev na61_31gev; do for c in plus minus; do outputs+=("data/processed/${s}_pi_${c}.csv"); done; done
+outputs+=(data/processed/na49_158gev_integrated.csv data/processed/na49_158gev_multiplicity.csv)
 flow_skip_if_current --outputs "${outputs[@]}" --inputs "${inputs[@]}" scripts/02_parse_data.py
 
 # Python environment (documents/AGENTS.md): never rely on the submitting shell's python

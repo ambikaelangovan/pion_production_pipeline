@@ -148,9 +148,54 @@ def parse_na61_table(text: str) -> dict[str, list[dict[str, str]]]:
     return {"pi_plus": plus_rows, "pi_minus": minus_rows}
 
 
-def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
+INTEGRATED_COLUMNS = [
+    "source_id", "beam_momentum_GeV_c", "particle", "xF",
+    "F_mb_c", "F_stat_percent", "dn_dxF", "dn_dxF_stat_percent",
+    "mean_pT_GeV_c", "mean_pT_stat_percent", "mean_pT2_GeV2_c2", "mean_pT2_stat_percent",
+]
+MULTIPLICITY_COLUMNS = ["source_id", "beam_momentum_GeV_c", "particle", "xF_min", "xF_max",
+                        "mean_multiplicity", "per", "source"]
+
+
+def parse_na49_integrated(text: str) -> list[dict[str, str]]:
+    """Parse NA49 Table 6 (tab:integr): p_T-integrated F, dn/dx_F, <p_T>, <p_T^2> vs x_F.
+
+    Each row holds x_F, eight pi+ cells, eight pi- cells and three dn/dy cells (y, pi+, pi-);
+    the uncertainties are statistical, in percent."""
+    rows: list[dict[str, str]] = []
+    names = INTEGRATED_COLUMNS[4:]
+    for segment in re.split(r"\\\\", table_block(text, "tab:integr")):
+        cells = [c.replace("\\hline", "").strip() for c in segment.replace("\n", " ").split("&")]
+        if len(cells) < 17 or numeric(cells[0]) is None:
+            continue
+        vals = [numeric(c) for c in cells[1:17]]
+        if any(v is None for v in vals):
+            raise ValueError(f"NA49 tab:integr: non-numeric cell in row {segment!r}")
+        for particle, part in (("pi+", vals[:8]), ("pi-", vals[8:])):
+            row = dict(source_id="NA49_2007_158GeV", beam_momentum_GeV_c="158", particle=particle, xF=cells[0])
+            row.update(zip(names, part))
+            rows.append(row)
+    if len(rows) != 2 * 20:
+        raise ValueError(f"NA49 tab:integr: expected 20 x_F rows per charge, parsed {len(rows) // 2}")
+    return rows
+
+
+def parse_na49_multiplicity(text: str) -> list[dict[str, str]]:
+    """The total pion multiplicities NA49 quotes for -0.1 < x_F < 0.5 (Sect. 9)."""
+    sentence = re.search(r"total integrated pion multiplicities in the\s+\$x_F\$ range from (-?\d\.\d+) to \+?(\d\.\d+)", text)
+    found = dict(re.findall(r"\\langle n_\{\\pi\^([+-])\}\\rangle &= (\d+\.\d+)", text))
+    if sentence is None or set(found) != {"+", "-"}:
+        raise ValueError("NA49: total pion multiplicities (Sect. 9) not found")
+    line = text[:sentence.start()].count("\n") + 1
+    return [dict(source_id="NA49_2007_158GeV", beam_momentum_GeV_c="158", particle=f"pi{c}",
+                 xF_min=sentence.group(1), xF_max=sentence.group(2), mean_multiplicity=found[c],
+                 per="inelastic interaction", source=f"pcpaper.tex Sect. 9 (line {line}); no uncertainty quoted")
+            for c in ("+", "-")]
+
+
+def write_csv(path: Path, rows: list[dict[str, str]], columns: list[str] = COLUMNS) -> None:
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=COLUMNS)
+        writer = csv.DictWriter(handle, fieldnames=columns)
         writer.writeheader()
         writer.writerows(rows)
 
@@ -172,6 +217,11 @@ def main() -> None:
     }
     for filename, rows in outputs.items():
         write_csv(OUT / filename, rows)
+        print(f"Wrote {len(rows):4d} rows: {OUT / filename}")
+    for filename, rows, columns in (
+            ("na49_158gev_integrated.csv", parse_na49_integrated(na49_text), INTEGRATED_COLUMNS),
+            ("na49_158gev_multiplicity.csv", parse_na49_multiplicity(na49_text), MULTIPLICITY_COLUMNS)):
+        write_csv(OUT / filename, rows, columns)
         print(f"Wrote {len(rows):4d} rows: {OUT / filename}")
 
 

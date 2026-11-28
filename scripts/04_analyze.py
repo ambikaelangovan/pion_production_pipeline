@@ -8,6 +8,9 @@ p<p>GeV_C_N<N>_c<i>of<k>.root, selects production interactions (NA61's definitio
   * NA61 binning (p, theta): dsigma/dp, integrated over each theta bin (31 and 120 GeV/c)
 each with the paper normalisation (sigma_norm / N_prod) and the absolute thin-target
 cross-check 1 / (N_beam n L). Results go to results/hist/ as CSV (see the plan, section 6).
+For the report (stage 06) it also writes xf_<tag>.csv, a full-phase-space x_F histogram of all
+pi+/pi- with sum p_T and sum p_T^2 per bin, and adds the mean multiplicity per production
+interaction (all x_F and NA49's -0.1 <= x_F < 0.5) and the mean p_T to summary_<tag>.csv.
 
 Chunks are merged before normalising: per bin the raw pion count, sum of weights and sum of
 squared weights are added over all chunks, as are N_beam, N_int and N_prod; only then are the
@@ -57,6 +60,12 @@ NA61_QE_FRACTION_31 = (257.2 - 229.3) / 257.2    # submit.tex:1501, 1509
 # Anything else that cannot be placed is an error.
 NA49_N_BINS = 270
 NA49_XF_GRID, NA49_PT_GRID = 0.0025, 0.025
+
+# Full-phase-space x_F histogram for the report (stage 06): 400 bins of 0.005 over
+# -1 <= x_F < 1 plus an underflow and an overflow bin, all pions of production interactions.
+XF_EDGES = np.round(np.linspace(-1.0, 1.0, 401), 6)
+# NA49 quotes its total multiplicities for -0.1 < x_F < 0.5 (pcpaper.tex Sect. 9)
+NA49_XF_WINDOW = (-0.1, 0.5)
 
 PDG_PROTON, PDG_NEUTRON, PDG_GAMMA = 2212, 2112, 22
 PDG_NUCLEUS_MIN = 1_000_000_000
@@ -206,7 +215,8 @@ def read_setup(path: Path, p_nominal: float) -> dict:
 
 
 def iter_selected(path: Path, step: int):
-    """Yield (counts, pdg, p4) per batch of hAinfo entries: production interactions in the target."""
+    """Yield (counts, pdg, p4, n_per_event) per batch of hAinfo entries: production interactions
+    in the target; n_per_event is the number of stored particles of each selected interaction."""
     for ev in uproot.iterate(f"{path}:hAinfo", ["npart", "pdg", "x", "p", "ff"], step_size=step, library="ak"):
         if not ak.all(ev.npart == ak.num(ev.pdg)):
             raise AnalysisError(f"{path}: npart differs from the stored array length (truncated events)")
@@ -217,10 +227,15 @@ def iter_selected(path: Path, step: int):
         c = dict(n_entries=len(ev), n_int=int(ak.sum(in_target)), n_prod=int(len(sel)),
                  max_npart=int(ak.max(ev.npart)) if len(ev) else 0,
                  n_near_cut=int(ak.sum(ev.npart >= NPART_NEAR_CUT)))
-        yield c, ak.to_numpy(ak.flatten(sel.pdg)), ak.to_numpy(ak.flatten(sel.p)).reshape(-1, 4) / 1000.0
+        yield (c, ak.to_numpy(ak.flatten(sel.pdg)), ak.to_numpy(ak.flatten(sel.p)).reshape(-1, 4) / 1000.0,
+               ak.to_numpy(ak.num(sel.pdg)))
 
 
-COUNT_KEYS = ("n_beam", "n_entries", "n_int", "n_prod", "max_npart", "n_near_cut", "n_pi_plus", "n_pi_minus")
+# sumsq_pi_<c>: sum over production interactions of (pions per interaction)^2, for the error of
+# the mean multiplicity; *_na49win: the same for pions with -0.1 <= x_F < 0.5
+COUNT_KEYS = ("n_beam", "n_entries", "n_int", "n_prod", "max_npart", "n_near_cut", "n_pi_plus", "n_pi_minus",
+              "sumsq_pi_plus", "sumsq_pi_minus", "n_pi_plus_na49win", "n_pi_minus_na49win",
+              "sumsq_pi_plus_na49win", "sumsq_pi_minus_na49win")
 
 
 def accumulate(paths: list[Path], p_nom: int, grids: dict, step: int) -> tuple[dict, list[dict]]:
@@ -239,14 +254,21 @@ def accumulate(paths: list[Path], p_nom: int, grids: dict, step: int) -> tuple[d
         c = dict.fromkeys(COUNT_KEYS, 0)
         c["n_beam"] = st["n_beam"]
         craw = {}
-        for bc, pdg, p4 in iter_selected(path, step):
+        for bc, pdg, p4, n_per_event in iter_selected(path, step):
             for x in ("n_entries", "n_int", "n_prod", "n_near_cut"):
                 c[x] += bc[x]
             c["max_npart"] = max(c["max_npart"], bc["max_npart"])
             k = kinematics(p4, st["p_beam"])
+            event = np.repeat(np.arange(len(n_per_event)), n_per_event)   # interaction of each particle
+            in_win = (k["xf"] >= NA49_XF_WINDOW[0]) & (k["xf"] < NA49_XF_WINDOW[1])
             for charge, code in (("plus", 211), ("minus", -211)):
                 sel = pdg == code
                 c[f"n_pi_{charge}"] += int(sel.sum())
+                per_ev = np.bincount(event[sel], minlength=len(n_per_event))
+                c[f"sumsq_pi_{charge}"] += int((per_ev.astype(np.int64) ** 2).sum())
+                per_ev = np.bincount(event[sel & in_win], minlength=len(n_per_event))
+                c[f"n_pi_{charge}_na49win"] += int(per_ev.sum())
+                c[f"sumsq_pi_{charge}_na49win"] += int((per_ev.astype(np.int64) ** 2).sum())
                 for g, fn in grids.items():
                     r = fn(k, sel, charge)
                     acc = craw.setdefault((g, charge), [np.zeros_like(a, dtype=float) for a in r])
@@ -292,6 +314,16 @@ def fill(lo1, hi1, lo2, hi2, v1, v2, w):
     return n.astype(int), sw, sw2
 
 
+def xf_raw(k: dict, sel: np.ndarray):
+    """Full-range x_F histogram: per bin (underflow, 400 bins, overflow) the pion count, sum of
+    p_T and sum of p_T^2."""
+    idx = np.searchsorted(XF_EDGES, k["xf"][sel], side="right")    # 0 = underflow, 401 = overflow
+    pt = k["pt"][sel]
+    nb = len(XF_EDGES) + 1
+    return (np.bincount(idx, minlength=nb).astype(int), np.bincount(idx, pt, minlength=nb),
+            np.bincount(idx, pt * pt, minlength=nb))
+
+
 def na49_raw(e: pd.DataFrame, k: dict, sel: np.ndarray):
     """Raw NA49 sums for placed bins e: pion count, sum of E* and of E*^2."""
     return fill(e.xF_low.values, e.xF_high.values, e.pT_low_GeV_c.values, e.pT_high_GeV_c.values,
@@ -322,6 +354,27 @@ def na61_hist(b, raw, norm, norm_abs):
     for col, c in (("value", norm), ("value_absolute", norm_abs)):
         out[col] = c * sw / dp
         out[col.replace("value", "stat_uncertainty")] = c * np.sqrt(sw2) / dp
+    return out
+
+
+def multiplicity_columns(cnt: dict, raw: dict) -> dict:
+    """Mean pion multiplicity per production interaction (full phase space and NA49's
+    -0.1 <= x_F < 0.5) with its error from the per-interaction spread, and mean p_T."""
+    out, n_prod = {}, cnt["n_prod"]
+    for charge in ("plus", "minus"):
+        for sfx in ("", "_na49win"):
+            mean = cnt[f"n_pi_{charge}{sfx}"] / n_prod
+            var = cnt[f"sumsq_pi_{charge}{sfx}"] / n_prod - mean ** 2
+            if sfx:
+                out[f"n_pi_{charge}{sfx}"] = cnt[f"n_pi_{charge}{sfx}"]
+            out[f"mult_pi_{charge}{sfx}"] = mean
+            out[f"mult_pi_{charge}{sfx}_err"] = math.sqrt(max(var, 0) / n_prod)
+        n, spt, spt2 = raw[("xf", charge)]
+        if n.sum() != cnt[f"n_pi_{charge}"]:
+            raise AnalysisError(f"x_F histogram holds {n.sum()} pi_{charge}, expected {cnt[f'n_pi_{charge}']}")
+        mean = spt.sum() / n.sum()
+        out[f"mean_pT_pi_{charge}_GeV_c"] = mean
+        out[f"mean_pT_pi_{charge}_err"] = math.sqrt(max(spt2.sum() / n.sum() - mean ** 2, 0) / n.sum())
     return out
 
 
@@ -399,7 +452,7 @@ def main() -> int:
     na61_bins = {c: data[c]["na61_31gev"][["theta_low_mrad", "theta_high_mrad", "p_low_GeV_c", "p_high_GeV_c"]]
                  .reset_index(drop=True) for c in ("plus", "minus")}
 
-    summary, chunk_rows = [], []
+    summary, chunk_rows, xf_rows = [], [], []
     for p_nom in args.momenta:
         paths = chunk_paths(args.sim_dir, p_nom, args.n_protons, args.n_chunks)
         if args.only_chunk is not None:
@@ -407,7 +460,7 @@ def main() -> int:
         missing = [str(x) for x in paths if not x.is_file()]
         if missing:
             raise AnalysisError("missing simulation file(s): " + ", ".join(missing))
-        grids = {}
+        grids = {"xf": lambda k, sel, charge: xf_raw(k, sel)}
         if p_nom in (158, 120):
             grids["na49"] = lambda k, sel, charge: na49_raw(e49, k, sel)
         if p_nom in (31, 120):
@@ -470,12 +523,28 @@ def main() -> int:
             na61_qe_fraction_31GeV=NA61_QE_FRACTION_31,
             sigma_g4_prod_mb=sigma_g4, sigma_norm_mb=sigma, absolute_over_paper=ratio,
             n_pi_plus=cnt["n_pi_plus"], n_pi_minus=cnt["n_pi_minus"],
+            **multiplicity_columns(cnt, acc["raw"]),
             max_npart=cnt["max_npart"], n_npart_ge_140=cnt["n_near_cut"],
             n_outside_target=cnt["n_entries"] - cnt["n_int"]))
+        for charge in ("plus", "minus"):
+            n, spt, spt2 = acc["raw"][("xf", charge)]
+            lo = np.concatenate([[-np.inf], XF_EDGES]); hi = np.concatenate([XF_EDGES, [np.inf]])
+            xf_rows.append(pd.DataFrame(dict(beam_momentum_GeV_c=p_nom, particle=f"pi_{charge}",
+                                             xF_low=lo, xF_high=hi, n_pions=n.astype(np.int64),
+                                             sum_pT=spt, sum_pT2=spt2, n_prod=cnt["n_prod"])))
         log(f"p={p_nom} GeV/c: N_beam={cnt['n_beam']} N_int={cnt['n_int']} N_prod={cnt['n_prod']} "
             f"f_QE={f_qe:.4f}±{f_qe_err:.4f} (NA61 31 GeV/c: {NA61_QE_FRACTION_31:.3f}); "
             f"sigma_G4,prod={sigma_g4:.1f} mb; absolute/paper={ratio:.3f}; "
             f"pi+={cnt['n_pi_plus']} pi-={cnt['n_pi_minus']}; max npart={cnt['max_npart']}")
+
+    xpath = args.out_dir / f"xf_{tag}.csv"
+    with xpath.open("w") as f:
+        f.write(f"# Stage 04 full-phase-space x_F histograms, git {commit}, {today}: every pi+/pi- of the "
+                f"production interactions, x_F in the c.m. frame of the beam proton and a target nucleon. "
+                f"Raw sums per bin (merged over chunks); dn/dx_F = n_pions / (n_prod * bin width), "
+                f"<p_T> = sum_pT / n_pions. First and last rows are under- and overflow.\n")
+        pd.concat(xf_rows).to_csv(f, index=False, float_format="%.10g")
+    log(f"wrote {xpath.relative_to(ROOT)}")
 
     cpath = args.out_dir / f"chunks_{tag}.csv"
     with cpath.open("w") as f:

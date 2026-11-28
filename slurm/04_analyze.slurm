@@ -52,7 +52,7 @@ data_in=()
 for s in na49_158gev na61_31gev; do for c in plus minus; do data_in+=("data/processed/${s}_pi_${c}.csv"); done; done
 flow_require "run slurm/01_download.slurm and slurm/02_parse.slurm first" \
     "${data_in[@]}" data/raw/extracted/na49_pc_158gev/bin_scheme.eps
-outputs=("results/hist/summary_${TAG}.csv" "results/hist/chunks_${TAG}.csv")
+outputs=("results/hist/summary_${TAG}.csv" "results/hist/chunks_${TAG}.csv" "results/hist/xf_${TAG}.csv")
 for c in plus minus; do
     outputs+=("results/hist/sim_158gev_pi_${c}_na49_${TAG}.csv"
               "results/hist/sim_120gev_pi_${c}_na49_${TAG}.csv"
