@@ -12,7 +12,8 @@
 # 05_compare.slurm -- Stage 5: simulation vs NA49 / NA61 data, figures and agreement
 #
 # Runs scripts/05_compare.py on the stage-04 CSVs in results/hist/ and writes figures to
-# results/figures/ and results/benchmarks/accuracy_test_N<N>.csv (analysis_plan.md, sec. 8).
+# FIG_DIR (scratch, config/pipeline.env), results/benchmarks/accuracy_test_<tag>.csv and
+# slices_<tag>.csv (analysis_plan.md, sec. 8); <tag> = N<N> or N<N>_c<k>.
 #
 # Usage (from the repo root):
 #   sbatch slurm/05_compare.slurm                            # N_PROTONS=1000 histograms
@@ -32,21 +33,23 @@ source slurm/lib/benchmark_hook.sh   # records this job in documents/benchmarks.
 source slurm/lib/flow.sh
 FLOW_STAGE="05 compare"
 
+source config/pipeline.env                 # FIG_DIR
 N_PROTONS="${N_PROTONS:-1000}"
-flow_log "job ${SLURM_JOB_ID:-?} on $(hostname), N_PROTONS=${N_PROTONS}, FORCE=${FORCE}"
+N_CHUNKS="${N_CHUNKS:-1}"
+N="N${N_PROTONS}"; (( N_CHUNKS > 1 )) && N="${N}_c${N_CHUNKS}"     # run tag, as in stage 04
+flow_log "job ${SLURM_JOB_ID:-?} on $(hostname), N_PROTONS=${N_PROTONS}, N_CHUNKS=${N_CHUNKS}, tag ${N}, FORCE=${FORCE}, FIG_DIR=${FIG_DIR}"
 
 # --- flow control (before loading conda) ----------------------------------------
-N="${N_PROTONS}"
-hists=(); outputs=("results/benchmarks/accuracy_test_N${N}.csv")
+hists=(); outputs=("results/benchmarks/accuracy_test_${N}.csv" "results/benchmarks/slices_${N}.csv")
 for c in plus minus; do
-    hists+=("results/hist/sim_158gev_pi_${c}_na49_N${N}.csv" "results/hist/sim_31gev_pi_${c}_na61_N${N}.csv"
-            "results/hist/sim_120gev_pi_${c}_na49_N${N}.csv" "results/hist/sim_120gev_pi_${c}_na61_N${N}.csv")
+    hists+=("results/hist/sim_158gev_pi_${c}_na49_${N}.csv" "results/hist/sim_31gev_pi_${c}_na61_${N}.csv"
+            "results/hist/sim_120gev_pi_${c}_na49_${N}.csv" "results/hist/sim_120gev_pi_${c}_na61_${N}.csv")
     for f in "compare_158gev_pi_${c}_na49" "compare_31gev_pi_${c}_na61" \
              "sim_120gev_pi_${c}_na49grid" "sim_120gev_pi_${c}_na61grid"; do
-        outputs+=("results/figures/${f}_N${N}.png" "results/figures/${f}_N${N}.pdf")
+        outputs+=("${FIG_DIR}/${f}_${N}.png" "${FIG_DIR}/${f}_${N}.pdf")
     done
 done
-flow_require "run slurm/04_analyze.slurm with N_PROTONS=${N} first" "${hists[@]}"
+flow_require "run slurm/04_analyze.slurm with N_PROTONS=${N_PROTONS} N_CHUNKS=${N_CHUNKS} first" "${hists[@]}"
 data_in=()
 for s in na49_158gev na61_31gev; do for c in plus minus; do data_in+=("data/processed/${s}_pi_${c}.csv"); done; done
 flow_require "run slurm/02_parse.slurm first" "${data_in[@]}"
@@ -61,5 +64,5 @@ conda activate pion-pipeline
 flow_log "python $(which python)"
 export MPLBACKEND=Agg MPLCONFIGDIR="${TMPDIR:-/tmp}/mpl_${SLURM_JOB_ID}"   # no display; writable cache
 python -I scripts/05_compare.py --hist-dir results/hist --data-dir data/processed \
-    --fig-dir results/figures --bench-dir results/benchmarks --n-protons "${N_PROTONS}"
+    --fig-dir "${FIG_DIR}" --bench-dir results/benchmarks --n-protons "${N_PROTONS}" --n-chunks "${N_CHUNKS}"
 echo "[$(date '+%Y-%m-%d %H:%M:%S')] done"

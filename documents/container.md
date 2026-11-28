@@ -48,9 +48,9 @@ every secondary particle.
 | `-n` | number of events | 1000 (test) |
 | `-l` | Geant4 physics list|not set (default `FTFP_BERT`) |
 | `-y` | interactive y/n checking configuration | always set |
-| `-f` | output ROOT file name | `p<E>GeV_C_N<N>.root` (e.g. `p31GeV_C_N1000.root`) |
-| `-k` | Directory to write the output file into | `data/sim/` |
-| `-x` | Run number; also the 2nd random seed (`/random/setSeeds <energy> <run number>` in `g4na49.cc`), so the same `-e`/`-x` reproduces a run exactly and a different `-x` gives an independent one. Verified 2026-11-11 (job 622123: 31 GeV, N=200, `-x 5000` twice gave identical trees, `-x 5001` differed). Files are not byte-identical (ROOT header metadata), so compare contents, not checksums. The 1st seed is the `-e` string: `/random/setSeeds` accepts a decimal value and keeps its integer part (job 625459: `30.075902` and `30` give the same engine state), so the three momenta get seeds 30, 119, 157. Same-seed check repeated at T = 30.075902 GeV (job 625461): `-x 5000` twice identical, `-x 5001` different | `SEED_BASE` + array task index (1000, 1001, 1002); g4na49 default 1 |
+| `-f` | output ROOT file name | `p<E>GeV_C_N<N>.root` (e.g. `p31GeV_C_N1000.root`), or `p<E>GeV_C_N<N>_c<i>of<k>.root` for chunk i of k (written as `.partial.root`, renamed on success) |
+| `-k` | Directory to write the output file into | `/sim` inside the container = `SIM_DIR` on scratch (`config/pipeline.env`), bound with `--bind ${SIM_DIR}:/sim` |
+| `-x` | Run number; also the 2nd random seed (`/random/setSeeds <energy> <run number>` in `g4na49.cc`), so the same `-e`/`-x` reproduces a run exactly and a different `-x` gives an independent one. Verified 2026-11-11 (job 622123: 31 GeV, N=200, `-x 5000` twice gave identical trees, `-x 5001` differed). Files are not byte-identical (ROOT header metadata), so compare contents, not checksums. The 1st seed is the `-e` string: `/random/setSeeds` accepts a decimal value and keeps its integer part (job 625459: `30.075902` and `30` give the same engine state), so the three momenta get seeds 30, 119, 157. Same-seed check repeated at T = 30.075902 GeV (job 625461): `-x 5000` twice identical, `-x 5001` different | `SEED_BASE + e + 1000·c` for energy index e and chunk c (see "Seeds" below); g4na49 default 1 |
 
 
 ## Known issues
@@ -64,8 +64,8 @@ every secondary particle.
   so ROOT printed `error: unable to make temporary file` (job 574006; the run
   itself still completed). `slurm/03_simulate.slurm` now sets
   `SINGULARITYENV_TMPDIR` to a per-task directory
-  `data/sim/.tmp_<jobid>_<task>/`, created before the run and removed when the
-  task ends. Do the same when running g4na49 by hand.
+  `${SIM_TMP_DIR}/tmp_<jobid>_<task>/` on scratch (bound as `/simtmp`), created
+  before the run and removed when the task ends. Do the same when running g4na49 by hand.
 
 
 ## Citations
@@ -74,3 +74,38 @@ every secondary particle.
   J. Allison et al., *Nucl. Instrum. Meth. A* 835 (2016) 186.
 - Singularity: G. M. Kurtzer, V. Sochat, M. W. Bauer, *PLoS ONE* 12 (2017) e0177459.
 - g4numi: M. Kordosky
+
+## Seeds
+
+`slurm/03_simulate.slurm` gives every task a fixed seed pair, not a job-ID-based one, so a
+rerun reproduces its events exactly:
+
+- **1st seed:** the integer part of `-e`, the kinetic energy in GeV: 30, 119 and 157 for
+  31, 120 and 158 GeV/c.
+- **2nd seed (`-x`):** `RUN_ID = SEED_BASE + e + 1000·c`, where `e` is the energy index
+  in `ENERGIES` (0, 1, 2) and `c` is the chunk index (0 … `N_CHUNKS`−1). The script
+  allows `N_CHUNKS` ≤ 1000, so within one run every (energy, chunk) gets a different
+  `RUN_ID`. With `N_CHUNKS=1` it is `SEED_BASE + e`, the same as before chunking.
+
+With the default `SEED_BASE=1000`:
+
+| Energy (GeV/c) | 1st seed | `-x` for chunk 0 | chunk 1 | chunk 2 | chunk 3 |
+| --- | --- | --- | --- | --- | --- |
+| 31 | 30 | 1000 | 2000 | 3000 | 4000 |
+| 120 | 119 | 1001 | 2001 | 3001 | 4001 |
+| 158 | 157 | 1002 | 2002 | 3002 | 4002 |
+
+Each chunk simulates `N_PROTONS / N_CHUNKS` protons; the chunk index and count are written
+to the file name (`p<p>GeV_C_N<N>_c<c>of<k>.root`) and `.runinfo.txt`.
+
+**Runs with the same seeds share events.** A run's first events depend only on its seed
+pair, so two runs that use the same pair start with identical events:
+- With `N_CHUNKS=1`, the N=10⁶ run is the first 10⁶ protons of the N=10⁷ run, for every
+  energy.
+- Chunk `c` of two chunked runs with the same `SEED_BASE` likewise shares its leading
+  events.
+
+This is acceptable for convergence studies, where results at larger N contain those at
+smaller N. Do not treat such runs as independent. To get an independent sample, change
+`SEED_BASE` by at least 1000 × `N_CHUNKS`, so that no `RUN_ID` repeats. The chunking test
+(README "Chunking") uses `SEED_BASE=5000` for the 4-chunk run for this reason.

@@ -1,6 +1,6 @@
 # Simulation output (g4na49 ROOT files)
 
-What is in `data/sim/p<E>GeV_C_N<N>.root`, what each quantity means, and its units.
+What is in `${SIM_DIR}/p<E>GeV_C_N<N>.root` (and its chunks `..._c<i>of<k>.root`; `SIM_DIR` is on scratch, see `config/pipeline.env`), what each quantity means, and its units.
 Inspected 2026-11-12 on `p158GeV_C_N1000.root` (srun jobs 625389 failed, 625390, 625391; see
 `documents/benchmarks.md`). Meanings come from the g4na49 source in the image,
 `/opt/src/g4numi/` in `g4numi_11.4.2.sif`. Paths below are relative to that directory.

@@ -12,11 +12,14 @@
 # =============================================================================
 # 03_simulate.slurm -- Stage 3: simulate p + C -> X with g4na49 (Geant4)
 #
-# One array task per beam momentum. Task i runs ENERGIES[i] (default 31 120 158),
+# One array task per (beam momentum, chunk). With N_CHUNKS = k (default 1) the array
+# is 0..(n_energies*k - 1); task t runs energy ENERGIES[t / k] and chunk t % k, each
+# chunk simulating N_PROTONS / k protons with its own seed (see "seeds" below).
+# Submit with --array=0-$((3*k-1)) (run_pipeline.sh does this). Energies (default 31 120 158) are
 # read as beam MOMENTUM in GeV/c. g4na49's -e is Geant4 kinetic energy, so each
 # momentum p is converted to T = sqrt(p^2 + m_p^2) - m_p before it is passed on
 # (see documents/container.md). Each task writes one ROOT file plus a small
-# run-info file to SIM_DIR.
+# run-info file to SIM_DIR (config/pipeline.env: scratch, not the repo).
 #
 # Usage (from the repo root):
 #   mkdir -p logs
@@ -24,6 +27,7 @@
 #   sbatch --export=ALL,N_PROTONS=10000 slurm/03_simulate.slurm
 #   sbatch --time=00:30:00 --export=ALL,N_PROTONS=10000000 slurm/03_simulate.slurm  # larger N: raise --time
 #   sbatch --export=ALL,FORCE=1 slurm/03_simulate.slurm     # overwrite outputs
+#   sbatch --array=0-11 --export=ALL,N_PROTONS=100000000,N_CHUNKS=4 slurm/03_simulate.slurm
 #
 # Flow control: fails if the image or its .sha256 is missing; skips a task whose
 # .root and .runinfo.txt for this N exist and are newer than the image, unless
@@ -42,39 +46,51 @@ read -r -a ENERGIES <<< "${ENERGIES:-31 120 158}"   # beam momenta, GeV/c, one p
 N_PROTONS="${N_PROTONS:-1000}"             # beam protons per energy
 TARGET="${TARGET:-C}"                      # g4na49 predefined target (carbon)
 PARTICLE="${PARTICLE:-proton}"
-SEED_BASE="${SEED_BASE:-1000}"             # run ID = SEED_BASE + task index
+SEED_BASE="${SEED_BASE:-1000}"             # run ID = SEED_BASE + energy index + 1000 * chunk
+N_CHUNKS="${N_CHUNKS:-1}"                  # chunks per energy
 PHYSICS_LIST="${PHYSICS_LIST:-}"           # empty = g4na49 default (FTFP_BERT)
-SIM_DIR="${SIM_DIR:-data/sim}"             # relative to repo root
+# SIM_DIR and SIM_TMP_DIR come from config/pipeline.env (absolute paths on scratch)
 FORCE="${FORCE:-0}"
 G4NA49_DIR="${G4NA49_DIR:-/opt/build/g4numi}"   # inside the image (documents/container.md)
 
 TASK="${SLURM_ARRAY_TASK_ID:?this script must be submitted as an array job}"
-(( TASK < ${#ENERGIES[@]} )) || {
-    echo "ERROR: array task ${TASK} has no energy (ENERGIES has ${#ENERGIES[@]} entries)" >&2
-    exit 1
-}
-E="${ENERGIES[$TASK]}"                     # beam momentum p [GeV/c]; also the file-name tag
+log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"; }
+fail() { local m="[$(date '+%Y-%m-%d %H:%M:%S')] ERROR (03 simulate task ${TASK}): $*"; echo "${m}" >&2; echo "${m}"; exit 1; }
+[[ "${N_CHUNKS}" =~ ^[1-9][0-9]*$ ]] && (( N_CHUNKS <= 1000 )) || fail "N_CHUNKS must be 1..1000, got '${N_CHUNKS}'"
+(( N_PROTONS % N_CHUNKS == 0 )) || fail "N_PROTONS=${N_PROTONS} is not divisible by N_CHUNKS=${N_CHUNKS}"
+N_TASKS=$(( ${#ENERGIES[@]} * N_CHUNKS ))
+(( TASK < N_TASKS )) || fail "array task ${TASK} has no (energy, chunk): ${#ENERGIES[@]} energies x ${N_CHUNKS} chunks = ${N_TASKS} tasks"
+# A wrong --array would silently leave chunks out of the merge, so the array size must match.
+if [[ -n "${SLURM_ARRAY_TASK_COUNT:-}" && "${SLURM_ARRAY_TASK_COUNT}" != "${N_TASKS}" ]]; then
+    fail "the array has ${SLURM_ARRAY_TASK_COUNT} tasks but ${#ENERGIES[@]} energies x N_CHUNKS=${N_CHUNKS} need ${N_TASKS}; submit with --array=0-$((N_TASKS - 1))"
+fi
+E_IDX=$(( TASK / N_CHUNKS ))
+CHUNK=$(( TASK % N_CHUNKS ))
+N_CHUNK_PROTONS=$(( N_PROTONS / N_CHUNKS ))
+E="${ENERGIES[$E_IDX]}"                     # beam momentum p [GeV/c]; also the file-name tag
 # Kinetic energy for -e. M_PROTON_GEV is G4Proton's PDG mass in the image
 # (938.272013 MeV, printed by a test program on 2026-11-12), so Geant4 turns T
 # back into exactly p. T is rounded to 1e-6 GeV (momentum error < 1e-6 GeV/c).
 M_PROTON_GEV=0.938272013
 T_KIN=$(awk -v p="${E}" -v m="${M_PROTON_GEV}" 'BEGIN { printf "%.6f", sqrt(p*p + m*m) - m }')
-# Fixed (not job-ID based) so re-running the pipeline gives identical results.
-# -x is g4na49's 2nd random seed. The 1st is the -e value: Geant4's
-# /random/setSeeds keeps only its integer part (30, 119, 157 for 31/120/158 GeV/c),
-# so the three momenta still get different seeds; see documents/container.md.
-RUN_ID=$(( SEED_BASE + TASK ))
+# Seeds, fixed (not job-ID based) so re-running the pipeline gives identical results.
+# -x is g4na49's 2nd random seed: RUN_ID = SEED_BASE + energy index + 1000 * chunk, unique
+# for every (energy, chunk) of a run (N_CHUNKS <= 1000, < 1000 energies). With N_CHUNKS=1
+# it is SEED_BASE + energy index, as before. The 1st seed is the -e value: Geant4's
+# /random/setSeeds keeps only its integer part (30, 119, 157 for 31/120/158 GeV/c).
+# See documents/container.md ("Seeds").
+RUN_ID=$(( SEED_BASE + E_IDX + 1000 * CHUNK ))
 
-TAG="p${E}GeV_${TARGET}_N${N_PROTONS}"
+TAG="p${E}GeV_${TARGET}_N${N_PROTONS}"          # N = total protons for this energy
+(( N_CHUNKS > 1 )) && TAG="${TAG}_c${CHUNK}of${N_CHUNKS}"
 OUT="${SIM_DIR}/${TAG}.root"
 PARTIAL="${TAG}.partial.root"              # g4na49 writes here; renamed on success
 INFO="${SIM_DIR}/${TAG}.runinfo.txt"
 
-mkdir -p "${SIM_DIR}"
+[[ "${SIM_DIR}" = /* && "${SIM_TMP_DIR}" = /* ]] || fail "SIM_DIR and SIM_TMP_DIR must be absolute (config/pipeline.env)"
+mkdir -p "${SIM_DIR}" "${SIM_TMP_DIR}"
 
-log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"; }
-
-log "task ${TASK}/${#ENERGIES[@]}: ${PARTICLE} on ${TARGET} at p = ${E} GeV/c (T = ${T_KIN} GeV), N=${N_PROTONS}, run ID ${RUN_ID}"
+log "task ${TASK}/${N_TASKS}: ${PARTICLE} on ${TARGET} at p = ${E} GeV/c (T = ${T_KIN} GeV), chunk ${CHUNK}/${N_CHUNKS}: ${N_CHUNK_PROTONS} of N=${N_PROTONS} protons, run ID ${RUN_ID}, SIM_DIR ${SIM_DIR}"
 log "job ${SLURM_ARRAY_JOB_ID:-?}_${TASK} on $(hostname)"
 
 # --- flow control (documents/flow_control.md) ------------------------------------
@@ -84,7 +100,7 @@ log "job ${SLURM_ARRAY_JOB_ID:-?}_${TASK} on $(hostname)"
 # task's cgroup memory peak. Here: both files exist, the .sha256 names this .sif
 # and is newer than it (a rebuilt image without a new checksum fails).
 source slurm/lib/flow.sh
-FLOW_STAGE="03 simulate task ${TASK} (p=${E} GeV/c, N=${N_PROTONS})"
+FLOW_STAGE="03 simulate task ${TASK} (p=${E} GeV/c, N=${N_PROTONS}, chunk ${CHUNK}/${N_CHUNKS})"
 flow_require "build the image with slurm/00_build_sif.slurm (or run_pipeline.sh)" "${SIF}" "${SIF}.sha256"
 [[ "$(awk '{print $2}' "${SIF}.sha256")" == "${SIF}" ]] \
     || flow_die "${SIF}.sha256 does not name ${SIF}; regenerate it with slurm/00_build_sif.slurm (FORCE_SIF=1)"
@@ -94,6 +110,9 @@ flow_require "build the image with slurm/00_build_sif.slurm (or run_pipeline.sh)
 # in the file name (SEED_BASE, PHYSICS_LIST, TARGET, PARTICLE) are not compared:
 # after changing them, submit with FORCE=1.
 flow_skip_if_current --outputs "${OUT}" "${INFO}" --inputs "${SIF}"
+# Free space: ~24 MB per 1e6 protons at most (README "Disk"); require 2x the estimate.
+need_mb=$(( (N_CHUNK_PROTONS / 1000000 + 1) * 48 ))
+flow_require_space "${SIM_DIR}" "${need_mb}"
 
 command -v singularity >/dev/null || module load singularity   # match 00_build_sif.slurm
 
@@ -101,8 +120,8 @@ command -v singularity >/dev/null || module load singularity   # match 00_build_
 # Flags: see documents/container.md
 #   -t target  -p beam particle  -e kinetic energy [GeV]  -n events  -y no prompt
 #   -f output file name  -k output directory  -x run ID  -l physics list
-g4_args=( -t "${TARGET}" -p "${PARTICLE}" -e "${T_KIN}" -n "${N_PROTONS}" -y
-          -f "${PARTIAL}" -k "/work/${SIM_DIR}" -x "${RUN_ID}" )
+g4_args=( -t "${TARGET}" -p "${PARTICLE}" -e "${T_KIN}" -n "${N_CHUNK_PROTONS}" -y
+          -f "${PARTIAL}" -k /sim -x "${RUN_ID}" )
 [[ -n "${PHYSICS_LIST}" ]] && g4_args+=( -l "${PHYSICS_LIST}" )
 
 log "command: g4na49 ${g4_args[*]}"
@@ -113,18 +132,19 @@ rm -f "${SIM_DIR}/${PARTIAL}"
 # host TMPDIR (e.g. /local/scr/...) is not visible inside the container, which
 # caused "error: unable to make temporary file", so give each task its own
 # directory inside the bound repo and remove it when the task ends.
-TASK_TMP="${SIM_DIR}/.tmp_${SLURM_ARRAY_JOB_ID:-${SLURM_JOB_ID:-local}}_${TASK}"
+TASK_TMP="${SIM_TMP_DIR}/tmp_${SLURM_ARRAY_JOB_ID:-${SLURM_JOB_ID:-local}}_${TASK}"
 mkdir -p "${TASK_TMP}"
 trap 'rm -rf "${TASK_TMP:?}"' EXIT
 
 # --- run ----------------------------------------------------------------------
-# --bind repo -> /work so the container can write into SIM_DIR
+# --bind SIM_DIR -> /sim (output) and SIM_TMP_DIR -> /simtmp (TMPDIR); the repo is not
+# bound: g4na49 needs nothing from it.
 # </dev/null: if g4na49 ever asks a question anyway, it fails instead of hanging
 start=$(date +%s.%N)
 # Inside the container: add g4na49's library folder to LD_LIBRARY_PATH, then
 # run it. $0 = G4NA49_DIR, "$@" = the g4na49 arguments (passed safely, no quoting issues).
-SINGULARITYENV_TMPDIR="/work/${TASK_TMP}" \
-singularity exec --bind "${PROJECT_DIR}:/work" --pwd /work "${SIF}" \
+SINGULARITYENV_TMPDIR="/simtmp/$(basename "${TASK_TMP}")" \
+singularity exec --bind "${SIM_DIR}:/sim" --bind "${SIM_TMP_DIR}:/simtmp" --pwd /sim "${SIF}" \
     bash -c 'export LD_LIBRARY_PATH="$0:${LD_LIBRARY_PATH:-}"; exec "$0/g4na49" "$@"' \
     "${G4NA49_DIR}" "${g4_args[@]}" < /dev/null
 elapsed=$(awk -v a="${start}" -v b="$(date +%s.%N)" 'BEGIN { printf "%.2f", b - a }')   # g4na49 wall time, s
@@ -166,7 +186,10 @@ cat > "${INFO}" <<EOF
 beam_momentum_GeV_c=${E}
 kinetic_energy_GeV=${T_KIN}
 proton_mass_GeV=${M_PROTON_GEV}
-n_protons=${N_PROTONS}
+n_protons=${N_CHUNK_PROTONS}
+n_protons_total=${N_PROTONS}
+n_chunks=${N_CHUNKS}
+chunk=${CHUNK}
 target=${TARGET}
 particle=${PARTICLE}
 run_id=${RUN_ID}

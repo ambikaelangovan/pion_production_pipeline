@@ -24,7 +24,10 @@ FLOW_STAGE="${FLOW_STAGE:-stage}"
 # exits non-zero without a message (download job 712845 did, before this trap).
 # -E: the trap also fires inside functions.
 set -E
-trap 'echo "[$(date "+%Y-%m-%d %H:%M:%S")] ERROR (${FLOW_STAGE}): command failed with exit $? at ${BASH_SOURCE[0]:-?}:${LINENO}: ${BASH_COMMAND}" | tee /dev/stderr' ERR
+# $? is saved first (a command substitution would reset it). The message goes to fd 2 with
+# >&2, never `tee /dev/stderr`: reopening /dev/stderr truncates the job's .err file and
+# erased a Python traceback (job 713001).
+trap '_flow_rc=$?; _flow_msg="[$(date "+%Y-%m-%d %H:%M:%S")] ERROR (${FLOW_STAGE}): command failed with exit ${_flow_rc} at ${BASH_SOURCE[0]:-?}:${LINENO}: ${BASH_COMMAND}"; echo "${_flow_msg}" >&2; echo "${_flow_msg}"' ERR
 
 flow_log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"; }
 
@@ -103,4 +106,21 @@ flow_skip_if_current() {
         exit 0
     fi
     flow_log "RUN (${FLOW_STAGE}): ${FLOW_REASON}"
+}
+
+# flow_require_space <dir> <MiB>: fail unless the filesystem holding <dir> has at least
+# <MiB> free, and (Lustre) the user's block quota, if one is set, leaves that much.
+flow_require_space() {
+    local dir="$1" need="$2" avail quota_line used limit
+    avail=$(df -Pm "${dir}" | awk 'NR==2 {print $4}')
+    [[ "${avail}" =~ ^[0-9]+$ ]] || flow_die "cannot read free space of ${dir}"
+    (( avail >= need )) || flow_die "only ${avail} MiB free on the filesystem of ${dir}, need ${need} MiB"
+    if command -v lfs >/dev/null 2>&1 && quota_line=$(lfs quota -q -u "$(id -un)" "${dir}" 2>/dev/null | head -1); then
+        read -r _ used _ limit _ <<< "${quota_line}"
+        used="${used%\*}"
+        if [[ "${limit}" =~ ^[0-9]+$ && "${limit}" -gt 0 && "${used}" =~ ^[0-9]+$ ]]; then
+            (( (limit - used) / 1024 >= need )) || flow_die "Lustre quota leaves $(( (limit - used) / 1024 )) MiB in ${dir}, need ${need} MiB"
+        fi
+    fi
+    flow_log "space check: ${avail} MiB free for ${dir} (need ${need} MiB)"
 }

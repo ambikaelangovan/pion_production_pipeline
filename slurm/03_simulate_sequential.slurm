@@ -15,8 +15,9 @@
 # Used for the array-vs-sequential comparison (README "Benchmarks"). For each
 # energy it runs slurm/03_simulate.slurm as a plain script with
 # SLURM_ARRAY_TASK_ID set, so the simulation itself is identical; the inner runs
-# set NO_BENCHMARK=1 so only this job is recorded. Outputs go to SIM_DIR
-# (default data/sim/sequential, so a concurrent array run is not overwritten).
+# set NO_BENCHMARK=1 so only this job is recorded. Outputs go to SEQ_SIM_DIR
+# (default <SIM_DIR from config/pipeline.env>/sequential, so a concurrent array run
+# is not overwritten).
 # The cgroup memory peak in each .runinfo.txt is the job's peak so far (the
 # runs share one cgroup), so only the last one is the job-wide peak.
 #
@@ -28,8 +29,9 @@ set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?run this with sbatch from the repo root}"
 source slurm/lib/benchmark_hook.sh   # records this job in documents/benchmarks.md when it ends
 
+source config/pipeline.env
 read -r -a ENERGIES <<< "${ENERGIES:-31 120 158}"
-export SIM_DIR="${SIM_DIR:-data/sim/sequential}"
+export SIM_DIR="${SEQ_SIM_DIR:-${SIM_DIR}/sequential}" N_CHUNKS=1
 export SLURM_ARRAY_JOB_ID="${SLURM_JOB_ID}"     # names the per-run temp dirs and the runinfo job field
 log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"; }
 

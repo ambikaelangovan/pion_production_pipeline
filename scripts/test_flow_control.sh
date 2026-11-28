@@ -102,10 +102,10 @@ for c in "${cases[@]}"; do
     analyze_run)         run_case "$c" RUN  "${S[@]}"  slurm/04_analyze.slurm ;;
     analyze_skip)        run_case "$c" SKIP "${S[@]}"  slurm/04_analyze.slurm ;;
     analyze_force_run)   run_case "$c" RUN  "${SF[@]}" "${PIN[@]}" slurm/04_analyze.slurm ;;
-    analyze_touch_run)   touch data/sim/p120GeV_C_N${N}.root                          # input newer than outputs
+    analyze_touch_run)   touch "${SIM_DIR}/p120GeV_C_N${N}.root"                          # input newer than outputs
                          run_case "$c" RUN  "${S[@]}"  "${PIN[@]}" slurm/04_analyze.slurm ;;
     analyze_no_31_fail|analyze_no_120_fail|analyze_no_158_fail)
-                         p="${c#analyze_no_}"; p="${p%_fail}"; aside "data/sim/p${p}GeV_C_N${N}.root"
+                         p="${c#analyze_no_}"; p="${p%_fail}"; aside "${SIM_DIR}/p${p}GeV_C_N${N}.root"
                          run_case "$c" FAIL "${S[@]}" slurm/04_analyze.slurm; restore ;;
     compare_run)         run_case "$c" RUN  "${S[@]}" slurm/05_compare.slurm ;;
     compare_skip)        run_case "$c" SKIP "${S[@]}" slurm/05_compare.slurm ;;
