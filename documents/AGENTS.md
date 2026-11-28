@@ -16,7 +16,7 @@
   ```
 
 - Use `eval $(conda shell.bash hook)` to enable Conda for the current shell; do not modify the user's shell startup files (including `.bashrc`).
-- Every SLURM script (or `srun`/`--wrap` command) that runs Python must load `miniforge3`, activate `pion-pipeline` explicitly, and check that `which python` points into that environment before running anything, failing otherwise:
+- Every SLURM script (or `srun`/`--wrap` command) that runs Python must load `miniforge3`, activate `pion-pipeline` explicitly (the stage scripts use `PIPELINE_CONDA_ENV` from `config/pipeline.env`, default `pion-pipeline`), and check that `which python` points into that environment before running anything, failing otherwise:
 
   ```bash
   module load miniforge3

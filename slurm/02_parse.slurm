@@ -23,6 +23,7 @@ cd "${SLURM_SUBMIT_DIR:?run this with sbatch from the repo root}"
 source slurm/lib/benchmark_hook.sh   # records this job in documents/benchmarks.md when it ends
 source slurm/lib/flow.sh
 FLOW_STAGE="02 parse"
+source config/pipeline.env                 # PIPELINE_CONDA_ENV
 
 flow_log "job ${SLURM_JOB_ID:-?} on $(hostname), FORCE=${FORCE}"
 inputs=(data/raw/extracted/na49_pc_158gev/pcpaper.tex data/raw/extracted/na61shine_pc_31gev/submit.tex)
@@ -35,7 +36,7 @@ flow_skip_if_current --outputs "${outputs[@]}" --inputs "${inputs[@]}" scripts/0
 # Python environment (documents/AGENTS.md): never rely on the submitting shell's python
 module load miniforge3
 eval $(conda shell.bash hook)
-conda activate pion-pipeline
+conda activate "${PIPELINE_CONDA_ENV:-pion-pipeline}"   # config/pipeline.env
 [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] || { echo "ERROR: wrong python: $(which python)" >&2; exit 1; }
 
 echo "[$(date '+%Y-%m-%d %H:%M:%S')] job ${SLURM_JOB_ID} on $(hostname), python $(which python)"

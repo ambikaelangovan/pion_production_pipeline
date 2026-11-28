@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pions from proton–carbon collisions</title>
+<meta name="description" content="How pion production in proton–carbon collisions changes from 31 to 120 to 158 GeV/c beam momentum: a Geant4 simulation compared with NA49 and NA61/SHINE data.">
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --ink: #1d1d1b; --ink-2: #4a4a45; --muted: #6b6b64;
+    --rule: #e3e1da; --accent: #256abf; --warn-bg: #fff6e5; --warn-rule: #e0a526;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --surface: #1f1f1d; --ink: #f0efec; --ink-2: #c9c8c0; --muted: #9c9b93;
+      --rule: #35352f; --accent: #6da7ec; --warn-bg: #2b2414; --warn-rule: #c98500;
+      color-scheme: dark;
+    }
+    figure img { background: #fff; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1, h2, h3, .lede, figcaption, table, .meta, nav {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; letter-spacing: -0.01em; }
+  h2 { font-size: 1.3rem; margin: 2.8rem 0 .6rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+  h3 { font-size: 1.05rem; margin: 1.6rem 0 .4rem; }
+  .lede { font-size: 1.1rem; color: var(--ink-2); margin: 0 0 1rem; }
+  .meta { font-size: .85rem; color: var(--muted); }
+  a { color: var(--accent); }
+  p { margin: .7rem 0; }
+  figure { margin: 1.6rem 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; }
+  figure.wide { margin-left: calc(-1 * clamp(0rem, (100vw - 46rem) / 2, 8rem)); margin-right: calc(-1 * clamp(0rem, (100vw - 46rem) / 2, 8rem)); }
+  figcaption { font-size: .92rem; color: var(--ink-2); margin-top: .5rem; line-height: 1.5; }
+  figcaption b { color: var(--ink); }
+  .answer { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .9rem 1.2rem; }
+  .answer ul { margin: .3rem 0; padding-left: 1.2rem; }
+  .answer li { margin: .35rem 0; }
+  .issue { background: var(--warn-bg); border-left: 4px solid var(--warn-rule); padding: .8rem 1.1rem; border-radius: 0 6px 6px 0; }
+  .tablewrap { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; font-size: .92rem; min-width: 30rem; width: 100%; }
+  th, td { padding: .4rem .6rem; border-bottom: 1px solid var(--rule); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-weight: 600; color: var(--ink-2); }
+  td.data { font-weight: 600; }
+  nav { font-size: .9rem; margin: 1.2rem 0 0; }
+  nav a { margin-right: 1rem; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  @media (max-width: 40rem) { body { font-size: 16px; } h1 { font-size: 1.6rem; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Pions from proton–carbon collisions</h1>
+<p class="lede">What happens when a fast proton hits a carbon nucleus, and how does it change as the proton gets faster? A simulation study at 31, 120 and 158&nbsp;GeV/c.</p>
+<p class="meta">Geant4 11.4.2 simulation, 100 million protons per beam momentum, compared with the NA49 and NA61/SHINE experiments. Results from commit <code>888be28</code>, November 2026. <a href="https://github.com/ambikaelangovan/pion_production_pipeline">Code, data and full details on GitHub</a>.</p>
+<nav><a href="#why">Why it matters</a><a href="#answer">The answer</a><a href="#data">Against data</a><a href="#issue">Open issue</a></nav>
+
+<h2 id="why">The question and why it matters</h2>
+<p>Neutrino beams, such as Fermilab's NuMI beam, are made by firing protons into a graphite (carbon) target. The collisions spray out short-lived particles called <b>pions</b>. Magnets focus them, and as they fly down a long tunnel they decay into neutrinos. How many neutrinos the beam carries, and at what energies, depends directly on how many pions come out of the target and in which directions. Every neutrino experiment on such a beam therefore needs an accurate model of pion production in proton–carbon collisions.</p>
+<p>Physicists use the Geant4 simulation toolkit for this. Its models are checked against a few dedicated measurements: NA49 at CERN measured pions from protons on a thin carbon target at 158&nbsp;GeV/c, and NA61/SHINE did the same at 31&nbsp;GeV/c. NuMI itself uses 120&nbsp;GeV/c protons.</p>
+<p>This project asks: <b>how does pion production in proton–carbon collisions change as the beam momentum rises from 31 to 120 to 158&nbsp;GeV/c</b>, and how well does Geant4 reproduce the measurements where they exist? It runs the simulation as an automated, reproducible pipeline on a computing cluster, from downloading the published data to this report.</p>
+
+<h2 id="answer">The answer, according to the simulation</h2>
+<div class="answer">
+<ul>
+  <li><b>More pions.</b> Each collision that makes new particles produces about 3.0 positive pions (π⁺) at 31&nbsp;GeV/c, 4.5 at 120 and 4.8 at 158&nbsp;GeV/c. Negative pions (π⁻) follow the same trend, 2.5 → 4.1 → 4.4. Most of the increase happens between 31 and 120&nbsp;GeV/c.</li>
+  <li><b>Slightly harder sideways kicks.</b> The average sideways (transverse) momentum of the pions rises only modestly, by 8–9%, from about 0.29 to 0.31&nbsp;GeV/c.</li>
+  <li><b>Closer to equal numbers of π⁻ and π⁺.</b> There are always fewer π⁻ than π⁺, because the colliding proton and nucleus carry positive charge. The ratio rises from 0.86 to 0.91.</li>
+</ul>
+</div>
+
+<figure>
+  <img src="img/multiplicity_vs_momentum.png" alt="Two panels, π⁺ and π⁻: pions per collision rising with beam momentum, with the NA49 point at 158 GeV/c below the simulation." width="990" height="550" loading="lazy">
+  <figcaption><b>Pions per collision vs beam momentum.</b> Solid line: all pions in the simulation. Dashed line: only the pions in the range NA49 measured (forward and slightly backward). Diamond: NA49's measurement in that same range. The simulation rises steeply from 31 to 120&nbsp;GeV/c and levels off. At 158&nbsp;GeV/c it gives about 25–30% more pions than NA49 measured.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/mean_pt_vs_momentum.png" alt="Two panels: mean transverse momentum rising slightly with beam momentum; NA49 points close to or above the simulation." width="990" height="550" loading="lazy">
+  <figcaption><b>Average sideways momentum of the pions.</b> It grows only a little with beam momentum. In the range NA49 measured, the simulation's average is 0.29&nbsp;GeV/c for both charges, against NA49's 0.32 (π⁺) and 0.31 (π⁻) GeV/c: the simulated pions are slightly too soft.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/dndxf_pi_plus.png" alt="Distribution of π⁺ along the beam direction for three beam momenta on a log scale, peaked at zero, with NA49 points at 158 GeV/c." width="880" height="616" loading="lazy">
+  <figcaption><b>Where the π⁺ go along the beam direction.</b> The horizontal axis, x<sub>F</sub>, is the share of the available momentum a pion carries forward (positive) or backward (negative). Most pions are slow in the collision's own frame, so they pile up near zero, and the pile grows with beam momentum. Against NA49 at 158&nbsp;GeV/c (diamonds), the simulation has about 35% too many pions near zero and too few going forward.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/ratio_vs_xf.png" alt="Ratio of π⁻ to π⁺ against x_F: simulation flat around 0.85 for all three momenta; NA49 falls from 0.97 to 0.31 going forward." width="880" height="616" loading="lazy">
+  <figcaption><b>Negative to positive pions, along the beam direction.</b> In the measurement (diamonds) the share of π⁻ drops sharply for fast forward pions, from almost equal at x<sub>F</sub>&nbsp;=&nbsp;0 to about one π⁻ per three π⁺ at x<sub>F</sub>&nbsp;=&nbsp;0.5. The simulation at 158&nbsp;GeV/c stays near 0.8–0.9 (at 31&nbsp;GeV/c it dips to about 0.7). This is the clearest disagreement in shape.</figcaption>
+</figure>
+
+<h2 id="data">How well Geant4 matches the measurements</h2>
+<p>The comparison uses each experiment's own bins and uncertainties. Overall the simulation produces too many pions, by an amount far larger than the measurement uncertainties:</p>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Measurement</th><th>Simulation ÷ data, summed over the measured bins</th></tr></thead>
+  <tbody>
+    <tr><td>NA49, 158&nbsp;GeV/c, π⁺</td><td class="data">1.10</td></tr>
+    <tr><td>NA49, 158&nbsp;GeV/c, π⁻</td><td class="data">1.24</td></tr>
+    <tr><td>NA61/SHINE, 31&nbsp;GeV/c, π⁺</td><td class="data">1.36</td></tr>
+    <tr><td>NA61/SHINE, 31&nbsp;GeV/c, π⁻</td><td class="data">1.50</td></tr>
+  </tbody>
+</table>
+</div>
+<p>A value of 1 would be perfect agreement. The experiments' overall normalisation is known to 2.5%, so these differences of 10–50% are not explained by it. With 100 million simulated protons per momentum, the simulation's own statistical uncertainty is about 1%.</p>
+
+<figure class="wide">
+  <img src="img/compare_158gev_pi_plus_na49.png" alt="Grid of 25 panels comparing simulated and measured π⁺ spectra at 158 GeV/c, each with a ratio panel underneath." width="1870" height="2244" loading="lazy">
+  <figcaption><b>π⁺ at 158&nbsp;GeV/c, simulation (red squares) vs NA49 (black circles).</b> Each panel is one slice in x<sub>F</sub>, plotted against sideways momentum, with the simulation-to-data ratio underneath. Near x<sub>F</sub>&nbsp;=&nbsp;0 the simulation is mostly 15–35% high. It matches at x<sub>F</sub>&nbsp;≈&nbsp;0.1–0.15, and going forward it falls to about half the data at x<sub>F</sub>&nbsp;=&nbsp;0.5.</figcaption>
+</figure>
+
+<figure class="wide">
+  <img src="img/compare_31gev_pi_minus_na61.png" alt="Ten panels comparing simulated and measured π⁻ momentum spectra at 31 GeV/c in angle slices, simulation above data at low momentum." width="1870" height="957" loading="lazy">
+  <figcaption><b>π⁻ at 31&nbsp;GeV/c, simulation (red) vs NA61/SHINE (black).</b> Each panel is one range of angles from the beam, plotted against pion momentum. The shapes are similar, but the simulation sits about 1.5 times above the data at every angle, with the largest excess at low momentum and at the smallest angles (1.7 times at 0–20&nbsp;mrad).</figcaption>
+</figure>
+
+<h2 id="issue">The open issue, stated plainly</h2>
+<div class="issue">
+<p><b>The simulation makes 10–50% more pions than both experiments measured, and its forward π⁻/π⁺ ratio has the wrong shape.</b> We have not established why.</p>
+<p>Several possible mistakes in our own analysis were checked and ruled out:</p>
+<ul>
+  <li>the experimental tables were read correctly;</li>
+  <li>pions are not counted twice;</li>
+  <li>pions from decays or secondary collisions are not included;</li>
+  <li>splitting the simulation into chunks does not change the result;</li>
+  <li>both sides are compared over the same range.</li>
+</ul>
+<p>An earlier version of this comparison mixed two different ranges and overstated the excess at 158&nbsp;GeV/c (47–52% instead of 25–29%). That has been corrected here.</p>
+<p>The remaining difference could be how this version of Geant4's FTFP_BERT model behaves at these energies, or how the <code>g4na49</code> program chooses which particles to store. Finding out is left for future work. Until then, the simulated trends above describe <i>the model's prediction</i>, not a measurement, and the 120&nbsp;GeV/c numbers in particular have no data from this project to check them against.</p>
+</div>
+
+<h2>How it was done</h2>
+<p>Every step runs as a job on a Slurm computing cluster, and one command starts the whole chain:</p>
+<ol>
+  <li>download the two published papers' data tables and verify their checksums;</li>
+  <li>parse the tables;</li>
+  <li>simulate 100 million protons hitting a 0.7&nbsp;cm carbon target at each momentum, split into 12 parallel jobs;</li>
+  <li>histogram the pions;</li>
+  <li>compare with the data;</li>
+  <li>write this report.</li>
+</ol>
+<p>The full run took 21 minutes and produced 6.1&nbsp;GB of simulation output. Each stage records what it used, the code version, and how much time and memory it took. A fresh copy of the repository reproduces the test results exactly, following the README.</p>
+
+<footer>
+  <p class="meta">
+    Data: NA49, C. Alt et al., <i>Eur. Phys. J. C</i> 49 (2007) 897; NA61/SHINE, N. Abgrall et al., <i>Phys. Rev. C</i> 84 (2011) 034604.
+    Simulation: Geant4 (Agostinelli et al. 2003; Allison et al. 2006, 2016), FTFP_BERT physics list, via g4na49 from <a href="https://github.com/NuSoftHEP/g4numi">g4numi</a>.
+    Written with AI assistance; every request and change is logged in the repository.
+    <a href="https://github.com/ambikaelangovan/pion_production_pipeline">github.com/ambikaelangovan/pion_production_pipeline</a>
+  </p>
+</footer>
+
+</main>
+</body>
+</html>

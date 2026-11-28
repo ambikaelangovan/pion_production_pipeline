@@ -12,7 +12,7 @@
 # 03_simulate_sequential.slurm -- benchmark variant of stage 3: one job that
 # simulates the energies one after another instead of as an array.
 #
-# Used for the array-vs-sequential comparison (README "Benchmarks"). For each
+# Used for the array-vs-sequential comparison (documents/performance.md). For each
 # energy it runs slurm/03_simulate.slurm as a plain script with
 # SLURM_ARRAY_TASK_ID set, so the simulation itself is identical; the inner runs
 # set NO_BENCHMARK=1 so only this job is recorded. Outputs go to SEQ_SIM_DIR

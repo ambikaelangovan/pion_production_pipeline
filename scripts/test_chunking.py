@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Chunking test (README "Chunking"): merged chunks add up exactly, and agree with one chunk.
+"""Chunking test (documents/running_stages.md, "Chunking"): merged chunks add up exactly, and agree with one chunk.
 
 Inputs in results/hist/ (all from stage 04):
   <tag1>  = N<N>        one chunk per energy        (e.g. SEED_BASE=1000)

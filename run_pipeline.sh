@@ -79,7 +79,7 @@ mkdir -p logs
 log "repo ${REPO} @ $(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
 log "N_PROTONS=${N_PROTONS} N_CHUNKS=${N_CHUNKS} FORCE=${FORCE} FORCE_SIF=${FORCE_SIF} partition=${SBATCH_PARTITION} dry-run=${DRY_RUN}"
 
-# --- simulate resources from the scaling benchmark (README "Benchmarks") -----------------
+# --- simulate resources from the scaling benchmark (documents/performance.md) -----------------
 # Measured per task on batch (results/benchmarks/scaling_fit.csv): wall = a + b*N with
 # a ~7 s and b = 22-32 us/proton (max 32.2 +- 1.9 us at 120 GeV/c). Estimate with
 # a = 10 s, b = 36 us, request twice that, at least 10 min. cgroup memory peak (mostly page
@@ -95,9 +95,9 @@ SIM_RES=(--array="0-$(( N_SIM_TASKS - 1 ))" --time="${sim_time_min}"
          --mem="$( if (( N_CHUNK_PROTONS > 10000000 )); then echo 3G; elif (( N_CHUNK_PROTONS > 1000000 )); then echo 2G; else echo 1G; fi )")
 if (( sim_est_s > 2700 )); then
     echo "WARNING: ${N_CHUNK_PROTONS} protons per task is estimated at $(( sim_est_s / 60 )) min, over the" >&2
-    echo "         45-min target; raise N_CHUNKS (README 'Benchmarks')." >&2
+    echo "         45-min target; raise N_CHUNKS (documents/performance.md)." >&2
 fi
-# Disk: ROOT output <= 24 MB per 1e6 protons and energy (README "Disk"); need 2x on SIM_DIR.
+# Disk: ROOT output <= 24 MB per 1e6 protons and energy (documents/running_stages.md, "Disk"); need 2x on SIM_DIR.
 sim_need_mb=$(( (N_PROTONS / 1000000 + 1) * 24 * ${#_energies[@]} * 2 ))
 mkdir -p "${SIM_DIR}"
 sim_free_mb=$(df -Pm "${SIM_DIR}" | awk 'NR==2 {print $4}')

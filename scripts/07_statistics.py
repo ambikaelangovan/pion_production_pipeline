@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Statistics and accuracy vs N: combine the stage-05 outputs of several runs (README "Statistics").
+"""Statistics and accuracy vs N: combine the stage-05 outputs of several runs (documents/results.md).
 
 For each run tag (N<N> or N<N>_c<k>) it reads results/hist/compare_bins_<tag>.csv,
 results/benchmarks/accuracy_test_<tag>.csv and slices_<tag>.csv, and writes to results/benchmarks/:

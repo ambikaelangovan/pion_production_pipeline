@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Simulate-stage runtime/memory scaling: collect, fit and plot (README "Benchmarks").
+"""Simulate-stage runtime/memory scaling: collect, fit and plot (documents/performance.md).
 
 Reads Slurm accounting (sacct) and the task logs of simulate array jobs run at
 several N, plus optional sequential jobs (slurm/03_simulate_sequential.slurm), and writes
@@ -10,7 +10,7 @@ to results/benchmarks/:
   scaling_time.png/.pdf     wall and CPU time vs N per energy (log-log) with the fits
   scaling_memory.png/.pdf   cgroup peak memory vs N per energy (log-log)
 
-Usage (in a job with the pion-pipeline env; the 2026-11-27 run, README "Benchmarks"):
+Usage (in a job with the pion-pipeline env; the 2026-11-27 run, documents/performance.md):
   python -I scripts/06_scaling.py --array 712794:1000 712800:10000 712806:50000 712813:200000 \
       --validate 712819:1000000 --sequential 712827:10000 --compare-array 712826:10000
   python -I scripts/06_scaling.py --out-dir results/benchmarks/concurrent_batch \
@@ -304,7 +304,7 @@ def main() -> int:
               f"simulate-stage scaling, {today}. wall_s/cpu_s: sacct ElapsedRaw/TotalCPU per task (array) or "
               f"per energy from the job log (sequential, cpu n/a per energy); g4na49_wall_s: g4na49 alone "
               f"(no container start); peak_mem_cgroup_mib: job cgroup memory.peak (incl. page cache); "
-              f"maxrss_mib: sacct MaxRSS (30 s sampling). See README 'Benchmarks'.")
+              f"maxrss_mib: sacct MaxRSS (30 s sampling). See documents/performance.md.")
 
     fits, fit_rows = {}, []
     arr = [r for r in rows if r["run_type"] == "array"]

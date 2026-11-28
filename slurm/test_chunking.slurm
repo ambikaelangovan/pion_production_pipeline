@@ -9,7 +9,7 @@
 #SBATCH --output=logs/test_chunking_%j.out
 #SBATCH --error=logs/test_chunking_%j.err
 # =============================================================================
-# test_chunking.slurm -- the chunking test (README "Chunking"). Needs stage 04 outputs for
+# test_chunking.slurm -- the chunking test (documents/running_stages.md, "Chunking"). Needs stage 04 outputs for
 # N_PROTONS with N_CHUNKS=1 (tag N<N>) and with N_CHUNKS=k (tag N<N>_c<k>, simulated with a
 # different SEED_BASE so the samples are independent). Analyses each of the k chunks alone
 # (04_analyze.py --only-chunk), then runs scripts/test_chunking.py.
@@ -28,7 +28,7 @@ flow_require "run stage 04 with N_CHUNKS=1 and N_CHUNKS=${N_CHUNKS} first" \
 
 module load miniforge3
 eval $(conda shell.bash hook)
-conda activate pion-pipeline
+conda activate "${PIPELINE_CONDA_ENV:-pion-pipeline}"   # config/pipeline.env
 [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] || { echo "ERROR: wrong python: $(which python)" >&2; exit 1; }
 for ((i = 0; i < N_CHUNKS; i++)); do
     python -I scripts/04_analyze.py --sim-dir "${SIM_DIR}" --data-dir data/processed --out-dir results/hist \

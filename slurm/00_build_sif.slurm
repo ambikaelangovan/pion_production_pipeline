@@ -37,7 +37,7 @@ elif [[ "${FORCE_SIF}" == 1 ]]; then
 else
     flow_log "RUN (${FLOW_STAGE}): ${SIF} or ${SIF}.sha256 missing, or older than ${IMAGE_TAR}"
 fi
-flow_require "copy the docker-archive tarball to IMAGE_TAR (config/pipeline.env, README 'Requirements')" "${IMAGE_TAR}"
+flow_require "copy the docker-archive tarball to IMAGE_TAR (config/pipeline.env, README 'Reproduce', step 3)" "${IMAGE_TAR}"
 
 command -v singularity >/dev/null || module load singularity   # adjust module name if needed
 echo "singularity: $(singularity --version)"

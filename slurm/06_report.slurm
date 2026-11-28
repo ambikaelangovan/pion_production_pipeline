@@ -61,7 +61,7 @@ fi
 # Python environment (documents/AGENTS.md): never rely on the submitting shell's python
 module load miniforge3
 eval $(conda shell.bash hook)
-conda activate pion-pipeline
+conda activate "${PIPELINE_CONDA_ENV:-pion-pipeline}"   # config/pipeline.env
 [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] || { echo "ERROR: wrong python: $(which python)" >&2; exit 1; }
 
 flow_log "python $(which python)"

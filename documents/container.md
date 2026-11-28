@@ -108,4 +108,4 @@ pair, so two runs that use the same pair start with identical events:
 This is acceptable for convergence studies, where results at larger N contain those at
 smaller N. Do not treat such runs as independent. To get an independent sample, change
 `SEED_BASE` by at least 1000 × `N_CHUNKS`, so that no `RUN_ID` repeats. The chunking test
-(README "Chunking") uses `SEED_BASE=5000` for the 4-chunk run for this reason.
+(documents/running_stages.md, "Chunking") uses `SEED_BASE=5000` for the 4-chunk run for this reason.

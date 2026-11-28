@@ -2,7 +2,7 @@
 #SBATCH --job-name=sim_pC
 #SBATCH --partition=batch     # override: SBATCH_PARTITION in config/pipeline.env (see README)
 #SBATCH --array=0-2
-#SBATCH --time=00:10:00       # sized for N <= ~1e6; run_pipeline.sh scales it with N (README "Benchmarks")
+#SBATCH --time=00:10:00       # sized for N <= ~1e6; run_pipeline.sh scales it with N (documents/performance.md)
 #SBATCH --mem=1G             # cgroup peak 462-538 MiB for N = 1e3-1e6 (results/benchmarks/scaling.csv)
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -110,7 +110,7 @@ flow_require "build the image with slurm/00_build_sif.slurm (or run_pipeline.sh)
 # in the file name (SEED_BASE, PHYSICS_LIST, TARGET, PARTICLE) are not compared:
 # after changing them, submit with FORCE=1.
 flow_skip_if_current --outputs "${OUT}" "${INFO}" --inputs "${SIF}"
-# Free space: ~24 MB per 1e6 protons at most (README "Disk"); require 2x the estimate.
+# Free space: ~24 MB per 1e6 protons at most (documents/running_stages.md, "Disk"); require 2x the estimate.
 need_mb=$(( (N_CHUNK_PROTONS / 1000000 + 1) * 48 ))
 flow_require_space "${SIM_DIR}" "${need_mb}"
 

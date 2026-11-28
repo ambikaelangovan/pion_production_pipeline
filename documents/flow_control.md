@@ -14,7 +14,7 @@ in this order:
    When the stage runs, it logs `RUN (<stage>): <reason>`. The reason is FORCE,
    the first missing output, or the first input that is newer than an output.
 
-Inputs and outputs per stage are listed in the README ("Flow control"). The
+Inputs and outputs per stage are listed in `documents/running_stages.md` ("Flow control"). The
 checks run before Conda or Singularity are loaded, so a skip or a failure takes
 2–3 s of job time.
 
