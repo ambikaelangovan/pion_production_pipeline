@@ -2,8 +2,8 @@
 #SBATCH --job-name=sim_pC
 #SBATCH --partition=batch     # override: SBATCH_PARTITION in config/pipeline.env (see README)
 #SBATCH --array=0-2
-#SBATCH --time=00:30:00
-#SBATCH --mem=4G
+#SBATCH --time=00:10:00       # sized for N <= ~1e6; run_pipeline.sh scales it with N (README "Benchmarks")
+#SBATCH --mem=1G             # cgroup peak 462-538 MiB for N = 1e3-1e6 (results/benchmarks/scaling.csv)
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
@@ -22,10 +22,12 @@
 #   mkdir -p logs
 #   sbatch slurm/03_simulate.slurm                          # 1000 protons/energy
 #   sbatch --export=ALL,N_PROTONS=10000 slurm/03_simulate.slurm
+#   sbatch --time=00:30:00 --export=ALL,N_PROTONS=10000000 slurm/03_simulate.slurm  # larger N: raise --time
 #   sbatch --export=ALL,FORCE=1 slurm/03_simulate.slurm     # overwrite outputs
 #
-# The resource requests above are sized for the ~1k-proton test run. Update
-# them from `sacct` after benchmarking larger runs.
+# Flow control: fails if the image or its .sha256 is missing; skips a task whose
+# .root and .runinfo.txt for this N exist and are newer than the image, unless
+# FORCE=1 (documents/flow_control.md).
 # =============================================================================
 set -euo pipefail
 
@@ -75,15 +77,25 @@ log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"; }
 log "task ${TASK}/${#ENERGIES[@]}: ${PARTICLE} on ${TARGET} at p = ${E} GeV/c (T = ${T_KIN} GeV), N=${N_PROTONS}, run ID ${RUN_ID}"
 log "job ${SLURM_ARRAY_JOB_ID:-?}_${TASK} on $(hostname)"
 
-# --- skip if already done (flow control) --------------------------------------
-if [[ -s "${OUT}" && "${FORCE}" != 1 ]]; then
-    log "SKIP: ${OUT} already exists (submit with FORCE=1 to overwrite)"
-    exit 0
-fi
+# --- flow control (documents/flow_control.md) ------------------------------------
+# Required: the image and its checksum file. The full sha256 check (~8 s for
+# 2.2 GiB) is done by run_pipeline.sh and slurm/00_build_sif.slurm, not here,
+# because reading the whole image would add ~2.2 GiB of page cache to this
+# task's cgroup memory peak. Here: both files exist, the .sha256 names this .sif
+# and is newer than it (a rebuilt image without a new checksum fails).
+source slurm/lib/flow.sh
+FLOW_STAGE="03 simulate task ${TASK} (p=${E} GeV/c, N=${N_PROTONS})"
+flow_require "build the image with slurm/00_build_sif.slurm (or run_pipeline.sh)" "${SIF}" "${SIF}.sha256"
+[[ "$(awk '{print $2}' "${SIF}.sha256")" == "${SIF}" ]] \
+    || flow_die "${SIF}.sha256 does not name ${SIF}; regenerate it with slurm/00_build_sif.slurm (FORCE_SIF=1)"
+[[ "${SIF}.sha256" -nt "${SIF}" ]] \
+    || flow_die "${SIF}.sha256 is older than ${SIF} (image changed after its checksum); rebuild with FORCE_SIF=1"
+# Skip if both outputs exist and are newer than the image. Settings that are not
+# in the file name (SEED_BASE, PHYSICS_LIST, TARGET, PARTICLE) are not compared:
+# after changing them, submit with FORCE=1.
+flow_skip_if_current --outputs "${OUT}" "${INFO}" --inputs "${SIF}"
 
-# --- checks -------------------------------------------------------------------
 command -v singularity >/dev/null || module load singularity   # match 00_build_sif.slurm
-[[ -f "${SIF}" ]] || { log "ERROR: image not found: ${SIF} (run slurm/00_build_sif.slurm)"; exit 1; }
 
 # --- build the g4na49 command -------------------------------------------------
 # Flags: see documents/container.md
@@ -108,14 +120,14 @@ trap 'rm -rf "${TASK_TMP:?}"' EXIT
 # --- run ----------------------------------------------------------------------
 # --bind repo -> /work so the container can write into SIM_DIR
 # </dev/null: if g4na49 ever asks a question anyway, it fails instead of hanging
-start=$(date +%s)
+start=$(date +%s.%N)
 # Inside the container: add g4na49's library folder to LD_LIBRARY_PATH, then
 # run it. $0 = G4NA49_DIR, "$@" = the g4na49 arguments (passed safely, no quoting issues).
 SINGULARITYENV_TMPDIR="/work/${TASK_TMP}" \
 singularity exec --bind "${PROJECT_DIR}:/work" --pwd /work "${SIF}" \
     bash -c 'export LD_LIBRARY_PATH="$0:${LD_LIBRARY_PATH:-}"; exec "$0/g4na49" "$@"' \
     "${G4NA49_DIR}" "${g4_args[@]}" < /dev/null
-elapsed=$(( $(date +%s) - start ))
+elapsed=$(awk -v a="${start}" -v b="$(date +%s.%N)" 'BEGIN { printf "%.2f", b - a }')   # g4na49 wall time, s
 
 # --- peak memory ----------------------------------------------------------------
 # memory.peak of this job's cgroup (cgroup v2) is the whole task's peak memory:

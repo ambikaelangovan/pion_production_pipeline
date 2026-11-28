@@ -4,22 +4,25 @@
 #
 #   N_PROTONS=1000 bash run_pipeline.sh            # functional test
 #   N_PROTONS=1000 bash run_pipeline.sh --dry-run  # print the sbatch commands only
-#   FORCE=1 bash run_pipeline.sh                   # redo every stage (see below)
+#   FORCE=1 bash run_pipeline.sh                   # redo stages 01-05 (see below)
+#   FORCE_SIF=1 bash run_pipeline.sh               # also rebuild the image
 #
 # Stages (each a Slurm job, chained with --dependency=afterok so each starts only
 # after the previous one succeeded; afterok on the simulate array waits for all
 # of its tasks):
 #   00 build SIF  slurm/00_build_sif.slurm  skipped if the .sif exists and its
-#                                           .sha256 verifies (unless FORCE=1)
+#                                           .sha256 verifies (unless FORCE_SIF=1)
 #   01 download   slurm/01_download.slurm   arXiv sources + checksum check
 #   02 parse      slurm/02_parse.slurm      data/processed/*.csv
 #   03 simulate   slurm/03_simulate.slurm   array, one task per beam momentum
 #   04 analyze    slurm/04_analyze.slurm    results/hist/*_N<N>.csv
 #   05 compare    slurm/05_compare.slurm    results/figures/, results/benchmarks/
 #
-# Settings (environment): N_PROTONS (default 1000) and FORCE (default 0) are
-# passed to every stage. FORCE=1 rebuilds the image (~18 min, 8G), downloads
-# the sources again and re-simulates; 02, 04 and 05 always rewrite their outputs.
+# Settings (environment): N_PROTONS (default 1000), FORCE and FORCE_SIF (default 0)
+# are passed to every stage. Each stage skips itself when its outputs for this N
+# are newer than its inputs, and fails if a required input is missing
+# (documents/flow_control.md). FORCE=1 reruns 01-05 regardless; it does not
+# rebuild the image (~18 min, 8G), which needs FORCE_SIF=1.
 # Other overrides (ENERGIES, SEED_BASE, PHYSICS_LIST, SBATCH_PARTITION) are passed
 # through as well, because every job is submitted with --export=ALL.
 # A stage that fails cancels the stages after it (--kill-on-invalid-dep=yes).
@@ -33,15 +36,17 @@ DRY_RUN=0
 for arg in "$@"; do
     case "${arg}" in
         --dry-run|-n) DRY_RUN=1 ;;
-        -h|--help) sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '2,29p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "Unknown option: ${arg} (use --dry-run or --help)" >&2; exit 2 ;;
     esac
 done
 
 export N_PROTONS="${N_PROTONS:-1000}"
 export FORCE="${FORCE:-0}"
+export FORCE_SIF="${FORCE_SIF:-0}"
 [[ "${N_PROTONS}" =~ ^[1-9][0-9]*$ ]] || { echo "ERROR: N_PROTONS must be a positive integer, got '${N_PROTONS}'" >&2; exit 2; }
 [[ "${FORCE}" == 0 || "${FORCE}" == 1 ]] || { echo "ERROR: FORCE must be 0 or 1, got '${FORCE}'" >&2; exit 2; }
+[[ "${FORCE_SIF}" == 0 || "${FORCE_SIF}" == 1 ]] || { echo "ERROR: FORCE_SIF must be 0 or 1, got '${FORCE_SIF}'" >&2; exit 2; }
 
 # set -a exports everything in pipeline.env, so sbatch sees SBATCH_PARTITION
 set -a
@@ -66,17 +71,33 @@ fi
 mkdir -p logs
 
 log "repo ${REPO} @ $(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
-log "N_PROTONS=${N_PROTONS} FORCE=${FORCE} partition=${SBATCH_PARTITION} dry-run=${DRY_RUN}"
+log "N_PROTONS=${N_PROTONS} FORCE=${FORCE} FORCE_SIF=${FORCE_SIF} partition=${SBATCH_PARTITION} dry-run=${DRY_RUN}"
+
+# --- simulate resources from the scaling benchmark (README "Benchmarks") -----------------
+# Measured per task on batch (results/benchmarks/scaling_fit.csv): wall = a + b*N with
+# a ~7 s and b = 22-32 us/proton (max 32.2 +- 1.9 us at 120 GeV/c). Estimate with
+# a = 10 s, b = 36 us, request twice that, at least 10 min. Memory peaked at 462-538 MiB
+# up to N = 1e6; above that (not measured) request 2G.
+sim_est_s=$(awk -v n="${N_PROTONS}" 'BEGIN { printf "%d", 10 + 36e-6 * n }')
+sim_time_min=$(( (2 * sim_est_s + 59) / 60 ))
+if (( sim_time_min < 10 )); then sim_time_min=10; fi
+SIM_RES=(--time="${sim_time_min}" --mem="$( (( N_PROTONS > 1000000 )) && echo 2G || echo 1G )")
+if (( sim_est_s > 2700 )); then
+    echo "WARNING: N_PROTONS=${N_PROTONS} is estimated at $(( sim_est_s / 60 )) min per task, over the" >&2
+    echo "         45-min target; split each energy into chunks (README 'Benchmarks')." >&2
+fi
+log "simulate request per task: ${SIM_RES[*]} (estimated ${sim_est_s} s)"
 
 # --- submit helper ---------------------------------------------------------------------
 # submit <stage label> <dependency job id or ""> <script>; sets SUBMITTED_ID
 declare -a JOB_IDS=() JOB_LABELS=()
 fake_id=0
+# submit <label> <dep> <script> [extra sbatch options...]
 submit() {
-    local label="$1" dep="$2" script="$3"
-    local cmd=(sbatch --parsable --export=ALL,N_PROTONS="${N_PROTONS}",FORCE="${FORCE}")
+    local label="$1" dep="$2" script="$3"; shift 3
+    local cmd=(sbatch --parsable --export=ALL,N_PROTONS="${N_PROTONS}",FORCE="${FORCE}",FORCE_SIF="${FORCE_SIF}")
     [[ -n "${dep}" ]] && cmd+=(--dependency="afterok:${dep}" --kill-on-invalid-dep=yes)
-    cmd+=("${script}")
+    cmd+=("$@" "${script}")
     if (( DRY_RUN )); then
         fake_id=$((fake_id + 1))
         SUBMITTED_ID="<job${fake_id}>"
@@ -93,18 +114,21 @@ submit() {
 
 # --- 00 build SIF (only if needed) -------------------------------------------------------
 dep=""
-if [[ "${FORCE}" != 1 && -f "${SIF}" && -f "${SIF}.sha256" ]] && sha256sum --check --status "${SIF}.sha256"; then
+# same skip rule as slurm/00_build_sif.slurm (FORCE alone does not rebuild)
+if [[ "${FORCE_SIF}" != 1 && -s "${SIF}" && -s "${SIF}.sha256" && "${SIF}.sha256" -nt "${SIF}" ]] \
+   && { [[ ! -e "${IMAGE_TAR}" ]] || [[ "${SIF}" -nt "${IMAGE_TAR}" ]]; } \
+   && sha256sum --check --status "${SIF}.sha256"; then
     log "00 build SIF: skipped, ${SIF} exists and matches ${SIF}.sha256"
 else
-    [[ "${FORCE}" == 1 ]] && log "00 build SIF: FORCE=1, rebuilding" \
-                          || log "00 build SIF: ${SIF} missing or failed its checksum, building"
+    [[ "${FORCE_SIF}" == 1 ]] && log "00 build SIF: FORCE_SIF=1, rebuilding" \
+                              || log "00 build SIF: ${SIF} missing, older than ${IMAGE_TAR} or failed its checksum, building"
     submit "00 build SIF" "" slurm/00_build_sif.slurm; dep="${SUBMITTED_ID}"
 fi
 
 # --- 01..05 ------------------------------------------------------------------------------
 submit "01 download"  "${dep}"           slurm/01_download.slurm
 submit "02 parse"     "${SUBMITTED_ID}"  slurm/02_parse.slurm
-submit "03 simulate"  "${SUBMITTED_ID}"  slurm/03_simulate.slurm
+submit "03 simulate"  "${SUBMITTED_ID}"  slurm/03_simulate.slurm "${SIM_RES[@]}"
 submit "04 analyze"   "${SUBMITTED_ID}"  slurm/04_analyze.slurm
 submit "05 compare"   "${SUBMITTED_ID}"  slurm/05_compare.slurm
 

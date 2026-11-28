@@ -11,18 +11,23 @@ readonly CHECKSUM_FILE="${RAW_DIR}/checksums.sha256"
 readonly SOURCES_FILE="${RAW_DIR}/SOURCES.md"
 readonly LOG_DIR="${REPO_ROOT}/logs"
 force_download=false
+new_manifest=false
 
 action_usage() {
     cat <<'USAGE'
-Usage: scripts/01_download_data.sh [--force]
+Usage: scripts/01_download_data.sh [--force] [--new-manifest]
 
-  --force  Download each source again, replacing an existing local file.
+  --force         Download each source again, replacing an existing local file.
+  --new-manifest  Create data/raw/checksums.sha256 from the downloads when it is
+                  missing (first setup only; review the downloads before committing it).
+                  Without it a missing manifest is an error.
 USAGE
 }
 
 while (($#)); do
     case "$1" in
         --force) force_download=true ;;
+        --new-manifest) new_manifest=true ;;
         --help|-h) action_usage; exit 0 ;;
         *) printf 'Unknown option: %s\n' "$1" >&2; action_usage >&2; exit 2 ;;
     esac
@@ -56,6 +61,12 @@ validate_manifest() {
 }
 validate_manifest
 mkdir -p "${RAW_DIR}" "${EXTRACTED_DIR}"
+if [[ ! -s "${CHECKSUM_FILE}" && "${new_manifest}" != true ]]; then
+    printf 'ERROR: checksum manifest missing or empty: %s\n' "${CHECKSUM_FILE}" >&2
+    printf '       Restore it with `git checkout data/raw/checksums.sha256`, or rerun with\n' >&2
+    printf '       --new-manifest to create one deliberately from fresh downloads.\n' >&2
+    exit 1
+fi
 
 write_provenance() {
     {
@@ -137,7 +148,9 @@ for index in "${!archive_paths[@]}"; do
         tar.gz)
             rm -rf "${destination}"
             mkdir -p "${destination}"
-            tar -xzf "${archive_paths[index]}" -C "${destination}"
+            # -m: stamp extracted files with the extraction time (not the archive's
+            # 2006 dates), so stage 02 sees them as newer than its old outputs
+            tar -xzmf "${archive_paths[index]}" -C "${destination}"
             printf 'Unpacked %s into %s\n' "${relative_paths[index]}" "${destination}"
             ;;
         gz)

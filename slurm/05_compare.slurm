@@ -18,15 +18,39 @@
 #   sbatch slurm/05_compare.slurm                            # N_PROTONS=1000 histograms
 #   sbatch --export=ALL,N_PROTONS=100000 slurm/05_compare.slurm
 #
-# Outputs are always rewritten (FORCE has no effect). Resources are sized for
-# the N=1000 test histograms; update from sacct if needed.
+# Required inputs: the eight stage-04 histograms results/hist/sim_*_N<N>.csv and
+# the four data/processed/ CSVs. Skipped when every figure (PNG and PDF) and
+# accuracy_test_N<N>.csv are newer than those and scripts/05_compare.py, unless
+# FORCE=1 (documents/flow_control.md). Resources are sized for the N=1000 test
+# histograms; update from sacct if needed.
 # =============================================================================
 set -euo pipefail
 
 cd "${SLURM_SUBMIT_DIR:?run this with sbatch from the repo root}"
 source slurm/lib/benchmark_hook.sh   # records this job in documents/benchmarks.md when it ends
 
+source slurm/lib/flow.sh
+FLOW_STAGE="05 compare"
+
 N_PROTONS="${N_PROTONS:-1000}"
+flow_log "job ${SLURM_JOB_ID:-?} on $(hostname), N_PROTONS=${N_PROTONS}, FORCE=${FORCE}"
+
+# --- flow control (before loading conda) ----------------------------------------
+N="${N_PROTONS}"
+hists=(); outputs=("results/benchmarks/accuracy_test_N${N}.csv")
+for c in plus minus; do
+    hists+=("results/hist/sim_158gev_pi_${c}_na49_N${N}.csv" "results/hist/sim_31gev_pi_${c}_na61_N${N}.csv"
+            "results/hist/sim_120gev_pi_${c}_na49_N${N}.csv" "results/hist/sim_120gev_pi_${c}_na61_N${N}.csv")
+    for f in "compare_158gev_pi_${c}_na49" "compare_31gev_pi_${c}_na61" \
+             "sim_120gev_pi_${c}_na49grid" "sim_120gev_pi_${c}_na61grid"; do
+        outputs+=("results/figures/${f}_N${N}.png" "results/figures/${f}_N${N}.pdf")
+    done
+done
+flow_require "run slurm/04_analyze.slurm with N_PROTONS=${N} first" "${hists[@]}"
+data_in=()
+for s in na49_158gev na61_31gev; do for c in plus minus; do data_in+=("data/processed/${s}_pi_${c}.csv"); done; done
+flow_require "run slurm/02_parse.slurm first" "${data_in[@]}"
+flow_skip_if_current --outputs "${outputs[@]}" --inputs "${hists[@]}" "${data_in[@]}" scripts/05_compare.py
 
 # Python environment (documents/AGENTS.md): never rely on the submitting shell's python
 module load miniforge3
@@ -34,7 +58,7 @@ eval $(conda shell.bash hook)
 conda activate pion-pipeline
 [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] || { echo "ERROR: wrong python: $(which python)" >&2; exit 1; }
 
-echo "[$(date '+%Y-%m-%d %H:%M:%S')] job ${SLURM_JOB_ID} on $(hostname), python $(which python), N_PROTONS=${N_PROTONS}"
+flow_log "python $(which python)"
 export MPLBACKEND=Agg MPLCONFIGDIR="${TMPDIR:-/tmp}/mpl_${SLURM_JOB_ID}"   # no display; writable cache
 python -I scripts/05_compare.py --hist-dir results/hist --data-dir data/processed \
     --fig-dir results/figures --bench-dir results/benchmarks --n-protons "${N_PROTONS}"
