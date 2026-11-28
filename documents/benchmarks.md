@@ -5656,3 +5656,165 @@ Slurm accounting (`sacct`, `scontrol`). Fill in the "Environment / notes" row by
 | State / exit code | COMPLETED / 0:0 |
 | Logs | `logs/*_713384.out`, `logs/*_713384.err` |
 | Environment / notes | Conda env /sciclone/pscr/aelangovan/repro_test_20261128/env (fresh from envs/environment.lock.yml via PIPELINE_CONDA_ENV; checked). Reproducibility test (documents/reproducibility.md): fresh clone of 293dd4a in /sciclone/pscr/aelangovan/repro_test_20261128, README step 4 run literally: report written to REPORT_DIR=/sciclone/pscr/aelangovan/repro_test_20261128/scratch/report_N1000. |
+
+## 713404 — conda_env (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch -p batch -t 01:00:00 --mem=8G -c 2 -J conda_env -o logs/conda_env_%j.out -e logs/conda_env_%j.err --wrap=module load miniforge3; eval "$(conda shell.bash hook)"; conda env create -f envs/environment.lock.yml -p /sciclone/pscr/aelangovan/repro_github_20261128/env` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_github_20261128/pion_production_pipeline` @ `unknown` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 2 CPU, 8G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:02:31 (4% of limit) |
+| CPU time | 00:52.587 (18% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.91 GiB (24% of request) |
+| Disk read / write (max step) | 1.98 GiB / 1.09 GiB |
+| Submitted / started / ended | 2026-11-28T01:35:09 / 2026-11-28T01:35:09 / 2026-11-28T01:37:40 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713404.out`, `logs/*_713404.err` |
+| Environment / notes | miniforge3 conda (base). README step 2 of the GitHub fresh-clone check: the README's sbatch command with `-p /sciclone/pscr/aelangovan/repro_github_20261128/env` added (no hook; recorded manually). Env built in 2 min 31 s; deleted after the test. |
+
+## 713408 — download (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_github_20261128/pion_production_pipeline` @ `cee1619` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.409 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 4 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T01:38:07 / 2026-11-28T01:38:08 / 2026-11-28T01:38:10 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713408.out`, `logs/*_713408.err` |
+| Environment / notes | No Conda (bash). GitHub fresh-clone check (documents/reproducibility.md): clone of origin/main cee1619 in /sciclone/pscr/aelangovan/repro_github_20261128, README step 4 run as written: both arXiv archives downloaded fresh, checksums OK. |
+
+## 713409 — parse (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713408 --kill-on-invalid-dep=yes slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_github_20261128/pion_production_pipeline` @ `cee1619` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:00.835 (20% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T01:38:07 / 2026-11-28T01:38:10 / 2026-11-28T01:38:15 (queue wait 3 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713409.out`, `logs/*_713409.err` |
+| Environment / notes | Conda env /sciclone/pscr/aelangovan/repro_github_20261128/env (fresh from envs/environment.lock.yml via PIPELINE_CONDA_ENV; checked). GitHub fresh-clone check (documents/reproducibility.md): clone of origin/main cee1619 in /sciclone/pscr/aelangovan/repro_github_20261128, README step 4 run as written: data/processed identical to the committed files. |
+
+## 713410_0 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713409 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_github_20261128/pion_production_pipeline` @ `cee1619` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:03.903 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T01:38:07 / 2026-11-28T01:38:15 / 2026-11-28T01:38:23 (queue wait 8 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713410_0.out`, `logs/*_713410_0.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. GitHub fresh-clone check (documents/reproducibility.md): clone of origin/main cee1619 in /sciclone/pscr/aelangovan/repro_github_20261128, README step 4 run as written: 31 GeV/c, N=1000. |
+
+## 713410_2 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713409 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_github_20261128/pion_production_pipeline` @ `cee1619` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:03.908 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T01:38:07 / 2026-11-28T01:38:15 / 2026-11-28T01:38:23 (queue wait 8 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713410_2.out`, `logs/*_713410_2.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. GitHub fresh-clone check (documents/reproducibility.md): clone of origin/main cee1619 in /sciclone/pscr/aelangovan/repro_github_20261128, README step 4 run as written: 158 GeV/c, N=1000. |
+
+## 713410_1 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713409 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_github_20261128/pion_production_pipeline` @ `cee1619` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:07 (1% of limit) |
+| CPU time | 00:03.908 (57% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T01:38:07 / 2026-11-28T01:38:15 / 2026-11-28T01:38:22 (queue wait 8 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713410_1.out`, `logs/*_713410_1.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. GitHub fresh-clone check (documents/reproducibility.md): clone of origin/main cee1619 in /sciclone/pscr/aelangovan/repro_github_20261128, README step 4 run as written: 120 GeV/c, N=1000. |
+
+## 713411 — analyze (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713410 --kill-on-invalid-dep=yes slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_github_20261128/pion_production_pipeline` @ `cee1619` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:05.028 (62% CPU efficiency) |
+| Peak memory (MaxRSS) | 2 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T01:38:07 / 2026-11-28T01:38:23 / 2026-11-28T01:38:31 (queue wait 16 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713411.out`, `logs/*_713411.err` |
+| Environment / notes | Conda env /sciclone/pscr/aelangovan/repro_github_20261128/env (fresh from envs/environment.lock.yml via PIPELINE_CONDA_ENV; checked). GitHub fresh-clone check (documents/reproducibility.md): clone of origin/main cee1619 in /sciclone/pscr/aelangovan/repro_github_20261128, README step 4 run as written: histogram data rows identical to the working copy's N=1000 run; only ROOT sha256s in chunks_N1000.csv differ (header timestamps). |
+
+## 713412 — compare (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713411 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_github_20261128/pion_production_pipeline` @ `cee1619` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:34 (4% of limit) |
+| CPU time | 00:28.773 (85% CPU efficiency) |
+| Peak memory (MaxRSS) | 4 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T01:38:07 / 2026-11-28T01:38:31 / 2026-11-28T01:39:05 (queue wait 24 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713412.out`, `logs/*_713412.err` |
+| Environment / notes | Conda env /sciclone/pscr/aelangovan/repro_github_20261128/env (fresh from envs/environment.lock.yml via PIPELINE_CONDA_ENV; checked). GitHub fresh-clone check (documents/reproducibility.md): clone of origin/main cee1619 in /sciclone/pscr/aelangovan/repro_github_20261128, README step 4 run as written: accuracy_test_N1000.csv and slices_N1000.csv identical to the committed ones apart from date/commit. |
+
+## 713413 — report (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713412 --kill-on-invalid-dep=yes slurm/06_report.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_github_20261128/pion_production_pipeline` @ `cee1619` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:03.983 (80% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T01:38:07 / 2026-11-28T01:39:05 / 2026-11-28T01:39:10 (queue wait 58 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713413.out`, `logs/*_713413.err` |
+| Environment / notes | Conda env /sciclone/pscr/aelangovan/repro_github_20261128/env (fresh from envs/environment.lock.yml via PIPELINE_CONDA_ENV; checked). GitHub fresh-clone check (documents/reproducibility.md): clone of origin/main cee1619 in /sciclone/pscr/aelangovan/repro_github_20261128, README step 4 run as written: report written to REPORT_DIR=/sciclone/pscr/aelangovan/repro_github_20261128/scratch/report_N1000. |

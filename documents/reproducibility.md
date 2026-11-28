@@ -58,3 +58,34 @@ These were made before the test and are part of `293dd4a`. They were not found b
   checksum-verified SIF. The build was last run in job 573923 (`documents/benchmarks.md`).
 - **Full run:** the N = 10⁸ run was not repeated from the clone. It was run from a clean commit
   in part 1 (jobs 713301–713306, `documents/results.md`).
+
+# Second check: fresh clone from GitHub
+
+**Date:** 2026-11-28. **Commit tested:** `cee1619`. **Result: passed, no README bugs found.**
+
+The first test cloned the local repository. This one cloned from GitHub, after the README
+fixes above and the "Benchmarks in brief" section had been pushed. Everything ran in
+`/sciclone/pscr/aelangovan/repro_github_20261128/` and was deleted afterwards.
+
+| Step | What was run | Jobs | Result |
+| --- | --- | --- | --- |
+| 1. Clone | `git clone https://github.com/ambikaelangovan/pion_production_pipeline.git` | — | HEAD = `origin/main` = `git ls-remote origin main` = `cee1619` |
+| 2. Python env | the README's `sbatch ... conda env create -f envs/environment.lock.yml`, with `-p <scratch>/env` | 713404 (2 min 31 s) | ok |
+| 3. Configure | the README's example `export` block: `CONTAINER_DIR` as given, `PIPELINE_SCRATCH` set to a directory inside the test area, `PIPELINE_CONDA_ENV=<scratch>/env` | — | ok |
+| 4. Functional test | `export REPORT_DIR=...`, then `N_PROTONS=1000 bash run_pipeline.sh --dry-run` and `N_PROTONS=1000 bash run_pipeline.sh` | 713408–713413 | all COMPLETED, 62 s from first start to last end |
+| 4. Check | the README's `diff`/`git diff` commands | — | `accuracy_test_N1000`, `slices_N1000`: identical; `data/processed`: identical |
+
+The other checks gave the same results as the first test:
+- **Env actually used:** all four Python stages ran `<scratch>/env/bin/python`.
+- **Data:** both archives were downloaded fresh, and their checksums were OK.
+- **Stamps:** outputs are stamped `cee1619`, with no `+dirty`.
+- **Histograms:** all 12 `results/hist/*_N1000.csv` match the working copy's N = 1000 run,
+  apart from the ROOT-file SHA-256 values in `chunks_N1000.csv`.
+- **Outputs:** 16 comparison figures and 6 report files were written.
+
+The only choice beyond the literal README was to put `PIPELINE_SCRATCH` inside the test
+directory instead of the example `/sciclone/pscr/$USER/pion-pipeline`. That example is the
+maintainer's real scratch area, and using it would have overwritten the working copy's
+N = 1000 outputs. The README presents the block as an example, so this is not a README bug.
+The jobs were recorded in `documents/benchmarks.md` (713404 by hand, the rest copied from the
+clone's file, with notes).
