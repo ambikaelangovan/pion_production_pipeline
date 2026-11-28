@@ -994,3 +994,2595 @@ Slurm accounting (`sacct`, `scontrol`). Fill in the "Environment / notes" row by
 | State / exit code | COMPLETED / 0:0 |
 | Logs | `logs/*_712602.out`, `logs/*_712602.err` |
 | Environment / notes | Conda env `pion-pipeline` (checked). Interactive `srun`: the same comparison for fresh clone 2. ALL MATCH. |
+
+## 712612 — build_sif (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/00_build_sif.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 2 CPU, 8G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:09 (0% of limit) |
+| CPU time | 00:07.639 (44% CPU efficiency) |
+| Peak memory (MaxRSS) | 68 MiB (1% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:38:11 / 2026-11-27T22:38:14 / 2026-11-27T22:38:23 (queue wait 3 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712612.out`, `logs/*_712612.err` |
+| Environment / notes | Flow-control test `build_skip`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712615 — build_sif (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 slurm/00_build_sif.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 2 CPU, 8G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:10 (0% of limit) |
+| CPU time | 00:07.457 (35% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:38:53 / 2026-11-27T22:38:53 / 2026-11-27T22:39:03 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712615.out`, `logs/*_712615.err` |
+| Environment / notes | Flow-control test `build_force_skip`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712619 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:00 (0% of limit) |
+| CPU time | 00:00.025 (n/a CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:39:06 / 2026-11-27T22:39:07 / 2026-11-27T22:39:07 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712619.out`, `logs/*_712619.err` |
+| Environment / notes | Flow-control test `download_skip`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712617 — build_sif (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/00_build_sif.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 2 CPU, 8G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:01 (0% of limit) |
+| CPU time | 00:00.027 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:39:04 / 2026-11-27T22:39:04 / 2026-11-27T22:39:05 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712617.out`, `logs/*_712617.err` |
+| Environment / notes | Flow-control test `build_no_tar_fail`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712621 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.024 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:39:08 / 2026-11-27T22:39:10 / 2026-11-27T22:39:13 (queue wait 2 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712621.out`, `logs/*_712621.err` |
+| Environment / notes | Flow-control test `download_no_manifest_fail`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712623 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:01 (0% of limit) |
+| CPU time | 00:00.242 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 4 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:39:18 / 2026-11-27T22:39:19 / 2026-11-27T22:39:20 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712623.out`, `logs/*_712623.err` |
+| Environment / notes | bash, wget. Flow-control test `download_no_archive_run`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Re-downloaded the NA49 archive from arXiv; sha256 OK against the manifest; original file restored afterwards. Did the stage's full work. |
+
+## 712625 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.814 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:39:20 / 2026-11-27T22:39:21 / 2026-11-27T22:39:23 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712625.out`, `logs/*_712625.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Flow-control test `parse_run`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712627 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.027 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:39:31 / 2026-11-27T22:39:32 / 2026-11-27T22:39:35 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712627.out`, `logs/*_712627.err` |
+| Environment / notes | Flow-control test `parse_skip`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712629 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.025 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:39:41 / 2026-11-27T22:39:42 / 2026-11-27T22:39:44 (queue wait 1 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712629.out`, `logs/*_712629.err` |
+| Environment / notes | Flow-control test `parse_no_raw_fail`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712632_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.032 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:39:51 / 2026-11-27T22:39:51 / 2026-11-27T22:39:55 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712632_0.out`, `logs/*_712632_0.err` |
+| Environment / notes | Flow-control test `sim_skip`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712632_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.032 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:39:51 / 2026-11-27T22:39:52 / 2026-11-27T22:39:55 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712632_1.out`, `logs/*_712632_1.err` |
+| Environment / notes | Flow-control test `sim_skip`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712632_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.034 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:39:51 / 2026-11-27T22:39:52 / 2026-11-27T22:39:54 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712632_2.out`, `logs/*_712632_2.err` |
+| Environment / notes | Flow-control test `sim_skip`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712638_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 --array=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:07 (0% of limit) |
+| CPU time | 00:03.871 (57% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:40:01 / 2026-11-27T22:40:01 / 2026-11-27T22:40:08 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712638_0.out`, `logs/*_712638_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Flow-control test `sim_force_run`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712640_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 --array=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.031 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:40:11 / 2026-11-27T22:40:11 / 2026-11-27T22:40:15 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712640_0.out`, `logs/*_712640_0.err` |
+| Environment / notes | Flow-control test `sim_no_sif_fail`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712642_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 --array=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.030 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:40:22 / 2026-11-27T22:40:22 / 2026-11-27T22:40:26 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712642_0.out`, `logs/*_712642_0.err` |
+| Environment / notes | Flow-control test `sim_no_sha_fail`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712644 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:10 (1% of limit) |
+| CPU time | 00:04.788 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:40:32 / 2026-11-27T22:40:32 / 2026-11-27T22:40:42 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712644.out`, `logs/*_712644.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Flow-control test `analyze_run`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712646 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.026 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:40:42 / 2026-11-27T22:40:42 / 2026-11-27T22:40:44 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712646.out`, `logs/*_712646.err` |
+| Environment / notes | Flow-control test `analyze_skip`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712649 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:09 (1% of limit) |
+| CPU time | 00:04.757 (56% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:40:52 / 2026-11-27T22:40:52 / 2026-11-27T22:41:01 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712649.out`, `logs/*_712649.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Flow-control test `analyze_force_run`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712651 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.026 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:41:03 / 2026-11-27T22:41:04 / 2026-11-27T22:41:07 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712651.out`, `logs/*_712651.err` |
+| Environment / notes | Flow-control test `analyze_touch_run`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed SKIP (FAIL). Skipped although the ROOT input had been touched 2 s after the outputs: bo10's NFS attribute cache still held the old mtime (same node as 712649). Fixed in slurm/lib/flow.sh by opening each file before comparing; passes in runs 2 and 3. Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712653 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.025 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:41:13 / 2026-11-27T22:41:14 / 2026-11-27T22:41:18 (queue wait 1 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712653.out`, `logs/*_712653.err` |
+| Environment / notes | Flow-control test `analyze_no_31_fail`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712655 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.025 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:41:23 / 2026-11-27T22:41:24 / 2026-11-27T22:41:27 (queue wait 1 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712655.out`, `logs/*_712655.err` |
+| Environment / notes | Flow-control test `analyze_no_120_fail`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712657 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.025 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:41:33 / 2026-11-27T22:41:34 / 2026-11-27T22:41:37 (queue wait 1 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712657.out`, `logs/*_712657.err` |
+| Environment / notes | Flow-control test `analyze_no_158_fail`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712659 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:33 (4% of limit) |
+| CPU time | 00:28.332 (85% CPU efficiency) |
+| Peak memory (MaxRSS) | 3 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:41:43 / 2026-11-27T22:41:43 / 2026-11-27T22:42:16 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712659.out`, `logs/*_712659.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Flow-control test `compare_run`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712662 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.028 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:42:26 / 2026-11-27T22:42:26 / 2026-11-27T22:42:30 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712662.out`, `logs/*_712662.err` |
+| Environment / notes | Flow-control test `compare_skip`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712664 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.026 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:42:36 / 2026-11-27T22:42:36 / 2026-11-27T22:42:40 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712664.out`, `logs/*_712664.err` |
+| Environment / notes | Flow-control test `compare_no_hist_fail`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712666 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=999,FORCE=0 slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.026 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:42:46 / 2026-11-27T22:42:46 / 2026-11-27T22:42:50 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712666.out`, `logs/*_712666.err` |
+| Environment / notes | Flow-control test `compare_wrong_n_fail`, run 1 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712688 — build_sif (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/00_build_sif.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 2 CPU, 8G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:10 (0% of limit) |
+| CPU time | 00:07.453 (35% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:51:03 / 2026-11-27T22:51:03 / 2026-11-27T22:51:13 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712688.out`, `logs/*_712688.err` |
+| Environment / notes | Flow-control test `build_skip`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712690 — build_sif (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 slurm/00_build_sif.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 2 CPU, 8G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:09 (0% of limit) |
+| CPU time | 00:07.444 (39% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:51:14 / 2026-11-27T22:51:14 / 2026-11-27T22:51:23 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712690.out`, `logs/*_712690.err` |
+| Environment / notes | Flow-control test `build_force_skip`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712692 — build_sif (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/00_build_sif.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 2 CPU, 8G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.026 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:51:24 / 2026-11-27T22:51:24 / 2026-11-27T22:51:26 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712692.out`, `logs/*_712692.err` |
+| Environment / notes | Flow-control test `build_no_tar_fail`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712694 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.028 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:51:34 / 2026-11-27T22:51:34 / 2026-11-27T22:51:37 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712694.out`, `logs/*_712694.err` |
+| Environment / notes | Flow-control test `download_skip`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712696 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.024 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:51:44 / 2026-11-27T22:51:44 / 2026-11-27T22:51:47 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712696.out`, `logs/*_712696.err` |
+| Environment / notes | Flow-control test `download_no_manifest_fail`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712698 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:00.247 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 3 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:51:54 / 2026-11-27T22:51:54 / 2026-11-27T22:51:59 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712698.out`, `logs/*_712698.err` |
+| Environment / notes | bash, wget. Flow-control test `download_no_archive_run`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Re-downloaded the NA49 archive from arXiv; sha256 OK against the manifest; original file restored afterwards. Did the stage's full work. |
+
+## 712701 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:00.815 (20% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:52:05 / 2026-11-27T22:52:05 / 2026-11-27T22:52:10 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712701.out`, `logs/*_712701.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Flow-control test `parse_run`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712704 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.028 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:52:15 / 2026-11-27T22:52:16 / 2026-11-27T22:52:19 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712704.out`, `logs/*_712704.err` |
+| Environment / notes | Flow-control test `parse_skip`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712706 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.025 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:52:25 / 2026-11-27T22:52:26 / 2026-11-27T22:52:29 (queue wait 1 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712706.out`, `logs/*_712706.err` |
+| Environment / notes | Flow-control test `parse_no_raw_fail`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712708_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.032 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:52:35 / 2026-11-27T22:52:36 / 2026-11-27T22:52:39 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712708_2.out`, `logs/*_712708_2.err` |
+| Environment / notes | Flow-control test `sim_skip`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712708_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.033 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:52:35 / 2026-11-27T22:52:35 / 2026-11-27T22:52:39 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712708_0.out`, `logs/*_712708_0.err` |
+| Environment / notes | Flow-control test `sim_skip`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712708_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.035 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:52:35 / 2026-11-27T22:52:36 / 2026-11-27T22:52:38 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712708_1.out`, `logs/*_712708_1.err` |
+| Environment / notes | Flow-control test `sim_skip`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712714_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 --array=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:08 (0% of limit) |
+| CPU time | 00:03.857 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:52:46 / 2026-11-27T22:52:46 / 2026-11-27T22:52:54 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712714_0.out`, `logs/*_712714_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Flow-control test `sim_force_run`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712716_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 --array=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.031 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:52:56 / 2026-11-27T22:52:56 / 2026-11-27T22:53:00 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712716_0.out`, `logs/*_712716_0.err` |
+| Environment / notes | Flow-control test `sim_no_sif_fail`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712719_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 --array=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.031 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:53:06 / 2026-11-27T22:53:06 / 2026-11-27T22:53:10 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712719_0.out`, `logs/*_712719_0.err` |
+| Environment / notes | Flow-control test `sim_no_sha_fail`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712721 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:09 (1% of limit) |
+| CPU time | 00:04.662 (56% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:53:16 / 2026-11-27T22:53:16 / 2026-11-27T22:53:25 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712721.out`, `logs/*_712721.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Flow-control test `analyze_run`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712723 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.026 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:53:26 / 2026-11-27T22:53:26 / 2026-11-27T22:53:28 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712723.out`, `logs/*_712723.err` |
+| Environment / notes | Flow-control test `analyze_skip`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712725 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 --nodelist=bo10 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:06 (1% of limit) |
+| CPU time | 00:04.707 (83% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:53:29 / 2026-11-27T22:53:32 / 2026-11-27T22:53:38 (queue wait 3 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712725.out`, `logs/*_712725.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Flow-control test `analyze_force_run`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712727 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 --nodelist=bo10 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:06 (1% of limit) |
+| CPU time | 00:04.820 (83% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:53:39 / 2026-11-27T22:53:39 / 2026-11-27T22:53:45 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712727.out`, `logs/*_712727.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Flow-control test `analyze_touch_run`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712729 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.025 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:53:49 / 2026-11-27T22:53:49 / 2026-11-27T22:53:53 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712729.out`, `logs/*_712729.err` |
+| Environment / notes | Flow-control test `analyze_no_31_fail`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712731 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.024 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:53:59 / 2026-11-27T22:53:59 / 2026-11-27T22:54:03 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712731.out`, `logs/*_712731.err` |
+| Environment / notes | Flow-control test `analyze_no_120_fail`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712734 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.025 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:54:10 / 2026-11-27T22:54:11 / 2026-11-27T22:54:14 (queue wait 1 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712734.out`, `logs/*_712734.err` |
+| Environment / notes | Flow-control test `analyze_no_158_fail`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712736 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:32 (4% of limit) |
+| CPU time | 00:27.703 (88% CPU efficiency) |
+| Peak memory (MaxRSS) | 3 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:54:20 / 2026-11-27T22:54:21 / 2026-11-27T22:54:53 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712736.out`, `logs/*_712736.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Flow-control test `compare_run`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712738 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo08 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:00.033 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:55:02 / 2026-11-27T22:55:02 / 2026-11-27T22:55:07 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712738.out`, `logs/*_712738.err` |
+| Environment / notes | Flow-control test `compare_skip`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712741 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo08 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.026 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:55:12 / 2026-11-27T22:55:14 / 2026-11-27T22:55:18 (queue wait 2 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712741.out`, `logs/*_712741.err` |
+| Environment / notes | Flow-control test `compare_no_hist_fail`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712743 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=999,FORCE=0 slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.029 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:55:22 / 2026-11-27T22:55:22 / 2026-11-27T22:55:24 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712743.out`, `logs/*_712743.err` |
+| Environment / notes | Flow-control test `compare_wrong_n_fail`, run 2 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712756_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=10000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:09 (0% of limit) |
+| CPU time | 00:04.210 (44% CPU efficiency) |
+| Peak memory (MaxRSS) | 4 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:01:55 / 2026-11-27T23:01:56 / 2026-11-27T23:02:05 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712756_2.out`, `logs/*_712756_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=10000 per energy, FORCE=1; first round, submitted together with other arrays (9-13 tasks at once on bo07), which raised startup to ~7 s; kept in results/benchmarks/concurrent_batch/ for reference, not used for the main fit. |
+
+## 712758_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --time=01:00:00 --export=ALL,N_PROTONS=50000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:10 (0% of limit) |
+| CPU time | 00:05.540 (60% CPU efficiency) |
+| Peak memory (MaxRSS) | 6 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:01:55 / 2026-11-27T23:01:56 / 2026-11-27T23:02:06 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712758_2.out`, `logs/*_712758_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=50000 per energy, FORCE=1; first round, submitted together with other arrays (9-13 tasks at once on bo07), which raised startup to ~7 s; kept in results/benchmarks/concurrent_batch/ for reference, not used for the main fit. |
+
+## 712756_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=10000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:09 (0% of limit) |
+| CPU time | 00:04.186 (44% CPU efficiency) |
+| Peak memory (MaxRSS) | 70 MiB (2% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:01:55 / 2026-11-27T23:01:56 / 2026-11-27T23:02:05 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712756_1.out`, `logs/*_712756_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=10000 per energy, FORCE=1; first round, submitted together with other arrays (9-13 tasks at once on bo07), which raised startup to ~7 s; kept in results/benchmarks/concurrent_batch/ for reference, not used for the main fit. |
+
+## 712758_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --time=01:00:00 --export=ALL,N_PROTONS=50000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:10 (0% of limit) |
+| CPU time | 00:05.496 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 6 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:01:55 / 2026-11-27T23:01:56 / 2026-11-27T23:02:06 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712758_1.out`, `logs/*_712758_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=50000 per energy, FORCE=1; first round, submitted together with other arrays (9-13 tasks at once on bo07), which raised startup to ~7 s; kept in results/benchmarks/concurrent_batch/ for reference, not used for the main fit. |
+
+## 712758_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --time=01:00:00 --export=ALL,N_PROTONS=50000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:10 (0% of limit) |
+| CPU time | 00:05.116 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 5 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:01:55 / 2026-11-27T23:01:56 / 2026-11-27T23:02:06 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712758_0.out`, `logs/*_712758_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=50000 per energy, FORCE=1; first round, submitted together with other arrays (9-13 tasks at once on bo07), which raised startup to ~7 s; kept in results/benchmarks/concurrent_batch/ for reference, not used for the main fit. |
+
+## 712757 — sim_seq (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=10000,FORCE=1 slurm/03_simulate_sequential.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:17 (0% of limit) |
+| CPU time | 00:12.435 (71% CPU efficiency) |
+| Peak memory (MaxRSS) | 6 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:01:55 / 2026-11-27T23:01:56 / 2026-11-27T23:02:13 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712757.out`, `logs/*_712757.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). `slurm/03_simulate_sequential.slurm`, N=10000, three energies in one job (SIM_DIR=data/sim/sequential), first round, concurrent with 712755-712758. Total 17 s. |
+
+## 712756_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=10000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:09 (0% of limit) |
+| CPU time | 00:04.112 (44% CPU efficiency) |
+| Peak memory (MaxRSS) | 5 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:01:55 / 2026-11-27T23:01:56 / 2026-11-27T23:02:05 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712756_0.out`, `logs/*_712756_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=10000 per energy, FORCE=1; first round, submitted together with other arrays (9-13 tasks at once on bo07), which raised startup to ~7 s; kept in results/benchmarks/concurrent_batch/ for reference, not used for the main fit. |
+
+## 712755_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:08 (0% of limit) |
+| CPU time | 00:03.915 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 4 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:01:55 / 2026-11-27T23:01:56 / 2026-11-27T23:02:04 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712755_1.out`, `logs/*_712755_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=1000 per energy, FORCE=1; first round, submitted together with other arrays (9-13 tasks at once on bo07), which raised startup to ~7 s; kept in results/benchmarks/concurrent_batch/ for reference, not used for the main fit. |
+
+## 712755_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:08 (0% of limit) |
+| CPU time | 00:03.903 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 4 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:01:55 / 2026-11-27T23:01:56 / 2026-11-27T23:02:04 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712755_2.out`, `logs/*_712755_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=1000 per energy, FORCE=1; first round, submitted together with other arrays (9-13 tasks at once on bo07), which raised startup to ~7 s; kept in results/benchmarks/concurrent_batch/ for reference, not used for the main fit. |
+
+## 712755_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:08 (0% of limit) |
+| CPU time | 00:03.920 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 34 MiB (1% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:01:55 / 2026-11-27T23:01:56 / 2026-11-27T23:02:04 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712755_0.out`, `logs/*_712755_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=1000 per energy, FORCE=1; first round, submitted together with other arrays (9-13 tasks at once on bo07), which raised startup to ~7 s; kept in results/benchmarks/concurrent_batch/ for reference, not used for the main fit. |
+
+## 712776_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=200000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:12 (1% of limit) |
+| CPU time | 00:10.318 (83% CPU efficiency) |
+| Peak memory (MaxRSS) | 5 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:02:55 / 2026-11-27T23:02:56 / 2026-11-27T23:03:08 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712776_1.out`, `logs/*_712776_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=200000 per energy, FORCE=1; first round, submitted together with other arrays (9-13 tasks at once on bo07), which raised startup to ~7 s; kept in results/benchmarks/concurrent_batch/ for reference, not used for the main fit. |
+
+## 712776_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=200000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:11 (1% of limit) |
+| CPU time | 00:10.961 (100% CPU efficiency) |
+| Peak memory (MaxRSS) | 5 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:02:55 / 2026-11-27T23:02:56 / 2026-11-27T23:03:07 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712776_2.out`, `logs/*_712776_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=200000 per energy, FORCE=1; first round, submitted together with other arrays (9-13 tasks at once on bo07), which raised startup to ~7 s; kept in results/benchmarks/concurrent_batch/ for reference, not used for the main fit. |
+
+## 712776_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=200000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:11 (1% of limit) |
+| CPU time | 00:08.632 (82% CPU efficiency) |
+| Peak memory (MaxRSS) | 3 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:02:55 / 2026-11-27T23:02:55 / 2026-11-27T23:03:06 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712776_0.out`, `logs/*_712776_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=200000 per energy, FORCE=1; first round, submitted together with other arrays (9-13 tasks at once on bo07), which raised startup to ~7 s; kept in results/benchmarks/concurrent_batch/ for reference, not used for the main fit. |
+
+## 712777_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --time=01:00:00 --export=ALL,N_PROTONS=1000000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:30 (1% of limit) |
+| CPU time | 00:28.436 (93% CPU efficiency) |
+| Peak memory (MaxRSS) | 16 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:02:55 / 2026-11-27T23:02:56 / 2026-11-27T23:03:26 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712777_0.out`, `logs/*_712777_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=1000000 per energy, FORCE=1; first round, submitted together with other arrays (9-13 tasks at once on bo07), which raised startup to ~7 s; kept in results/benchmarks/concurrent_batch/ for reference, not used for the main fit. |
+
+## 712777_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --time=01:00:00 --export=ALL,N_PROTONS=1000000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:37 (1% of limit) |
+| CPU time | 00:34.954 (95% CPU efficiency) |
+| Peak memory (MaxRSS) | 463 MiB (11% of request) |
+| Disk read / write (max step) | 12 MiB / 18 MiB |
+| Submitted / started / ended | 2026-11-27T23:02:55 / 2026-11-27T23:02:56 / 2026-11-27T23:03:33 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712777_1.out`, `logs/*_712777_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=1000000 per energy, FORCE=1; first round, submitted together with other arrays (9-13 tasks at once on bo07), which raised startup to ~7 s; kept in results/benchmarks/concurrent_batch/ for reference, not used for the main fit. |
+
+## 712777_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --time=01:00:00 --export=ALL,N_PROTONS=1000000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:41 (1% of limit) |
+| CPU time | 00:39.246 (95% CPU efficiency) |
+| Peak memory (MaxRSS) | 459 MiB (11% of request) |
+| Disk read / write (max step) | 12 MiB / 16 MiB |
+| Submitted / started / ended | 2026-11-27T23:02:55 / 2026-11-27T23:02:56 / 2026-11-27T23:03:37 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712777_2.out`, `logs/*_712777_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=1000000 per energy, FORCE=1; first round, submitted together with other arrays (9-13 tasks at once on bo07), which raised startup to ~7 s; kept in results/benchmarks/concurrent_batch/ for reference, not used for the main fit. |
+
+## 712789 — count_entries (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun -p batch -t 5 --mem=2G -c1 -J count_entries bash -c module load miniforge3; eval $(conda shell.bash hook); conda activate pion-pipeline; [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] ` |
+| Working dir / commit | `` @ `unknown` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:05:00 time limit |
+| Wall-clock time | 00:00:03 (1% of limit) |
+| CPU time | 00:00.760 (33% CPU efficiency) |
+| Peak memory (MaxRSS) | 6 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:03:56 / 2026-11-27T23:03:56 / 2026-11-27T23:03:59 (queue wait 0 s) |
+| State / exit code | FAILED / 2:0 |
+| Logs | `logs/*_712789.out`, `logs/*_712789.err` |
+| Environment / notes | Ad-hoc srun to count tree entries; FAILED (exit 2) because the script was in my node-local scratchpad, which compute nodes cannot see. Not needed: the apparent output-size anomaly it was meant to check was a `du` artefact (ls sizes grow linearly). |
+
+## 712794_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:05 (0% of limit) |
+| CPU time | 00:03.892 (80% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:05:20 / 2026-11-27T23:05:21 / 2026-11-27T23:05:26 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712794_1.out`, `logs/*_712794_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=1000 per energy, FORCE=1; clean round (one 3-task array at a time). In results/benchmarks/scaling.csv and the a+b*N fit. |
+
+## 712794_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:05 (0% of limit) |
+| CPU time | 00:03.892 (80% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:05:20 / 2026-11-27T23:05:21 / 2026-11-27T23:05:26 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712794_2.out`, `logs/*_712794_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=1000 per energy, FORCE=1; clean round (one 3-task array at a time). In results/benchmarks/scaling.csv and the a+b*N fit. |
+
+## 712794_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:05 (0% of limit) |
+| CPU time | 00:03.896 (80% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:05:20 / 2026-11-27T23:05:21 / 2026-11-27T23:05:26 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712794_0.out`, `logs/*_712794_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=1000 per energy, FORCE=1; clean round (one 3-task array at a time). In results/benchmarks/scaling.csv and the a+b*N fit. |
+
+## 712800_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=10000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:08 (0% of limit) |
+| CPU time | 00:04.196 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:05:30 / 2026-11-27T23:05:30 / 2026-11-27T23:05:38 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712800_2.out`, `logs/*_712800_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=10000 per energy, FORCE=1; clean round (one 3-task array at a time). In results/benchmarks/scaling.csv and the a+b*N fit. |
+
+## 712800_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=10000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:08 (0% of limit) |
+| CPU time | 00:04.232 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:05:30 / 2026-11-27T23:05:30 / 2026-11-27T23:05:38 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712800_1.out`, `logs/*_712800_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=10000 per energy, FORCE=1; clean round (one 3-task array at a time). In results/benchmarks/scaling.csv and the a+b*N fit. |
+
+## 712800_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=10000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:08 (0% of limit) |
+| CPU time | 00:04.103 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:05:30 / 2026-11-27T23:05:30 / 2026-11-27T23:05:38 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712800_0.out`, `logs/*_712800_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=10000 per energy, FORCE=1; clean round (one 3-task array at a time). In results/benchmarks/scaling.csv and the a+b*N fit. |
+
+## 712806_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=50000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:10 (1% of limit) |
+| CPU time | 00:05.463 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:05:40 / 2026-11-27T23:05:40 / 2026-11-27T23:05:50 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712806_1.out`, `logs/*_712806_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=50000 per energy, FORCE=1; clean round (one 3-task array at a time). In results/benchmarks/scaling.csv and the a+b*N fit. |
+
+## 712806_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=50000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:10 (1% of limit) |
+| CPU time | 00:05.494 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 2 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:05:40 / 2026-11-27T23:05:40 / 2026-11-27T23:05:50 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712806_2.out`, `logs/*_712806_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=50000 per energy, FORCE=1; clean round (one 3-task array at a time). In results/benchmarks/scaling.csv and the a+b*N fit. |
+
+## 712806_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=50000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:09 (0% of limit) |
+| CPU time | 00:05.062 (56% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:05:40 / 2026-11-27T23:05:40 / 2026-11-27T23:05:49 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712806_0.out`, `logs/*_712806_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=50000 per energy, FORCE=1; clean round (one 3-task array at a time). In results/benchmarks/scaling.csv and the a+b*N fit. |
+
+## 712813_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=200000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo04 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:12 (1% of limit) |
+| CPU time | 00:10.397 (83% CPU efficiency) |
+| Peak memory (MaxRSS) | 5 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:06:22 / 2026-11-27T23:06:23 / 2026-11-27T23:06:35 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712813_2.out`, `logs/*_712813_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=200000 per energy, FORCE=1; clean round (one 3-task array at a time). In results/benchmarks/scaling.csv and the a+b*N fit. |
+
+## 712813_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=200000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo04 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:12 (1% of limit) |
+| CPU time | 00:10.289 (83% CPU efficiency) |
+| Peak memory (MaxRSS) | 5 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:06:22 / 2026-11-27T23:06:23 / 2026-11-27T23:06:35 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712813_1.out`, `logs/*_712813_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=200000 per energy, FORCE=1; clean round (one 3-task array at a time). In results/benchmarks/scaling.csv and the a+b*N fit. |
+
+## 712813_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=200000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo04 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:11 (1% of limit) |
+| CPU time | 00:08.694 (82% CPU efficiency) |
+| Peak memory (MaxRSS) | 68 MiB (2% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:06:22 / 2026-11-27T23:06:22 / 2026-11-27T23:06:33 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712813_0.out`, `logs/*_712813_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=200000 per energy, FORCE=1; clean round (one 3-task array at a time). In results/benchmarks/scaling.csv and the a+b*N fit. |
+
+## 712819_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo04 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:29 (2% of limit) |
+| CPU time | 00:27.361 (93% CPU efficiency) |
+| Peak memory (MaxRSS) | 15 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:07:04 / 2026-11-27T23:07:05 / 2026-11-27T23:07:34 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712819_0.out`, `logs/*_712819_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=1000000 per energy, FORCE=1; clean round. Kept out of the 1k-200k fit to check it (measured 29/39/36 s vs predicted 29.5/34.4/34.4 s), then included in the projection fit. Outputs deleted afterwards (home filesystem 93% full). |
+
+## 712819_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo04 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:39 (2% of limit) |
+| CPU time | 00:36.789 (95% CPU efficiency) |
+| Peak memory (MaxRSS) | 461 MiB (11% of request) |
+| Disk read / write (max step) | 12 MiB / 17 MiB |
+| Submitted / started / ended | 2026-11-27T23:07:04 / 2026-11-27T23:07:05 / 2026-11-27T23:07:44 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712819_1.out`, `logs/*_712819_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=1000000 per energy, FORCE=1; clean round. Kept out of the 1k-200k fit to check it (measured 29/39/36 s vs predicted 29.5/34.4/34.4 s), then included in the projection fit. Outputs deleted afterwards (home filesystem 93% full). |
+
+## 712819_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo04 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:36 (2% of limit) |
+| CPU time | 00:35.609 (100% CPU efficiency) |
+| Peak memory (MaxRSS) | 468 MiB (11% of request) |
+| Disk read / write (max step) | 12 MiB / 18 MiB |
+| Submitted / started / ended | 2026-11-27T23:07:04 / 2026-11-27T23:07:05 / 2026-11-27T23:07:41 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712819_2.out`, `logs/*_712819_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=1000000 per energy, FORCE=1; clean round. Kept out of the 1k-200k fit to check it (measured 29/39/36 s vs predicted 29.5/34.4/34.4 s), then included in the projection fit. Outputs deleted afterwards (home filesystem 93% full). |
+
+## 712826_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=10000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo04 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:08 (0% of limit) |
+| CPU time | 00:04.197 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:07:46 / 2026-11-27T23:07:47 / 2026-11-27T23:07:55 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712826_1.out`, `logs/*_712826_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=10000 per energy, FORCE=1; array half of the clean array-vs-sequential comparison, submitted together with 712827. Time to results 9 s. |
+
+## 712826_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=10000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo04 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:09 (0% of limit) |
+| CPU time | 00:04.141 (44% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:07:46 / 2026-11-27T23:07:46 / 2026-11-27T23:07:55 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712826_0.out`, `logs/*_712826_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=10000 per energy, FORCE=1; array half of the clean array-vs-sequential comparison, submitted together with 712827. Time to results 9 s. |
+
+## 712826_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=10000,FORCE=1 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo04 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:08 (0% of limit) |
+| CPU time | 00:04.222 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:07:46 / 2026-11-27T23:07:47 / 2026-11-27T23:07:55 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712826_2.out`, `logs/*_712826_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Scaling benchmark, N=10000 per energy, FORCE=1; array half of the clean array-vs-sequential comparison, submitted together with 712827. Time to results 9 s. |
+
+## 712827 — sim_seq (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=10000,FORCE=1 slurm/03_simulate_sequential.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo04 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:17 (0% of limit) |
+| CPU time | 00:12.535 (76% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:07:46 / 2026-11-27T23:07:47 / 2026-11-27T23:08:04 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712827.out`, `logs/*_712827.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). `slurm/03_simulate_sequential.slurm`, N=10000, three energies in one job, sequential half of the clean comparison (with array 712826). Total wall 17 s, CPU 12.5 s, time to results 18 s. Outputs in data/sim/sequential/ deleted afterwards. |
+
+## 712845 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo04 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.040 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:13:12 / 2026-11-27T23:13:14 / 2026-11-27T23:13:17 (queue wait 2 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712845.out`, `logs/*_712845.err` |
+| Environment / notes | Stage 01 of `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh`. FAILED 1:0 with no error message after its `RUN (01 download)` line; `scripts/01_download_data.sh` never opened its log. Not reproducible (712852, 712855, 712857, 712859, 712862 all succeeded); cause unknown. Led to the ERR trap in slurm/lib/flow.sh. Stages 02-05 (712846-712849) cancelled by the dependency. |
+
+## 712852 — download_dbg (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable -p batch -t 5 --mem=1G -J download_dbg -o logs/download_dbg_%j.out -e logs/download_dbg_%j.out --export=ALL,FORCE=1 --wrap bash -x slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:05:00 time limit |
+| Wall-clock time | 00:00:03 (1% of limit) |
+| CPU time | 00:00.390 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 4 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:14:11 / 2026-11-27T23:14:11 / 2026-11-27T23:14:14 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712852.out`, `logs/*_712852.err` |
+| Environment / notes | `bash -x slurm/01_download.slurm` with FORCE=1 to debug 712845 (`sbatch --wrap`). COMPLETED: downloaded, verified and extracted normally. |
+
+## 712855 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.385 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 4 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:14:55 / 2026-11-27T23:14:56 / 2026-11-27T23:14:58 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712855.out`, `logs/*_712855.err` |
+| Environment / notes | Reproduction attempt for 712845: the same `sbatch --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 slurm/01_download.slurm`, now with the ERR trap. COMPLETED. |
+
+## 712857 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:00.386 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 4 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:15:05 / 2026-11-27T23:15:05 / 2026-11-27T23:15:10 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712857.out`, `logs/*_712857.err` |
+| Environment / notes | Reproduction attempt for 712845: the same `sbatch --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 slurm/01_download.slurm`, now with the ERR trap. COMPLETED. |
+
+## 712859 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:00.388 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 4 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:15:15 / 2026-11-27T23:15:15 / 2026-11-27T23:15:20 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712859.out`, `logs/*_712859.err` |
+| Environment / notes | Reproduction attempt for 712845: the same `sbatch --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 slurm/01_download.slurm`, now with the ERR trap. COMPLETED. |
+
+## 712862 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.388 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 4 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:15:59 / 2026-11-27T23:15:59 / 2026-11-27T23:16:02 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712862.out`, `logs/*_712862.err` |
+| Environment / notes | Stage 01 of the end-to-end `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh` with the final code. COMPLETED; accuracy table identical to the committed one except date/commit. |
+
+## 712863 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 --dependency=afterok:712862 --kill-on-invalid-dep=yes slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:04 (1% of limit) |
+| CPU time | 00:00.819 (25% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:15:59 / 2026-11-27T23:16:02 / 2026-11-27T23:16:06 (queue wait 3 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712863.out`, `logs/*_712863.err` |
+| Environment / notes | Stage 02 of the end-to-end `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh` with the final code. COMPLETED; accuracy table identical to the committed one except date/commit. |
+
+## 712864_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 --dependency=afterok:712863 --kill-on-invalid-dep=yes --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:07 (1% of limit) |
+| CPU time | 00:03.897 (57% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:15:59 / 2026-11-27T23:16:06 / 2026-11-27T23:16:13 (queue wait 7 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712864_2.out`, `logs/*_712864_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Stage 03 of the end-to-end FORCE=1 run, first run with the new requests (--time=10 --mem=1G from run_pipeline.sh). g4na49 4.0-4.2 s, cgroup peak 462-464 MiB. |
+
+## 712864_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 --dependency=afterok:712863 --kill-on-invalid-dep=yes --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:07 (1% of limit) |
+| CPU time | 00:03.909 (57% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:15:59 / 2026-11-27T23:16:06 / 2026-11-27T23:16:13 (queue wait 7 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712864_1.out`, `logs/*_712864_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Stage 03 of the end-to-end FORCE=1 run, first run with the new requests (--time=10 --mem=1G from run_pipeline.sh). g4na49 4.0-4.2 s, cgroup peak 462-464 MiB. |
+
+## 712864_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 --dependency=afterok:712863 --kill-on-invalid-dep=yes --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:07 (1% of limit) |
+| CPU time | 00:03.887 (57% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:15:59 / 2026-11-27T23:16:06 / 2026-11-27T23:16:13 (queue wait 7 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712864_0.out`, `logs/*_712864_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Stage 03 of the end-to-end FORCE=1 run, first run with the new requests (--time=10 --mem=1G from run_pipeline.sh). g4na49 4.0-4.2 s, cgroup peak 462-464 MiB. |
+
+## 712865 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 --dependency=afterok:712864 --kill-on-invalid-dep=yes slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:04.729 (62% CPU efficiency) |
+| Peak memory (MaxRSS) | 38 MiB (2% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:15:59 / 2026-11-27T23:16:13 / 2026-11-27T23:16:21 (queue wait 14 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712865.out`, `logs/*_712865.err` |
+| Environment / notes | Stage 04 of the end-to-end `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh` with the final code. COMPLETED; accuracy table identical to the committed one except date/commit. |
+
+## 712866 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 --dependency=afterok:712865 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:32 (4% of limit) |
+| CPU time | 00:28.504 (91% CPU efficiency) |
+| Peak memory (MaxRSS) | 34 MiB (2% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:15:59 / 2026-11-27T23:16:21 / 2026-11-27T23:16:53 (queue wait 22 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712866.out`, `logs/*_712866.err` |
+| Environment / notes | Stage 05 of the end-to-end `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh` with the final code. COMPLETED; accuracy table identical to the committed one except date/commit. |
+
+## 712877 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.031 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:17:21 / 2026-11-27T23:17:21 / 2026-11-27T23:17:23 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712877.out`, `logs/*_712877.err` |
+| Environment / notes | Stage 01 of a plain rerun of `N_PROTONS=1000 bash run_pipeline.sh` right after the FORCE=1 run: SKIP as expected (outputs newer than inputs). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712878 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 --dependency=afterok:712877 --kill-on-invalid-dep=yes slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:04 (1% of limit) |
+| CPU time | 00:00.025 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:17:21 / 2026-11-27T23:17:23 / 2026-11-27T23:17:27 (queue wait 2 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712878.out`, `logs/*_712878.err` |
+| Environment / notes | Stage 02 of a plain rerun of `N_PROTONS=1000 bash run_pipeline.sh` right after the FORCE=1 run: SKIP as expected (outputs newer than inputs). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712879_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 --dependency=afterok:712878 --kill-on-invalid-dep=yes --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:04 (1% of limit) |
+| CPU time | 00:00.033 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:17:21 / 2026-11-27T23:17:27 / 2026-11-27T23:17:31 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712879_0.out`, `logs/*_712879_0.err` |
+| Environment / notes | Stage 03 of a plain rerun of `N_PROTONS=1000 bash run_pipeline.sh` right after the FORCE=1 run: SKIP as expected (outputs newer than inputs). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712879_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 --dependency=afterok:712878 --kill-on-invalid-dep=yes --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:04 (1% of limit) |
+| CPU time | 00:00.033 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:17:21 / 2026-11-27T23:17:27 / 2026-11-27T23:17:31 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712879_1.out`, `logs/*_712879_1.err` |
+| Environment / notes | Stage 03 of a plain rerun of `N_PROTONS=1000 bash run_pipeline.sh` right after the FORCE=1 run: SKIP as expected (outputs newer than inputs). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712879_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 --dependency=afterok:712878 --kill-on-invalid-dep=yes --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:04 (1% of limit) |
+| CPU time | 00:00.034 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:17:21 / 2026-11-27T23:17:27 / 2026-11-27T23:17:31 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712879_2.out`, `logs/*_712879_2.err` |
+| Environment / notes | Stage 03 of a plain rerun of `N_PROTONS=1000 bash run_pipeline.sh` right after the FORCE=1 run: SKIP as expected (outputs newer than inputs). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712880 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 --dependency=afterok:712879 --kill-on-invalid-dep=yes slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:06 (1% of limit) |
+| CPU time | 00:00.027 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:17:21 / 2026-11-27T23:17:31 / 2026-11-27T23:17:37 (queue wait 10 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712880.out`, `logs/*_712880.err` |
+| Environment / notes | Stage 04 of a plain rerun of `N_PROTONS=1000 bash run_pipeline.sh` right after the FORCE=1 run: SKIP as expected (outputs newer than inputs). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712881 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 --dependency=afterok:712880 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:06 (1% of limit) |
+| CPU time | 00:00.029 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:17:21 / 2026-11-27T23:17:37 / 2026-11-27T23:17:43 (queue wait 16 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712881.out`, `logs/*_712881.err` |
+| Environment / notes | Stage 05 of a plain rerun of `N_PROTONS=1000 bash run_pipeline.sh` right after the FORCE=1 run: SKIP as expected (outputs newer than inputs). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712892 — build_sif (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/00_build_sif.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 2 CPU, 8G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:10 (0% of limit) |
+| CPU time | 00:07.682 (40% CPU efficiency) |
+| Peak memory (MaxRSS) | 247 MiB (3% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:18:07 / 2026-11-27T23:18:07 / 2026-11-27T23:18:17 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712892.out`, `logs/*_712892.err` |
+| Environment / notes | Flow-control test `build_skip`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712894 — build_sif (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 slurm/00_build_sif.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 2 CPU, 8G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:09 (0% of limit) |
+| CPU time | 00:07.450 (39% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:18:17 / 2026-11-27T23:18:18 / 2026-11-27T23:18:27 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712894.out`, `logs/*_712894.err` |
+| Environment / notes | Flow-control test `build_force_skip`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712896 — build_sif (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/00_build_sif.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 2 CPU, 8G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:00:01 (0% of limit) |
+| CPU time | 00:00.028 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:18:28 / 2026-11-27T23:18:29 / 2026-11-27T23:18:30 (queue wait 1 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712896.out`, `logs/*_712896.err` |
+| Environment / notes | Flow-control test `build_no_tar_fail`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712899 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.029 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:18:38 / 2026-11-27T23:18:39 / 2026-11-27T23:18:42 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712899.out`, `logs/*_712899.err` |
+| Environment / notes | Flow-control test `download_skip`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712901 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.026 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:18:48 / 2026-11-27T23:18:48 / 2026-11-27T23:18:52 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712901.out`, `logs/*_712901.err` |
+| Environment / notes | Flow-control test `download_no_manifest_fail`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712903 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:00.247 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 3 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:18:59 / 2026-11-27T23:18:59 / 2026-11-27T23:19:04 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712903.out`, `logs/*_712903.err` |
+| Environment / notes | bash, wget. Flow-control test `download_no_archive_run`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Re-downloaded the NA49 archive from arXiv; sha256 OK against the manifest; original file restored afterwards. Did the stage's full work. |
+
+## 712905 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:00.819 (20% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:19:09 / 2026-11-27T23:19:09 / 2026-11-27T23:19:14 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712905.out`, `logs/*_712905.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Flow-control test `parse_run`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712907 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.030 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:19:19 / 2026-11-27T23:19:19 / 2026-11-27T23:19:22 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712907.out`, `logs/*_712907.err` |
+| Environment / notes | Flow-control test `parse_skip`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712909 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.026 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:19:29 / 2026-11-27T23:19:29 / 2026-11-27T23:19:32 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712909.out`, `logs/*_712909.err` |
+| Environment / notes | Flow-control test `parse_no_raw_fail`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712912_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.033 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:19:40 / 2026-11-27T23:19:41 / 2026-11-27T23:19:44 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712912_1.out`, `logs/*_712912_1.err` |
+| Environment / notes | Flow-control test `sim_skip`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712912_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.034 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:19:40 / 2026-11-27T23:19:41 / 2026-11-27T23:19:43 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712912_2.out`, `logs/*_712912_2.err` |
+| Environment / notes | Flow-control test `sim_skip`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712912_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.034 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:19:40 / 2026-11-27T23:19:40 / 2026-11-27T23:19:43 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712912_0.out`, `logs/*_712912_0.err` |
+| Environment / notes | Flow-control test `sim_skip`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712918_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 --array=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:03.867 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:19:50 / 2026-11-27T23:19:50 / 2026-11-27T23:19:58 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712918_0.out`, `logs/*_712918_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49). Flow-control test `sim_force_run`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712920_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 --array=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:04 (1% of limit) |
+| CPU time | 00:00.032 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:20:01 / 2026-11-27T23:20:01 / 2026-11-27T23:20:05 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712920_0.out`, `logs/*_712920_0.err` |
+| Environment / notes | Flow-control test `sim_no_sif_fail`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712922_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 --array=0 slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.032 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:20:11 / 2026-11-27T23:20:12 / 2026-11-27T23:20:15 (queue wait 1 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712922_0.out`, `logs/*_712922_0.err` |
+| Environment / notes | Flow-control test `sim_no_sha_fail`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712924 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:09 (1% of limit) |
+| CPU time | 00:04.758 (56% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:20:21 / 2026-11-27T23:20:22 / 2026-11-27T23:20:31 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712924.out`, `logs/*_712924.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Flow-control test `analyze_run`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712926 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:01 (0% of limit) |
+| CPU time | 00:00.027 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:20:31 / 2026-11-27T23:20:32 / 2026-11-27T23:20:33 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712926.out`, `logs/*_712926.err` |
+| Environment / notes | Flow-control test `analyze_skip`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712928 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 --nodelist=bo10 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:07 (1% of limit) |
+| CPU time | 00:04.574 (71% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:20:34 / 2026-11-27T23:20:35 / 2026-11-27T23:20:42 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712928.out`, `logs/*_712928.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Flow-control test `analyze_force_run`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712931 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 --nodelist=bo10 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:09 (1% of limit) |
+| CPU time | 00:04.582 (56% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:20:44 / 2026-11-27T23:20:44 / 2026-11-27T23:20:53 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712931.out`, `logs/*_712931.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Flow-control test `analyze_touch_run`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712933 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.026 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:20:55 / 2026-11-27T23:20:55 / 2026-11-27T23:20:59 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712933.out`, `logs/*_712933.err` |
+| Environment / notes | Flow-control test `analyze_no_31_fail`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712935 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.026 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:21:05 / 2026-11-27T23:21:05 / 2026-11-27T23:21:09 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712935.out`, `logs/*_712935.err` |
+| Environment / notes | Flow-control test `analyze_no_120_fail`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712937 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.026 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:21:15 / 2026-11-27T23:21:15 / 2026-11-27T23:21:19 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712937.out`, `logs/*_712937.err` |
+| Environment / notes | Flow-control test `analyze_no_158_fail`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712939 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:32 (4% of limit) |
+| CPU time | 00:28.341 (88% CPU efficiency) |
+| Peak memory (MaxRSS) | 3 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:21:26 / 2026-11-27T23:21:26 / 2026-11-27T23:21:58 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712939.out`, `logs/*_712939.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Flow-control test `compare_run`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected RUN, observed RUN (PASS). Did the stage's full work. |
+
+## 712942 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.031 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:22:08 / 2026-11-27T23:22:09 / 2026-11-27T23:22:12 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712942.out`, `logs/*_712942.err` |
+| Environment / notes | Flow-control test `compare_skip`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected SKIP, observed SKIP (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712944 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,FORCE=0,FORCE_SIF=0 slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.026 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:22:18 / 2026-11-27T23:22:19 / 2026-11-27T23:22:22 (queue wait 1 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712944.out`, `logs/*_712944.err` |
+| Environment / notes | Flow-control test `compare_no_hist_fail`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712946 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=999,FORCE=0 slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.027 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:22:29 / 2026-11-27T23:22:30 / 2026-11-27T23:22:33 (queue wait 1 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712946.out`, `logs/*_712946.err` |
+| Environment / notes | Flow-control test `compare_wrong_n_fail`, run 3 of `scripts/test_flow_control.sh` (N=1000; see documents/flow_control.md): expected FAIL, observed FAIL (PASS). Flow-control check only: exited before loading Conda/Singularity. |
+
+## 712790 — scaling_fit (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable -p batch -t 00:10:00 --mem=2G -c 1 -J scaling_fit -o logs/scaling_fit_%j.out -e logs/scaling_fit_%j.err --wrap=module load miniforge3; eval $(conda shell.bash hook); conda activate pion-pipeline; [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] ` |
+| Working dir / commit | `` @ `unknown` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.937 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 21 MiB (1% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:04:07 / 2026-11-27T23:04:07 / 2026-11-27T23:04:09 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_712790.out`, `logs/*_712790.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). `python -I scripts/06_scaling.py ...` via `sbatch --wrap` (no hook; recorded manually): reads sacct and task logs, fits, plots. FAILED (my regex counted each peak-memory line twice in the sequential log). |
+
+## 712792 — scaling_fit (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable -p batch -t 00:10:00 --mem=2G -c 1 -J scaling_fit -o logs/scaling_fit_%j.out -e logs/scaling_fit_%j.err --wrap=module load miniforge3; eval $(conda shell.bash hook); conda activate pion-pipeline; [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] ` |
+| Working dir / commit | `` @ `unknown` |
+| Cluster / partition / node(s) | bora / batch / bo07 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:06 (1% of limit) |
+| CPU time | 00:03.560 (67% CPU efficiency) |
+| Peak memory (MaxRSS) | 74 MiB (4% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:04:36 / 2026-11-27T23:04:36 / 2026-11-27T23:04:42 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712792.out`, `logs/*_712792.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). `python -I scripts/06_scaling.py ...` via `sbatch --wrap` (no hook; recorded manually): reads sacct and task logs, fits, plots. superseded (first fit; 1k-200k wall fit under-predicted N=1e6 by 1.4-1.9x because of the concurrent first round). |
+
+## 712835 — scaling_fit (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable -p batch -t 00:10:00 --mem=2G -c 1 -J scaling_fit -o logs/scaling_fit_%j.out -e logs/scaling_fit_%j.err --wrap=module load miniforge3; eval $(conda shell.bash hook); conda activate pion-pipeline; [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] ` |
+| Working dir / commit | `` @ `unknown` |
+| Cluster / partition / node(s) | bora / batch / bo04 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:07 (1% of limit) |
+| CPU time | 00:03.847 (57% CPU efficiency) |
+| Peak memory (MaxRSS) | 101 MiB (5% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:08:36 / 2026-11-27T23:08:36 / 2026-11-27T23:08:43 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712835.out`, `logs/*_712835.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). `python -I scripts/06_scaling.py ...` via `sbatch --wrap` (no hook; recorded manually): reads sacct and task logs, fits, plots. FAILED (--compare-array only accepted a job already in --array). |
+
+## 712836 — scaling_fit (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable -p batch -t 00:10:00 --mem=2G -c 1 -J scaling_fit -o logs/scaling_fit_%j.out -e logs/scaling_fit_%j.err --wrap=module load miniforge3; eval $(conda shell.bash hook); conda activate pion-pipeline; [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] ` |
+| Working dir / commit | `` @ `unknown` |
+| Cluster / partition / node(s) | bora / batch / bo04 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:10 (2% of limit) |
+| CPU time | 00:05.751 (60% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:09:00 / 2026-11-27T23:09:01 / 2026-11-27T23:09:11 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712836.out`, `logs/*_712836.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). `python -I scripts/06_scaling.py ...` via `sbatch --wrap` (no hook; recorded manually): reads sacct and task logs, fits, plots. superseded (added projection fit). |
+
+## 712839 — scaling_fit (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable -p batch -t 00:10:00 --mem=2G -c 1 -J scaling_fit -o logs/scaling_fit_%j.out -e logs/scaling_fit_%j.err --wrap=module load miniforge3; eval $(conda shell.bash hook); conda activate pion-pipeline; [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] ` |
+| Working dir / commit | `` @ `unknown` |
+| Cluster / partition / node(s) | bora / batch / bo04 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:05.903 (75% CPU efficiency) |
+| Peak memory (MaxRSS) | 2 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:10:36 / 2026-11-27T23:10:36 / 2026-11-27T23:10:44 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712839.out`, `logs/*_712839.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). `python -I scripts/06_scaling.py ...` via `sbatch --wrap` (no hook; recorded manually): reads sacct and task logs, fits, plots. superseded (plot layout). |
+
+## 712841 — scaling_fit (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable -p batch -t 00:10:00 --mem=2G -c 1 -J scaling_fit -o logs/scaling_fit_%j.out -e logs/scaling_fit_%j.err --wrap=module load miniforge3; eval $(conda shell.bash hook); conda activate pion-pipeline; [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] ` |
+| Working dir / commit | `` @ `unknown` |
+| Cluster / partition / node(s) | bora / batch / bo04 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:06 (1% of limit) |
+| CPU time | 00:05.723 (100% CPU efficiency) |
+| Peak memory (MaxRSS) | 2 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:11:18 / 2026-11-27T23:11:19 / 2026-11-27T23:11:25 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712841.out`, `logs/*_712841.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). `python -I scripts/06_scaling.py ...` via `sbatch --wrap` (no hook; recorded manually): reads sacct and task logs, fits, plots. superseded (memory-plot footnote overlap). |
+
+## 712843 — scaling_fit (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable -p batch -t 00:10:00 --mem=2G -c 1 -J scaling_fit -o logs/scaling_fit_%j.out -e logs/scaling_fit_%j.err --wrap=module load miniforge3; eval $(conda shell.bash hook); conda activate pion-pipeline; [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] ` |
+| Working dir / commit | `` @ `unknown` |
+| Cluster / partition / node(s) | bora / batch / bo04 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:07 (1% of limit) |
+| CPU time | 00:05.620 (86% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:11:43 / 2026-11-27T23:11:43 / 2026-11-27T23:11:50 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712843.out`, `logs/*_712843.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). `python -I scripts/06_scaling.py ...` via `sbatch --wrap` (no hook; recorded manually): reads sacct and task logs, fits, plots. final: wrote results/benchmarks/scaling*.csv, array_vs_sequential.csv, plots, and concurrent_batch/. |
+
+## 712846 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 --dependency=afterok:712845 --kill-on-invalid-dep=yes slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / none (never started) |
+| Node hardware | n/a |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:00 (never started) |
+| CPU time | 0 |
+| Peak memory (MaxRSS) | n/a |
+| Disk read / write (max step) | n/a |
+| Submitted / started / ended | 2026-11-27T23:13:12 / never / 2026-11-27T23:13:17 |
+| State / exit code | CANCELLED / 0:0 |
+| Logs | none |
+| Environment / notes | Never started: cancelled by `--kill-on-invalid-dep=yes` when stage 01 (712845) failed in `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh`. Recorded by hand (`scripts/record_benchmark.sh` cannot handle a job with no start time). |
+
+## 712848 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 --dependency=afterok:712847 --kill-on-invalid-dep=yes slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / none (never started) |
+| Node hardware | n/a |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:00 (never started) |
+| CPU time | 0 |
+| Peak memory (MaxRSS) | n/a |
+| Disk read / write (max step) | n/a |
+| Submitted / started / ended | 2026-11-27T23:13:12 / never / 2026-11-27T23:13:17 |
+| State / exit code | CANCELLED / 0:0 |
+| Logs | none |
+| Environment / notes | Never started: cancelled by `--kill-on-invalid-dep=yes` when stage 01 (712845) failed in `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh`. Recorded by hand (`scripts/record_benchmark.sh` cannot handle a job with no start time). |
+
+## 712849 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 --dependency=afterok:712848 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / none (never started) |
+| Node hardware | n/a |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:00 (never started) |
+| CPU time | 0 |
+| Peak memory (MaxRSS) | n/a |
+| Disk read / write (max step) | n/a |
+| Submitted / started / ended | 2026-11-27T23:13:12 / never / 2026-11-27T23:13:17 |
+| State / exit code | CANCELLED / 0:0 |
+| Logs | none |
+| Environment / notes | Never started: cancelled by `--kill-on-invalid-dep=yes` when stage 01 (712845) failed in `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh`. Recorded by hand (`scripts/record_benchmark.sh` cannot handle a job with no start time). |
+
+## 712847_[0-2] — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=1,FORCE_SIF=0 --dependency=afterok:712846 --kill-on-invalid-dep=yes --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `97f218a+dirty` |
+| Cluster / partition / node(s) | bora / batch / none (never started) |
+| Node hardware | n/a |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:00 (never started) |
+| CPU time | 0 |
+| Peak memory (MaxRSS) | n/a |
+| Disk read / write (max step) | n/a |
+| Submitted / started / ended | 2026-11-27T23:13:12 / never / 2026-11-27T23:13:17 |
+| State / exit code | CANCELLED / 0:0 |
+| Logs | none |
+| Environment / notes | Never started: cancelled by `--kill-on-invalid-dep=yes` when stage 01 (712845) failed in `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh`. Recorded by hand (`scripts/record_benchmark.sh` cannot handle a job with no start time). |
