@@ -1,0 +1,14 @@
+# Statistics study, 2026-11-28. fraction_total: share of data bins with sim_stat < 0.5 x data total error (stat (+) uncorrelated syst (+) normalisation); fraction_uncorr: same against stat (+) uncorrelated syst only. Empty simulated bins fail. Criterion: fraction_total >= 0.9 for pi+ and pi- at 31 and 158 GeV/c. Smallest run meeting it: N100000000_c4.
+run_tag,n_protons,beam_momentum_GeV_c,particle,dataset,n_bins,n_sim_empty,n_pass_total,fraction_total,n_pass_uncorr,fraction_uncorr,median_sim_rel_stat,median_data_total_rel,meets_90pct
+N1000000,1000000,31,pi_minus,NA61SHINE_2011_31GeV,332,3,0,0,0,0,0.145865,0.088622,False
+N1000000,1000000,31,pi_plus,NA61SHINE_2011_31GeV,283,2,1,0.00353357,1,0.00353357,0.123091,0.103966,False
+N1000000,1000000,158,pi_minus,NA49_2007_158GeV,264,3,0,0,0,0,0.0959368,0.0509907,False
+N1000000,1000000,158,pi_plus,NA49_2007_158GeV,264,1,0,0,0,0,0.0954526,0.0494224,False
+N10000000,10000000,31,pi_minus,NA61SHINE_2011_31GeV,332,0,34,0.10241,26,0.0783133,0.0463242,0.088622,False
+N10000000,10000000,31,pi_plus,NA61SHINE_2011_31GeV,283,0,174,0.614841,166,0.586572,0.0392232,0.103966,False
+N10000000,10000000,158,pi_minus,NA49_2007_158GeV,264,0,53,0.200758,12,0.0454545,0.0311925,0.0509907,False
+N10000000,10000000,158,pi_plus,NA49_2007_158GeV,264,0,72,0.272727,25,0.094697,0.0300783,0.0494224,False
+N100000000_c4,100000000,31,pi_minus,NA61SHINE_2011_31GeV,332,0,321,0.966867,320,0.963855,0.0148372,0.088622,True
+N100000000_c4,100000000,31,pi_plus,NA61SHINE_2011_31GeV,283,0,269,0.95053,267,0.943463,0.0123873,0.103966,True
+N100000000_c4,100000000,158,pi_minus,NA49_2007_158GeV,264,0,262,0.992424,258,0.977273,0.00987041,0.0509907,True
+N100000000_c4,100000000,158,pi_plus,NA49_2007_158GeV,264,0,264,1,263,0.996212,0.00953115,0.0494224,True

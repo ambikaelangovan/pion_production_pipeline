@@ -16,7 +16,7 @@ download data -> build environment -> simulate (SLURM array) -> analyze -> compa
 | --- | --- | --- |
 | Download data | Beam momenta (31, 120, and 158 GeV/c); dataset/source definitions | Raw experimental data and associated metadata in `data/` |
 | Build environment | Environment specification and required simulation/analysis dependencies | Reproducible runtime environment, recorded under `envs/` |
-| Simulate (SLURM array) | Built environment; physics configuration; beam momenta `ENERGIES` (GeV/c, default 31 120 158; converted to the kinetic energy g4na49's `-e` expects); array job configuration | One `p<E>GeV_C_N<N>.root` file plus `.runinfo.txt` (beam momentum and kinetic energy) per beam momentum in `data/sim/`; scheduler logs in `logs/` |
+| Simulate (SLURM array) | Built environment; physics configuration; beam momenta `ENERGIES` (GeV/c, default 31 120 158; converted to the kinetic energy g4na49's `-e` expects); array job configuration | One `p<E>GeV_C_N<N>.root` file (or one per chunk, `..._c<i>of<k>.root`) plus `.runinfo.txt` per beam momentum in `SIM_DIR` (scratch); scheduler logs in `logs/` |
 | Analyze | Raw data and simulation outputs; analysis configuration | Processed observables, plots, and analysis products in `results/` |
 | Compare | Experimental observables and simulated observables for all three momenta | Momentum-dependent comparisons, including agreement and differences between data and simulation |
 | Benchmark | Slurm accounting (`sacct`, `scontrol`) for every finished pipeline job | One entry per job in `documents/benchmarks.md` (runtime, CPU, peak memory, node, resources requested), written by `scripts/record_benchmark.sh` |
@@ -106,9 +106,9 @@ environment. The N=1000 chain finished in 1–1.5 min of wall time on an empty q
 | 00 build image | `slurm/00_build_sif.slurm` | `IMAGE_TAR` | `SIF`, `SIF.sha256` | `logs/build_sif_<id>.out/.err` |
 | 01 download | `slurm/01_download.slurm` → `scripts/01_download_data.sh` | `config/data_sources.tsv`, `data/raw/checksums.sha256` | `data/raw/*.tar.gz`, `data/raw/extracted/` | `logs/download_<id>.out/.err`, `logs/download_<date>.log` |
 | 02 parse | `slurm/02_parse.slurm` → `scripts/02_parse_data.py` | `data/raw/extracted/` | `data/processed/{na49_158gev,na61_31gev}_pi_{plus,minus}.csv` | `logs/parse_<id>.out/.err` |
-| 03 simulate | `slurm/03_simulate.slurm` (array, one task per momentum) | `SIF`, `ENERGIES`, `N_PROTONS` | `data/sim/p<p>GeV_C_N<N>.root`, `.runinfo.txt` | `logs/sim_<array>_<task>.out/.err` |
-| 04 analyze | `slurm/04_analyze.slurm` → `scripts/04_analyze.py` | `data/sim/*_N<N>.root`, `data/processed/`, NA49 `bin_scheme.eps` | `results/hist/*_N<N>.csv`, `summary_N<N>.csv`, `na49_158gev_bin_edges.csv` | `logs/analyze_<id>.out/.err` |
-| 05 compare | `slurm/05_compare.slurm` → `scripts/05_compare.py` | `results/hist/*_N<N>.csv`, `data/processed/` | `results/figures/*_N<N>.{png,pdf}`, `results/benchmarks/accuracy_test_N<N>.csv` | `logs/compare_<id>.out/.err` |
+| 03 simulate | `slurm/03_simulate.slurm` (array, one task per momentum × chunk) | `SIF`, `ENERGIES`, `N_PROTONS`, `N_CHUNKS` | `${SIM_DIR}/p<p>GeV_C_N<N>[_c<i>of<k>].root`, `.runinfo.txt` | `logs/sim_<array>_<task>.out/.err` |
+| 04 analyze | `slurm/04_analyze.slurm` → `scripts/04_analyze.py` | every `${SIM_DIR}/*_N<N>*.root` of the run, `data/processed/`, NA49 `bin_scheme.eps` | `results/hist/*_<tag>.csv`, `summary_<tag>.csv`, `chunks_<tag>.csv`, `na49_158gev_bin_edges.csv` | `logs/analyze_<id>.out/.err` |
+| 05 compare | `slurm/05_compare.slurm` → `scripts/05_compare.py` | `results/hist/*_<tag>.csv`, `data/processed/` | `${FIG_DIR}/*_<tag>.{png,pdf}`, `results/benchmarks/accuracy_test_<tag>.csv`, `slices_<tag>.csv`, `results/hist/compare_bins_<tag>.csv` | `logs/compare_<id>.out/.err` |
 
 ### Flow control
 
@@ -128,7 +128,7 @@ Every stage applies the same two rules (`slurm/lib/flow.sh`), in this order:
 | 01 download | `config/data_sources.tsv`, `data/raw/checksums.sha256` | `data/raw/extracted/<dataset>/` (plus each archive must exist) | both inputs |
 | 02 parse | `pcpaper.tex`, `submit.tex` in `data/raw/extracted/` | the four `data/processed/*.csv` | `scripts/02_parse_data.py` |
 | 03 simulate | `SIF` and `SIF.sha256` (which must name the SIF and be newer than it) | `p<p>GeV_C_N<N>.root`, `.runinfo.txt` per task | `SIF` |
-| 04 analyze | all three `data/sim/p{31,120,158}GeV_C_N<N>.root`, `data/processed/*.csv`, `bin_scheme.eps` | the 8 histograms and `summary_N<N>.csv` | `scripts/04_analyze.py` |
+| 04 analyze | every simulation file of the run (3 energies × `N_CHUNKS`), `data/processed/*.csv`, `bin_scheme.eps` | the 8 histograms, `summary_<tag>.csv`, `chunks_<tag>.csv` | `scripts/04_analyze.py` |
 | 05 compare | the 8 `results/hist/sim_*_N<N>.csv`, `data/processed/*.csv` | 16 figures (PNG+PDF) and `accuracy_test_N<N>.csv` | `scripts/05_compare.py` |
 
 Settings that are not part of a file name (`SEED_BASE`, `PHYSICS_LIST`, `TARGET`,
@@ -145,11 +145,11 @@ It appends the job's Slurm accounting to `documents/benchmarks.md`.
 ### What to expect
 
 After the N=1000 run, beyond the logs and the benchmark entries, you should have:
-- **Simulation:** `data/sim/p{31,120,158}GeV_C_N1000.root` (~30 KB each, 13–18
+- **Simulation:** `${SIM_DIR}/p{31,120,158}GeV_C_N1000.root` (~30 KB each, 13–18
   inelastic interactions per file) and their `.runinfo.txt`.
 - **Histograms:** 8 histogram CSVs, `summary_N1000.csv` and
   `na49_158gev_bin_edges.csv` in `results/hist/`.
-- **Figures:** 8 figures in `results/figures/`, each as PNG and PDF:
+- **Figures:** 8 figures in `${FIG_DIR}` (scratch), each as PNG and PDF:
   158 GeV/c vs NA49, 31 GeV/c vs NA61 and the 120 GeV/c prediction, for π⁺ and π⁻.
 - **Agreement:** `results/benchmarks/accuracy_test_N1000.csv`.
 
@@ -230,9 +230,9 @@ checksums, and `g4na49` usage are documented in `documents/container.md`.
 
 ```bash
 sbatch slurm/03_simulate.slurm      # p = 31, 120, 158 GeV/c (ENERGIES are beam momenta)
-sbatch slurm/04_analyze.slurm       # reads data/sim/p<p>GeV_C_N<N>.root, writes results/hist/*_N<N>.csv
+sbatch slurm/04_analyze.slurm       # reads ${SIM_DIR}/p<p>GeV_C_N<N>.root, writes results/hist/*_N<N>.csv
 sbatch --export=ALL,N_PROTONS=100000 slurm/04_analyze.slurm   # analyse a larger run
-sbatch slurm/05_compare.slurm       # figures in results/figures/, agreement table in results/benchmarks/
+sbatch slurm/05_compare.slurm       # figures in ${FIG_DIR}, agreement tables in results/benchmarks/
 ```
 
 `03_simulate.slurm` converts each momentum to the kinetic energy that g4na49's
@@ -259,6 +259,154 @@ While N is small, the figures are labelled as a functional test.
 
 The output tree is described in `documents/sim_output.md`, and the method and
 the column definitions in `documents/analysis_plan.md`.
+
+## Disk: large outputs on scratch
+
+The home filesystem has a 50 GB quota (47.3 GB used on 2026-11-27), so large outputs go
+to scratch (`/sciclone/pscr`, Lustre, no user quota, 272 TB free). Set the locations in
+`config/pipeline.env`:
+
+| Variable | Default | Contents |
+| --- | --- | --- |
+| `PIPELINE_SCRATCH` | `/sciclone/pscr/aelangovan/pion-pipeline` | base of the three below |
+| `SIM_DIR` | `${PIPELINE_SCRATCH}/sim` | ROOT files and `.runinfo.txt` (stage 03 → 04) |
+| `SIM_TMP_DIR` | `${PIPELINE_SCRATCH}/tmp` | per-task `TMPDIR` for g4na49, removed after each task |
+| `FIG_DIR` | `${PIPELINE_SCRATCH}/figures` | stage-05 comparison figures, per run |
+
+Only `results/hist/` and `results/benchmarks/` stay in the repo. Inputs (`data/raw/`,
+`data/processed/`) and `logs/` stay where they were.
+
+**ROOT output size** per 10⁶ protons, measured from the N = 2·10⁵, 10⁶ and 10⁷ runs:
+
+| Beam momentum | 31 GeV/c | 120 GeV/c | 158 GeV/c |
+| --- | --- | --- | --- |
+| Per 10⁶ protons | 16 MB | 22 MB | 23 MB |
+| N = 10⁸ | 1.6 GB | 2.2 GB | 2.3 GB |
+
+Space checks:
+- `run_pipeline.sh` checks free space on `SIM_DIR` before submitting. It assumes 24 MB per
+  10⁶ protons and energy and requires twice that.
+- Each simulate task checks again for its own chunk (`flow_require_space`: `df`, plus the
+  Lustre user quota if one is set).
+- A shortfall stops the run with an error.
+
+## Chunking
+
+`N_CHUNKS=k` (default 1) splits each energy into k tasks of `N_PROTONS / k` protons. The
+array becomes energies × chunks; `run_pipeline.sh` submits `--array=0-(3k−1)`. A
+directly submitted `03_simulate.slurm` fails if its array size does not match.
+
+- **Seeds:** each (energy, chunk) gets its own `-x = SEED_BASE + e + 1000·c`. With k = 1
+  this is unchanged. The seed table, and how runs with the same seeds share events, are in
+  `documents/container.md` ("Seeds").
+- **File names:** chunked files are `p<p>GeV_C_N<N>_c<i>of<k>.root`. Stage 04/05 outputs
+  carry the run tag `N<N>_c<k>`, so a chunked and an unchunked run of the same N never mix.
+- **Merging:** `04_analyze.py` merges chunks by summing raw counts per bin (pions, Σw, Σw²)
+  and N_beam, N_int and N_prod, and normalises only after that. It never averages
+  normalised histograms. Files are read in batches, so memory stays flat: analyze took 19 s
+  and <1 GiB at N = 10⁷.
+
+```bash
+N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh        # 4 x 2.5e7 per energy, 12 tasks
+```
+
+**Test** (2026-11-27). N = 10⁵ was run as 1 chunk (`SEED_BASE=1000`, jobs 713020–713024) and
+as 4 chunks (`SEED_BASE=5000`, an independent sample, jobs 713029–713033).
+`slurm/test_chunking.slurm` (job 713071) then analysed each chunk alone and ran
+`scripts/test_chunking.py`. **58/58 checks passed:**
+- **Merge is exact:** per-bin pion counts of the merged histograms equal the sum of the 4
+  single-chunk analyses in every bin of all 8 histograms. So do N_beam, N_int, N_prod and
+  the pion totals. Σw and Σw² agree to <10⁻⁹, the CSV print precision.
+- **Normalised after merging:** value · bin size / Σw = σ / N_prod(total) and
+  1 / (N_beam(total) n L) in every non-empty bin.
+- **Consistent within statistics:** 1 chunk vs 4 chunks give χ²/ndf = 1503/1532 over all
+  bins with ≥10 pions (p = 0.70). Every histogram has p > 0.09, and N_prod/N_beam and the
+  pion totals agree within 2.3σ.
+
+## Statistics and accuracy vs N
+
+Runs (2026-11-27/28, batch partition): N = 10⁶ and 10⁷ per energy as one task each
+(jobs 713075–713079 and 713084–713088), and N = 10⁸ as 4 chunks of 2.5·10⁷ (713117–713119, then
+analyze 713187 and compare 713188). `scripts/07_statistics.py` (job 713199) combined them into
+`results/benchmarks/`:
+
+| File | Contents |
+| --- | --- |
+| `statistics.csv` | statistics criterion per N, energy and charge |
+| `statistics_projection.csv` | N needed per energy and charge, from 1/√N scaling |
+| `statistics_fraction_vs_N.png` | criterion fraction vs N |
+| `accuracy.csv` | χ²/ndf and integrated sim/data per N, energy and charge |
+| `accuracy_slices.csv` | integrated sim/data per slice and N |
+| `accuracy_slices_{158,31}gev.png` | per-slice ratio plots |
+
+**Statistics.** For every data bin, the criterion is that the simulation's statistical error is
+smaller than half the data's total error (stat ⊕ per-bin syst ⊕ normalisation).
+
+| N per energy | 31 GeV/c π⁺ | 31 GeV/c π⁻ | 158 GeV/c π⁺ | 158 GeV/c π⁻ |
+| --- | --- | --- | --- | --- |
+| 10⁶ | 0.4% | 0% | 0% | 0% |
+| 10⁷ | 61% | 10% | 27% | 20% |
+| **10⁸** | **95%** | **97%** | **100%** | **99%** |
+
+- Median simulated relative stat error at 10⁸: 1.2–1.5% at 31 GeV/c and ~1.0% at 158 GeV/c.
+  The data's median total errors are 9–10% and ~5%.
+- **N = 10⁸ per energy is the smallest tested N that meets the ≥ 90% criterion for both
+  charges at 31 and 158 GeV/c.** Scaling each bin's error as 1/√N gives the N actually
+  needed: 2.8·10⁷ (158 π⁺) to 5.4·10⁷ (31 π⁻). The projection from the 10⁷ run agreed, so
+  1/√N holds.
+- The criterion against the per-bin (uncorrelated) error alone gives the same choice
+  (94–100% at 10⁸).
+- **Chosen N for the full run: 10⁸ per energy, in 4 chunks of 2.5·10⁷.**
+  - Cost: each task takes 10–18 min, so the run takes ~18 min of wall time on an empty queue.
+  - Disk: 6.2 GB on scratch.
+  - Analyze takes 2.2 min with 4G; its peak was 2.0 GiB.
+  - A smaller N such as 5·10⁷ would just pass, with no margin.
+  - The 120 GeV/c run has no data to compare with. It gets the same statistics.
+
+**Accuracy** at N = 10⁸, from `accuracy.csv`. χ² includes the 2.5% normalisation as one
+correlated nuisance; the pull is the fitted normalisation shift in units of 2.5%.
+
+| | 158 GeV/c π⁺ | 158 GeV/c π⁻ | 31 GeV/c π⁺ | 31 GeV/c π⁻ |
+| --- | --- | --- | --- | --- |
+| Integrated sim/data | 1.097 ± 0.004 | 1.236 ± 0.004 | 1.36 ± 0.01 | 1.50 ± 0.01 |
+| χ²/ndf | 4657/264 = 17.6 | 1914/264 = 7.3 | 4085/283 = 14.4 | 3278/332 = 9.9 |
+| Normalisation pull | −7.0 | −9.1 | −15.1 | −13.2 |
+
+- The integrated ratios are stable from 10⁶ to 10⁸ (for example 1.093, 1.098, 1.097 for
+  158 GeV/c π⁺), so they are not statistical.
+- χ²/ndf grows with N (π⁺ at 158 GeV/c: 3.9 → 12.3 → 17.6) because the simulation's
+  error shrinks while the shape difference stays. The data's errors alone cannot absorb
+  that difference.
+- The normalisation pulls, 7–15σ, say the same: a 2.5% scale cannot explain 10–50%.
+
+Where Geant4 FTFP_BERT agrees or disagrees (`accuracy_slices_*.png`):
+- **158 GeV/c π⁺:** agrees to within 0–7% at 0.1 ≤ x_F ≤ 0.15. It is 15–35% high near
+  x_F = 0 and falls to 0.54 at x_F = 0.5, too few forward π⁺.
+- **158 GeV/c π⁻:** ~20–35% high and roughly flat in x_F (1.1–1.4). The two narrow slices
+  at x_F = ±0.025 are within 0–7%.
+- **31 GeV/c π⁺:** 30% high at 0–20 mrad, 9–19% high at 20–100 mrad, rising to 37–65% high
+  above 100 mrad.
+- **31 GeV/c π⁻:** a nearly flat ~1.45–1.55 at all angles (1.70 at 0–20 mrad).
+
+> **Open issue, not yet a physics conclusion.** The simulation's total pion multiplicity at
+> 158 GeV/c is 4.84 π⁺ and 4.42 π⁻ per production interaction (`summary_N100000000_c4.csv`).
+> NA49 measures 3.279 and 2.909 per inelastic interaction (pcpaper.tex:1696–1697). That is
+> 1.47× and 1.52×, against 1.10× and 1.24× inside NA49's bins, so most of the extra pions sit
+> outside NA49's acceptance (backward, target region). The absolute normalisation gives the
+> same numbers, because σ_G4,prod agrees with the papers to 3%.
+>
+> Checks that passed:
+> - the parsed data match the papers' tables;
+> - no feed-down or re-interaction pions are stored;
+> - per-interaction momentum balance held to 5 MeV/c at N=1000, so pions are not stored twice;
+> - chunked and unchunked runs agree.
+>
+> Whether the excess is genuine FTFP_BERT behaviour in Geant4 11.4.2, or comes from how
+> g4na49 selects the "primary chain" of secondaries, is not established. **The cause is left
+> as future work** (a first step would be the momentum and x_F distribution of the extra
+> pions). The project's goal is a pipeline that runs end to end, not agreement with data, so
+> these ratios are reported as measured and should not be used as a physics result until
+> this is resolved.
 
 ## Benchmarks: simulate-stage scaling
 
@@ -350,11 +498,7 @@ sequential job `slurm/03_simulate_sequential.slurm` 712827, both on bo04):
   keeps every task under 45 min), and the 12 tasks finish in about a quarter of
   the time. For N above ~7.5·10⁷, `run_pipeline.sh` prints a warning to chunk.
 
-Chunking is not implemented yet. It needs:
-- a distinct seed per chunk (`RUN_ID` is now `SEED_BASE` + energy index);
-- chunk numbers in the output names;
-- an analyze stage that merges the chunks. It now reads one file per energy
-  into memory, so its memory request must be sized for ~2 GB inputs.
+Chunking is implemented with `N_CHUNKS` (section "Chunking" above).
 
 **Requests changed from these numbers:**
 - `slurm/03_simulate.slurm`: `--time` 00:30:00 → 00:10:00 and `--mem` 4G → 1G.
@@ -381,7 +525,7 @@ CPU, memory, disk I/O and node details from `sacct` to `documents/benchmarks.md`
 The recorder job runs on the same partition as the job it records. `sacct`
 samples memory every 30 s, so very short jobs can show MaxRSS 0; the simulate
 stage therefore also writes `peak_mem_cgroup_bytes` / `peak_mem_cgroup_mib` to
-each `data/sim/*.runinfo.txt`. This is the job cgroup's `memory.peak`: the whole
+each `${SIM_DIR}/*.runinfo.txt`. This is the job cgroup's `memory.peak`: the whole
 task's peak including page cache, the quantity Slurm checks `--mem` against, so
 use it to size `--mem`. It is a safe upper bound: page cache is reclaimed before
 an out-of-memory kill, and sacct's MaxRSS is closer to the process memory alone.

@@ -1,0 +1,6 @@
+# N needed per energy and charge so that 90% of bins meet the criterion, scaling each bin's sim stat error as 1/sqrt(N) from run N100000000_c4 (bins empty there count as never passing), 2026-11-28.
+beam_momentum_GeV_c,particle,reference_tag,n_bins,n_sim_empty_at_ref,n_needed_90pct_total,n_needed_90pct_uncorr,n_needed_all_bins_total
+31,pi_minus,N100000000_c4,332,0,5.412e+07,5.583e+07,1.948e+08
+31,pi_plus,N100000000_c4,283,0,4.239e+07,4.737e+07,2.558e+08
+158,pi_minus,N100000000_c4,264,0,4.515e+07,5.331e+07,1.561e+08
+158,pi_plus,N100000000_c4,264,0,2.814e+07,3.487e+07,7.988e+07
