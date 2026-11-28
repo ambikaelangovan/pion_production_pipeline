@@ -15,7 +15,7 @@ Decisions taken on 2026-11-12 (see `documents/prompt_action_log.md`):
 
 ## 1. Inputs and event selection
 
-- One file per momentum: `data/sim/p{31,120,158}GeV_C_N<N>.root`. The beam momentum is
+- One file per momentum, `${SIM_DIR}/p{31,120,158}GeV_C_N<N>.root`, or with `N_CHUNKS`=k the k files `p<p>GeV_C_N<N>_c<i>of<k>.root` per momentum (merged by summing raw counts; `SIM_DIR` is on scratch, `config/pipeline.env`). The beam momentum is
   recovered from `setup.energy` (kinetic energy T) as p_beam = sqrt(T² + 2 T m_p). The script
   stops if p_beam differs from the momentum in the file name by more than 1 MeV/c, which
   catches files from before the momentum fix.
@@ -257,7 +257,7 @@ One single-CPU job:
 - explicit `--partition=batch`;
 - the benchmark hook right after `cd`;
 - the AGENTS.md Python-env check;
-- `python -I scripts/04_analyze.py --sim-dir data/sim --data-dir data/processed --out-dir results/hist --n-protons <N>`. Every histogram and summary file name ends in `_N<N>`, so runs with different N never overwrite or mix with each other, and stage 05 reads only the files for its own N.
+- `python -I scripts/04_analyze.py --sim-dir ${SIM_DIR} --data-dir data/processed --out-dir results/hist --n-protons <N> --n-chunks <k>`. Every histogram and summary file name ends in the run tag `_N<N>` (or `_N<N>_c<k>`), so runs never overwrite or mix with each other, and stage 05 reads only the files for its own tag. Chunks are merged before normalising: per bin the pion count, Σw and Σw² (written as `n_pions`, `sum_w`, `sum_w2`), and N_beam, N_int and N_prod are summed over chunks, then divided by N_prod (or N_beam n L). Per-chunk counts are in `chunks_<tag>.csv`. Files are read in batches, so memory does not grow with N.
 
 `N_PROTONS` (default 1000) selects which `p<p>GeV_C_N<N>.root` files are read.
 
@@ -265,33 +265,57 @@ One single-CPU job:
 
 - **158 GeV/c vs NA49:** E d³σ/dp³ vs p_T (log y) in each of NA49's 25 x_F slices (the
   table's x_F columns), with a sim/data ratio panel. The simulation uses the paper
-  normalisation (`value`, 226.3 mb / N_prod). Data errors: the table's statistical error (%)
-  plus NA49's total systematic uncertainty of **3.8%** ("Total(quadratic sum) & 3.8\%",
-  NA49:887; "an rms error of 3.8\% from quadratic summation", NA49:897; the linear upper
-  limit is 7.5%, NA49:886). It is applied to every point. It includes the 2.5% normalisation,
-  which is fully correlated between bins but is treated per bin here.
+  normalisation (`value`, 226.3 mb / N_prod).
+  - NA49's total systematic uncertainty is **3.8%** ("Total(quadratic sum) & 3.8\%",
+    NA49:887; "an rms error of 3.8\% from quadratic summation", NA49:897; the linear upper
+    limit is 7.5%, NA49:886).
+  - One of its entries is "Normalization & 2.5\%" (NA49:878), common to every point. It is
+    treated as **one fully correlated uncertainty** (below).
+  - The rest, √(3.8² − 2.5²) = **2.86%**, is treated as uncorrelated per bin and added to the
+    table's statistical error (%).
 - **31 GeV/c vs NA61:** dσ/dp vs p in each of NA61's 10 θ slices, with a ratio panel. The
-  simulation uses `value` (229.3 mb / N_prod). Data errors are the table's Δ_stat and Δ_sys.
-  The 2.5% normalisation uncertainty is not included in Δ_sys (NA61:2002) and is not added.
+  simulation uses `value` (229.3 mb / N_prod).
+  - Per-bin errors are the table's Δ_stat and Δ_sys, both uncorrelated here.
+  - The 2.5% normalisation is not in Δ_sys ("The overall uncertainty (2.5\%) due to the
+    normalization procedure is not included", NA61:2002). It is applied as one fully
+    correlated uncertainty.
+  - The π⁺ and π⁻ tables have different bins: 283 and 332, of which 272 coincide.
 - **120 GeV/c:** simulation only, on both grids, labelled "Geant4 prediction (FTFP_BERT), no
   data". **At 120 GeV/c the figures use the absolute (target-thickness) normalisation
   `value_absolute` = 1/(N_beam n L) per pion, because neither paper gives a cross section at
   120 GeV/c.** Its accuracy rests on the Geant4 cross section; the paper-normalised values at
   31 and 158 GeV/c can be compared with it through `absolute_over_paper` in `summary_N<N>.csv`.
-- **Agreement** per energy and charge, in `results/benchmarks/accuracy_test_N<N>.csv`:
-  χ² = Σ (sim − data)² / (data_stat² + data_syst² + sim_stat²) with ndf = number of bins used
-  (no fitted parameters), and the mean sim/data ratio (error std/√n). Only bins where both the
-  simulation and the data are filled are used. At low N that mean ratio is **biased high**: only
-  bins that happened to catch a pion enter, and a bin expecting 0.1 pions that caught one reads
-  ~10× too high. The file therefore also gives `integrated_ratio` = Σ(sim · bin size) /
-  Σ(data · bin size) over **all** placed bins, with empty simulated bins counted as 0 (error
-  ratio/√n_pions). It measures the overall scale without that bias. The file lists bins used and skipped, split
-  into "simulation empty" and "excluded (no unique NA49 edges)". The 6 overlapping NA49 bins
-  (section 4) are counted in `n_overlapping_used`. Their correlation is **ignored** in this χ²;
-  it must be included in the Week 11 χ².
+- **Agreement** per energy and charge, in `results/benchmarks/accuracy_test_<tag>.csv`, where
+  `<tag>` is `N<N>`, or `N<N>_c<k>` for a run in k chunks. Only bins where both the simulation
+  and the data are filled are used. Per bin the uncorrelated variance is
+  V_i = data_stat² + data_syst,uncorr² + sim_stat². The normalisation ε = 2.5% enters as one
+  nuisance λ shared by all bins of a dataset:
+  χ² = min_λ Σ_i (d_i − (1 + ελ) s_i)² / V_i + λ².
+  This is the same as using the covariance V + ε² s sᵀ, with the simulated values s in the
+  correlated term (d'Agostini). ndf = number of bins used (λ is constrained, not free). Other
+  columns of the file:
+  - `norm_pull` = best-fit λ, the shift of the data scale in units of ε;
+  - `chi2_uncorr_only` = the same χ² without the normalisation term;
+  - the mean sim/data ratio over filled bins. It is **biased high** at low N: only bins that
+    happened to catch a pion enter, and a bin expecting 0.1 pions that caught one reads ~10×
+    too high;
+  - `integrated_ratio` = Σ(sim · bin size) / Σ(data · bin size) over **all** placed bins, with
+    empty simulated bins counted as 0. Its error is sim stat ⊕ (data stat ⊕ per-bin syst),
+    each summed in quadrature over bins; the 2.5% normalisation is quoted separately
+    (`norm_rel`);
+  - bins used and skipped, split into "simulation empty" and "excluded (no unique NA49
+    edges)". The 6 overlapping NA49 bins (section 4) are counted in `n_overlapping_used`;
+    their correlation is still **ignored** in χ².
+- **Per-slice ratios:** `results/benchmarks/slices_<tag>.csv` gives the same integrated ratio
+  per x_F slice (158 GeV/c) and per θ slice (31 GeV/c).
+- **Per-bin export:** `results/hist/compare_bins_<tag>.csv` lists every matched bin's data
+  value, its stat, uncorrelated-syst and normalisation errors, and the simulated value and
+  stat error. It is the input to the statistics study (`scripts/07_statistics.py`, README
+  "Statistics and accuracy").
 - Every figure is labelled "functional test, N=<N> protons per energy - not a physics result"
   while N is the 1000-proton test size. At that N most bins are empty and χ²/ndf is
   meaningless.
-- Output: `results/figures/compare_158gev_pi_{plus,minus}_na49_N<N>.{png,pdf}`,
-  `compare_31gev_pi_{plus,minus}_na61_N<N>.{png,pdf}` and
-  `sim_120gev_pi_{plus,minus}_{na49,na61}grid_N<N>.{png,pdf}`. matplotlib runs with the Agg backend.
+- Output, in `FIG_DIR` (scratch, `config/pipeline.env`):
+  `compare_158gev_pi_{plus,minus}_na49_<tag>.{png,pdf}`,
+  `compare_31gev_pi_{plus,minus}_na61_<tag>.{png,pdf}` and
+  `sim_120gev_pi_{plus,minus}_{na49,na61}grid_<tag>.{png,pdf}`. matplotlib runs with the Agg backend.
