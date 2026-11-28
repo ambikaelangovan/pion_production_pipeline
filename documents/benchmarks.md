@@ -3586,3 +3586,1209 @@ Slurm accounting (`sacct`, `scontrol`). Fill in the "Environment / notes" row by
 | State / exit code | CANCELLED / 0:0 |
 | Logs | none |
 | Environment / notes | Never started: cancelled by `--kill-on-invalid-dep=yes` when stage 01 (712845) failed in `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh`. Recorded by hand (`scripts/record_benchmark.sh` cannot handle a job with no start time). |
+
+## 712997 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:06 (1% of limit) |
+| CPU time | 00:00.394 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 9 MiB (1% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:43:16 / 2026-11-27T23:43:16 / 2026-11-27T23:43:22 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712997.out`, `logs/*_712997.err` |
+| Environment / notes | Re-downloaded; checksums OK. Part-2 regression run `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh` (new SIM_DIR on scratch, streaming analyze). |
+
+## 712998 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1,FORCE_SIF=0 --dependency=afterok:712997 --kill-on-invalid-dep=yes slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:04 (1% of limit) |
+| CPU time | 00:00.873 (25% CPU efficiency) |
+| Peak memory (MaxRSS) | 47 MiB (5% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:43:16 / 2026-11-27T23:43:22 / 2026-11-27T23:43:26 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712998.out`, `logs/*_712998.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Part-2 regression run `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh` (new SIM_DIR on scratch, streaming analyze). |
+
+## 712999_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1,FORCE_SIF=0 --dependency=afterok:712998 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:11 (2% of limit) |
+| CPU time | 00:03.981 (36% CPU efficiency) |
+| Peak memory (MaxRSS) | 12 MiB (1% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:43:16 / 2026-11-27T23:43:26 / 2026-11-27T23:43:37 (queue wait 10 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712999_0.out`, `logs/*_712999_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Part-2 regression run `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh` (new SIM_DIR on scratch, streaming analyze). |
+
+## 712999_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1,FORCE_SIF=0 --dependency=afterok:712998 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:11 (2% of limit) |
+| CPU time | 00:04.036 (36% CPU efficiency) |
+| Peak memory (MaxRSS) | 113 MiB (11% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:43:16 / 2026-11-27T23:43:26 / 2026-11-27T23:43:37 (queue wait 10 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712999_2.out`, `logs/*_712999_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Part-2 regression run `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh` (new SIM_DIR on scratch, streaming analyze). |
+
+## 712999_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1,FORCE_SIF=0 --dependency=afterok:712998 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:11 (2% of limit) |
+| CPU time | 00:03.990 (36% CPU efficiency) |
+| Peak memory (MaxRSS) | 13 MiB (1% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:43:16 / 2026-11-27T23:43:26 / 2026-11-27T23:43:37 (queue wait 10 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712999_1.out`, `logs/*_712999_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Part-2 regression run `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh` (new SIM_DIR on scratch, streaming analyze). |
+
+## 713000 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1,FORCE_SIF=0 --dependency=afterok:712999 --kill-on-invalid-dep=yes slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:09 (1% of limit) |
+| CPU time | 00:04.684 (56% CPU efficiency) |
+| Peak memory (MaxRSS) | 83 MiB (4% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:43:16 / 2026-11-27T23:43:37 / 2026-11-27T23:43:46 (queue wait 21 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713000.out`, `logs/*_713000.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Per-bin n_pions identical to the previous code in all 8 histograms. Part-2 regression run `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh` (new SIM_DIR on scratch, streaming analyze). |
+
+## 713001 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1,FORCE_SIF=0 --dependency=afterok:713000 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:14 (2% of limit) |
+| CPU time | 00:09.085 (64% CPU efficiency) |
+| Peak memory (MaxRSS) | 67 MiB (3% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:43:16 / 2026-11-27T23:43:46 / 2026-11-27T23:44:00 (queue wait 30 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_713001.out`, `logs/*_713001.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). FAILED: 05_compare.py logged figure paths relative to the repo, which fails for FIG_DIR on scratch; its traceback was erased because the new ERR trap used `tee /dev/stderr`, which truncates the .err file. Both fixed; rerun as 713013. Part-2 regression run `FORCE=1 N_PROTONS=1000 bash run_pipeline.sh` (new SIM_DIR on scratch, streaming analyze). |
+
+## 713013 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1 slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:30 (3% of limit) |
+| CPU time | 00:28.411 (93% CPU efficiency) |
+| Peak memory (MaxRSS) | 3 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:44:52 / 2026-11-27T23:44:53 / 2026-11-27T23:45:23 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713013.out`, `logs/*_713013.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Stage 05 rerun for N=1000 after the fixes: COMPLETED; integrated ratios unchanged (0.976/1.120/1.181/1.371). |
+
+## 713020 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:01 (0% of limit) |
+| CPU time | 00:00.031 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:49 / 2026-11-27T23:46:50 / 2026-11-27T23:46:51 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713020.out`, `logs/*_713020.err` |
+| Environment / notes | Stage skipped (outputs up to date); flow-control check only. Chunking test, N=1e5 as 1 chunk (SEED_BASE=1000). |
+
+## 713021 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713020 --kill-on-invalid-dep=yes slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:04 (1% of limit) |
+| CPU time | 00:00.025 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:49 / 2026-11-27T23:46:51 / 2026-11-27T23:46:55 (queue wait 2 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713021.out`, `logs/*_713021.err` |
+| Environment / notes | Stage skipped (outputs up to date); flow-control check only. Chunking test, N=1e5 as 1 chunk (SEED_BASE=1000). |
+
+## 713029 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.029 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:57 / 2026-11-27T23:46:58 / 2026-11-27T23:47:00 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713029.out`, `logs/*_713029.err` |
+| Environment / notes | Stage skipped (outputs up to date); flow-control check only. Chunking test, N=1e5 as 4 chunks of 25k (SEED_BASE=5000, RUN_IDs 5000-8002, independent of the 1-chunk run). |
+
+## 713030 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713029 --kill-on-invalid-dep=yes slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.026 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:57 / 2026-11-27T23:47:00 / 2026-11-27T23:47:03 (queue wait 3 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713030.out`, `logs/*_713030.err` |
+| Environment / notes | Stage skipped (outputs up to date); flow-control check only. Chunking test, N=1e5 as 4 chunks of 25k (SEED_BASE=5000, RUN_IDs 5000-8002, independent of the 1-chunk run). |
+
+## 713031_3 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713030 --kill-on-invalid-dep=yes --array=0-11 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:04.460 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:57 / 2026-11-27T23:47:03 / 2026-11-27T23:47:11 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713031_3.out`, `logs/*_713031_3.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Chunking test, N=1e5 as 4 chunks of 25k (SEED_BASE=5000, RUN_IDs 5000-8002, independent of the 1-chunk run). |
+
+## 713031_6 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713030 --kill-on-invalid-dep=yes --array=0-11 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:10 (2% of limit) |
+| CPU time | 00:04.935 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:57 / 2026-11-27T23:47:03 / 2026-11-27T23:47:13 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713031_6.out`, `logs/*_713031_6.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Chunking test, N=1e5 as 4 chunks of 25k (SEED_BASE=5000, RUN_IDs 5000-8002, independent of the 1-chunk run). |
+
+## 713031_11 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713030 --kill-on-invalid-dep=yes --array=0-11 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:04.782 (62% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:57 / 2026-11-27T23:47:03 / 2026-11-27T23:47:11 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713031_11.out`, `logs/*_713031_11.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Chunking test, N=1e5 as 4 chunks of 25k (SEED_BASE=5000, RUN_IDs 5000-8002, independent of the 1-chunk run). |
+
+## 713031_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713030 --kill-on-invalid-dep=yes --array=0-11 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:09 (2% of limit) |
+| CPU time | 00:04.518 (56% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:57 / 2026-11-27T23:47:03 / 2026-11-27T23:47:12 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713031_1.out`, `logs/*_713031_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Chunking test, N=1e5 as 4 chunks of 25k (SEED_BASE=5000, RUN_IDs 5000-8002, independent of the 1-chunk run). |
+
+## 713031_8 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713030 --kill-on-invalid-dep=yes --array=0-11 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:09 (2% of limit) |
+| CPU time | 00:04.757 (56% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:57 / 2026-11-27T23:47:03 / 2026-11-27T23:47:12 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713031_8.out`, `logs/*_713031_8.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Chunking test, N=1e5 as 4 chunks of 25k (SEED_BASE=5000, RUN_IDs 5000-8002, independent of the 1-chunk run). |
+
+## 713031_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713030 --kill-on-invalid-dep=yes --array=0-11 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:09 (2% of limit) |
+| CPU time | 00:04.461 (44% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:57 / 2026-11-27T23:47:03 / 2026-11-27T23:47:12 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713031_2.out`, `logs/*_713031_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Chunking test, N=1e5 as 4 chunks of 25k (SEED_BASE=5000, RUN_IDs 5000-8002, independent of the 1-chunk run). |
+
+## 713031_5 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713030 --kill-on-invalid-dep=yes --array=0-11 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:09 (2% of limit) |
+| CPU time | 00:04.672 (56% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:57 / 2026-11-27T23:47:03 / 2026-11-27T23:47:12 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713031_5.out`, `logs/*_713031_5.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Chunking test, N=1e5 as 4 chunks of 25k (SEED_BASE=5000, RUN_IDs 5000-8002, independent of the 1-chunk run). |
+
+## 713032 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713031 --kill-on-invalid-dep=yes slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:10 (1% of limit) |
+| CPU time | 00:05.783 (60% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:57 / 2026-11-27T23:47:13 / 2026-11-27T23:47:23 (queue wait 16 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713032.out`, `logs/*_713032.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Merged 4 chunks per energy. Chunking test, N=1e5 as 4 chunks of 25k (SEED_BASE=5000, RUN_IDs 5000-8002, independent of the 1-chunk run). |
+
+## 713031_7 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713030 --kill-on-invalid-dep=yes --array=0-11 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:09 (2% of limit) |
+| CPU time | 00:04.741 (56% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:57 / 2026-11-27T23:47:03 / 2026-11-27T23:47:12 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713031_7.out`, `logs/*_713031_7.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Chunking test, N=1e5 as 4 chunks of 25k (SEED_BASE=5000, RUN_IDs 5000-8002, independent of the 1-chunk run). |
+
+## 713031_4 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713030 --kill-on-invalid-dep=yes --array=0-11 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:09 (2% of limit) |
+| CPU time | 00:04.651 (56% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:57 / 2026-11-27T23:47:03 / 2026-11-27T23:47:12 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713031_4.out`, `logs/*_713031_4.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Chunking test, N=1e5 as 4 chunks of 25k (SEED_BASE=5000, RUN_IDs 5000-8002, independent of the 1-chunk run). |
+
+## 713031_10 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713030 --kill-on-invalid-dep=yes --array=0-11 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:04.723 (62% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:57 / 2026-11-27T23:47:03 / 2026-11-27T23:47:11 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713031_10.out`, `logs/*_713031_10.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Chunking test, N=1e5 as 4 chunks of 25k (SEED_BASE=5000, RUN_IDs 5000-8002, independent of the 1-chunk run). |
+
+## 713031_9 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713030 --kill-on-invalid-dep=yes --array=0-11 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:04.730 (62% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:57 / 2026-11-27T23:47:03 / 2026-11-27T23:47:11 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713031_9.out`, `logs/*_713031_9.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Chunking test, N=1e5 as 4 chunks of 25k (SEED_BASE=5000, RUN_IDs 5000-8002, independent of the 1-chunk run). |
+
+## 713022_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713021 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:16 (3% of limit) |
+| CPU time | 00:07.514 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 3 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:49 / 2026-11-27T23:46:55 / 2026-11-27T23:47:11 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713022_2.out`, `logs/*_713022_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Chunking test, N=1e5 as 1 chunk (SEED_BASE=1000). |
+
+## 713022_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713021 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:16 (3% of limit) |
+| CPU time | 00:07.107 (44% CPU efficiency) |
+| Peak memory (MaxRSS) | 3 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:49 / 2026-11-27T23:46:55 / 2026-11-27T23:47:11 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713022_1.out`, `logs/*_713022_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Chunking test, N=1e5 as 1 chunk (SEED_BASE=1000). |
+
+## 713023 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713022 --kill-on-invalid-dep=yes slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:32 (4% of limit) |
+| CPU time | 00:04.963 (16% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:49 / 2026-11-27T23:47:11 / 2026-11-27T23:47:43 (queue wait 22 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713023.out`, `logs/*_713023.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Chunking test, N=1e5 as 1 chunk (SEED_BASE=1000). |
+
+## 713031_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713030 --kill-on-invalid-dep=yes --array=0-11 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:04.456 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:57 / 2026-11-27T23:47:03 / 2026-11-27T23:47:11 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713031_0.out`, `logs/*_713031_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Chunking test, N=1e5 as 4 chunks of 25k (SEED_BASE=5000, RUN_IDs 5000-8002, independent of the 1-chunk run). |
+
+## 713022_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713021 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:15 (2% of limit) |
+| CPU time | 00:06.439 (40% CPU efficiency) |
+| Peak memory (MaxRSS) | 2 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:49 / 2026-11-27T23:46:55 / 2026-11-27T23:47:10 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713022_0.out`, `logs/*_713022_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. Chunking test, N=1e5 as 1 chunk (SEED_BASE=1000). |
+
+## 713033 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713032 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:34 (4% of limit) |
+| CPU time | 00:29.920 (88% CPU efficiency) |
+| Peak memory (MaxRSS) | 201 MiB (10% of request) |
+| Disk read / write (max step) | 89 MiB / 2 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:57 / 2026-11-27T23:47:23 / 2026-11-27T23:47:57 (queue wait 26 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713033.out`, `logs/*_713033.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Chunking test, N=1e5 as 4 chunks of 25k (SEED_BASE=5000, RUN_IDs 5000-8002, independent of the 1-chunk run). |
+
+## 713024 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713023 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:34 (4% of limit) |
+| CPU time | 00:29.945 (88% CPU efficiency) |
+| Peak memory (MaxRSS) | 196 MiB (10% of request) |
+| Disk read / write (max step) | 89 MiB / 2 MiB |
+| Submitted / started / ended | 2026-11-27T23:46:49 / 2026-11-27T23:47:43 / 2026-11-27T23:48:17 (queue wait 54 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713024.out`, `logs/*_713024.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Chunking test, N=1e5 as 1 chunk (SEED_BASE=1000). |
+
+## 713071 — test_chunking (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable --export=ALL,N_PROTONS=100000,N_CHUNKS=4 slurm/test_chunking.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:27 (2% of limit) |
+| CPU time | 00:17.620 (67% CPU efficiency) |
+| Peak memory (MaxRSS) | 41 MiB (1% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:48:24 / 2026-11-27T23:48:25 / 2026-11-27T23:48:52 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713071.out`, `logs/*_713071.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). `slurm/test_chunking.slurm`: analysed each of the 4 chunks alone, then `scripts/test_chunking.py`: 58/58 checks PASS (exact merge of counts; normalised after merging; 1 vs 4 chunks chi2/ndf = 1503/1532, p = 0.70). |
+
+## 713075 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.030 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:49:27 / 2026-11-27T23:49:27 / 2026-11-27T23:49:29 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713075.out`, `logs/*_713075.err` |
+| Environment / notes | Stage skipped (outputs up to date); flow-control check only. Statistics study, N=1e6 per energy, 1 chunk. |
+
+## 713076 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713075 --kill-on-invalid-dep=yes slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:04 (1% of limit) |
+| CPU time | 00:00.026 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:49:27 / 2026-11-27T23:49:29 / 2026-11-27T23:49:33 (queue wait 2 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713076.out`, `logs/*_713076.err` |
+| Environment / notes | Stage skipped (outputs up to date); flow-control check only. Statistics study, N=1e6 per energy, 1 chunk. |
+
+## 713084 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=10000000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.029 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:49:35 / 2026-11-27T23:49:36 / 2026-11-27T23:49:38 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713084.out`, `logs/*_713084.err` |
+| Environment / notes | Stage skipped (outputs up to date); flow-control check only. Statistics study, N=1e7 per energy, 1 chunk. |
+
+## 713085 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=10000000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713084 --kill-on-invalid-dep=yes slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.027 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:49:35 / 2026-11-27T23:49:38 / 2026-11-27T23:49:41 (queue wait 3 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713085.out`, `logs/*_713085.err` |
+| Environment / notes | Stage skipped (outputs up to date); flow-control check only. Statistics study, N=1e7 per energy, 1 chunk. |
+
+## 713077_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713076 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:37 (6% of limit) |
+| CPU time | 00:27.894 (76% CPU efficiency) |
+| Peak memory (MaxRSS) | 15 MiB (1% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:49:27 / 2026-11-27T23:49:33 / 2026-11-27T23:50:10 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713077_0.out`, `logs/*_713077_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 37-45 s per task. Statistics study, N=1e6 per energy, 1 chunk. |
+
+## 713077_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713076 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:45 (8% of limit) |
+| CPU time | 00:36.453 (80% CPU efficiency) |
+| Peak memory (MaxRSS) | 463 MiB (45% of request) |
+| Disk read / write (max step) | 13 MiB / 18 MiB |
+| Submitted / started / ended | 2026-11-27T23:49:27 / 2026-11-27T23:49:33 / 2026-11-27T23:50:18 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713077_2.out`, `logs/*_713077_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 37-45 s per task. Statistics study, N=1e6 per energy, 1 chunk. |
+
+## 713077_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713076 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:44 (7% of limit) |
+| CPU time | 00:35.707 (82% CPU efficiency) |
+| Peak memory (MaxRSS) | 462 MiB (45% of request) |
+| Disk read / write (max step) | 13 MiB / 17 MiB |
+| Submitted / started / ended | 2026-11-27T23:49:27 / 2026-11-27T23:49:33 / 2026-11-27T23:50:17 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713077_1.out`, `logs/*_713077_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 37-45 s per task. Statistics study, N=1e6 per energy, 1 chunk. |
+
+## 713078 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713077 --kill-on-invalid-dep=yes slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:09 (1% of limit) |
+| CPU time | 00:06.246 (67% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:49:27 / 2026-11-27T23:50:18 / 2026-11-27T23:50:27 (queue wait 51 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713078.out`, `logs/*_713078.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). 9 s. Statistics study, N=1e6 per energy, 1 chunk. |
+
+## 713079 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713078 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:34 (4% of limit) |
+| CPU time | 00:30.483 (88% CPU efficiency) |
+| Peak memory (MaxRSS) | 202 MiB (10% of request) |
+| Disk read / write (max step) | 89 MiB / 2 MiB |
+| Submitted / started / ended | 2026-11-27T23:49:27 / 2026-11-27T23:50:27 / 2026-11-27T23:51:01 (queue wait 60 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713079.out`, `logs/*_713079.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Statistics study, N=1e6 per energy, 1 chunk. |
+
+## 713086_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=10000000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713085 --kill-on-invalid-dep=yes --array=0-2 --time=13 --mem=2G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:13:00 time limit |
+| Wall-clock time | 00:04:08 (32% of limit) |
+| CPU time | 03:58.195 (96% CPU efficiency) |
+| Peak memory (MaxRSS) | 968 MiB (47% of request) |
+| Disk read / write (max step) | 13 MiB / 144 MiB |
+| Submitted / started / ended | 2026-11-27T23:49:35 / 2026-11-27T23:49:41 / 2026-11-27T23:53:49 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713086_0.out`, `logs/*_713086_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 240/339/327 s at 31/120/158 GeV/c; cgroup peak 0.98-1.06 GiB (output-file page cache). Statistics study, N=1e7 per energy, 1 chunk. |
+
+## 713086_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=10000000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713085 --kill-on-invalid-dep=yes --array=0-2 --time=13 --mem=2G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:13:00 time limit |
+| Wall-clock time | 00:05:47 (44% of limit) |
+| CPU time | 05:33.930 (96% CPU efficiency) |
+| Peak memory (MaxRSS) | 1018 MiB (50% of request) |
+| Disk read / write (max step) | 13 MiB / 198 MiB |
+| Submitted / started / ended | 2026-11-27T23:49:35 / 2026-11-27T23:49:41 / 2026-11-27T23:55:28 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713086_1.out`, `logs/*_713086_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 240/339/327 s at 31/120/158 GeV/c; cgroup peak 0.98-1.06 GiB (output-file page cache). Statistics study, N=1e7 per energy, 1 chunk. |
+
+## 713086_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=10000000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713085 --kill-on-invalid-dep=yes --array=0-2 --time=13 --mem=2G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:13:00 time limit |
+| Wall-clock time | 00:05:34 (43% of limit) |
+| CPU time | 05:24.175 (97% CPU efficiency) |
+| Peak memory (MaxRSS) | 1000 MiB (49% of request) |
+| Disk read / write (max step) | 13 MiB / 200 MiB |
+| Submitted / started / ended | 2026-11-27T23:49:35 / 2026-11-27T23:49:41 / 2026-11-27T23:55:15 (queue wait 6 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713086_2.out`, `logs/*_713086_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 240/339/327 s at 31/120/158 GeV/c; cgroup peak 0.98-1.06 GiB (output-file page cache). Statistics study, N=1e7 per energy, 1 chunk. |
+
+## 713087 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=10000000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713086 --kill-on-invalid-dep=yes slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:19 (2% of limit) |
+| CPU time | 00:16.930 (89% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:49:35 / 2026-11-27T23:55:28 / 2026-11-27T23:55:47 (queue wait 353 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713087.out`, `logs/*_713087.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). 19 s. Statistics study, N=1e7 per energy, 1 chunk. |
+
+## 713088 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=10000000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713087 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:31 (3% of limit) |
+| CPU time | 00:29.443 (94% CPU efficiency) |
+| Peak memory (MaxRSS) | 184 MiB (9% of request) |
+| Disk read / write (max step) | 89 MiB / 3 MiB |
+| Submitted / started / ended | 2026-11-27T23:49:35 / 2026-11-27T23:55:47 / 2026-11-27T23:56:18 (queue wait 372 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713088.out`, `logs/*_713088.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Statistics study, N=1e7 per energy, 1 chunk. |
+
+## 713117 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.031 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:56:53 / 2026-11-27T23:56:53 / 2026-11-27T23:56:55 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713117.out`, `logs/*_713117.err` |
+| Environment / notes | Stage skipped (outputs up to date); flow-control check only. Statistics study, N=1e8 per energy in 4 chunks of 2.5e7 (`N_CHUNKS=4 bash run_pipeline.sh`). |
+
+## 713118 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713117 --kill-on-invalid-dep=yes slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.026 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:56:53 / 2026-11-27T23:56:55 / 2026-11-27T23:56:58 (queue wait 2 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713118.out`, `logs/*_713118.err` |
+| Environment / notes | Stage skipped (outputs up to date); flow-control check only. Statistics study, N=1e8 per energy in 4 chunks of 2.5e7 (`N_CHUNKS=4 bash run_pipeline.sh`). |
+
+## 713119_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713118 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=2G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:10:11 (33% of limit) |
+| CPU time | 09:57.509 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.63 GiB (82% of request) |
+| Disk read / write (max step) | 13 MiB / 370 MiB |
+| Submitted / started / ended | 2026-11-27T23:56:53 / 2026-11-27T23:56:58 / 2026-11-28T00:07:09 (queue wait 5 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713119_0.out`, `logs/*_713119_0.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 12 tasks, 10-18 min each (all on bo13); cgroup peak 1.68-1.87 GiB of 2G (mostly page cache) -> request raised to 3G above 1e7 per task. 6.2 GB of ROOT output. Statistics study, N=1e8 per energy in 4 chunks of 2.5e7 (`N_CHUNKS=4 bash run_pipeline.sh`). |
+
+## 713119_3 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713118 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=2G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:10:20 (33% of limit) |
+| CPU time | 10:03.340 (97% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.61 GiB (81% of request) |
+| Disk read / write (max step) | 13 MiB / 356 MiB |
+| Submitted / started / ended | 2026-11-27T23:56:53 / 2026-11-27T23:56:58 / 2026-11-28T00:07:18 (queue wait 5 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713119_3.out`, `logs/*_713119_3.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 12 tasks, 10-18 min each (all on bo13); cgroup peak 1.68-1.87 GiB of 2G (mostly page cache) -> request raised to 3G above 1e7 per task. 6.2 GB of ROOT output. Statistics study, N=1e8 per energy in 4 chunks of 2.5e7 (`N_CHUNKS=4 bash run_pipeline.sh`). |
+
+## 713119_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713118 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=2G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:10:19 (33% of limit) |
+| CPU time | 10:05.334 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.61 GiB (80% of request) |
+| Disk read / write (max step) | 13 MiB / 357 MiB |
+| Submitted / started / ended | 2026-11-27T23:56:53 / 2026-11-27T23:56:58 / 2026-11-28T00:07:17 (queue wait 5 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713119_1.out`, `logs/*_713119_1.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 12 tasks, 10-18 min each (all on bo13); cgroup peak 1.68-1.87 GiB of 2G (mostly page cache) -> request raised to 3G above 1e7 per task. 6.2 GB of ROOT output. Statistics study, N=1e8 per energy in 4 chunks of 2.5e7 (`N_CHUNKS=4 bash run_pipeline.sh`). |
+
+## 713119_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713118 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=2G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:10:24 (34% of limit) |
+| CPU time | 10:08.504 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.60 GiB (80% of request) |
+| Disk read / write (max step) | 13 MiB / 356 MiB |
+| Submitted / started / ended | 2026-11-27T23:56:53 / 2026-11-27T23:56:58 / 2026-11-28T00:07:22 (queue wait 5 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713119_2.out`, `logs/*_713119_2.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 12 tasks, 10-18 min each (all on bo13); cgroup peak 1.68-1.87 GiB of 2G (mostly page cache) -> request raised to 3G above 1e7 per task. 6.2 GB of ROOT output. Statistics study, N=1e8 per energy in 4 chunks of 2.5e7 (`N_CHUNKS=4 bash run_pipeline.sh`). |
+
+## 713119_10 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713118 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=2G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:13:32 (44% of limit) |
+| CPU time | 13:15.613 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.77 GiB (88% of request) |
+| Disk read / write (max step) | 13 MiB / 528 MiB |
+| Submitted / started / ended | 2026-11-27T23:56:53 / 2026-11-27T23:56:58 / 2026-11-28T00:10:30 (queue wait 5 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713119_10.out`, `logs/*_713119_10.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 12 tasks, 10-18 min each (all on bo13); cgroup peak 1.68-1.87 GiB of 2G (mostly page cache) -> request raised to 3G above 1e7 per task. 6.2 GB of ROOT output. Statistics study, N=1e8 per energy in 4 chunks of 2.5e7 (`N_CHUNKS=4 bash run_pipeline.sh`). |
+
+## 713119_7 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713118 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=2G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:13:41 (44% of limit) |
+| CPU time | 13:21.404 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.78 GiB (89% of request) |
+| Disk read / write (max step) | 13 MiB / 513 MiB |
+| Submitted / started / ended | 2026-11-27T23:56:53 / 2026-11-27T23:56:58 / 2026-11-28T00:10:39 (queue wait 5 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713119_7.out`, `logs/*_713119_7.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 12 tasks, 10-18 min each (all on bo13); cgroup peak 1.68-1.87 GiB of 2G (mostly page cache) -> request raised to 3G above 1e7 per task. 6.2 GB of ROOT output. Statistics study, N=1e8 per energy in 4 chunks of 2.5e7 (`N_CHUNKS=4 bash run_pipeline.sh`). |
+
+## 713119_6 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713118 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=2G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:13:56 (45% of limit) |
+| CPU time | 13:37.511 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.76 GiB (88% of request) |
+| Disk read / write (max step) | 13 MiB / 514 MiB |
+| Submitted / started / ended | 2026-11-27T23:56:53 / 2026-11-27T23:56:58 / 2026-11-28T00:10:54 (queue wait 5 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713119_6.out`, `logs/*_713119_6.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 12 tasks, 10-18 min each (all on bo13); cgroup peak 1.68-1.87 GiB of 2G (mostly page cache) -> request raised to 3G above 1e7 per task. 6.2 GB of ROOT output. Statistics study, N=1e8 per energy in 4 chunks of 2.5e7 (`N_CHUNKS=4 bash run_pipeline.sh`). |
+
+## 713119_8 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713118 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=2G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:14:01 (45% of limit) |
+| CPU time | 13:44.077 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.77 GiB (89% of request) |
+| Disk read / write (max step) | 13 MiB / 528 MiB |
+| Submitted / started / ended | 2026-11-27T23:56:53 / 2026-11-27T23:56:58 / 2026-11-28T00:10:59 (queue wait 5 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713119_8.out`, `logs/*_713119_8.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 12 tasks, 10-18 min each (all on bo13); cgroup peak 1.68-1.87 GiB of 2G (mostly page cache) -> request raised to 3G above 1e7 per task. 6.2 GB of ROOT output. Statistics study, N=1e8 per energy in 4 chunks of 2.5e7 (`N_CHUNKS=4 bash run_pipeline.sh`). |
+
+## 713119_5 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713118 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=2G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:14:25 (47% of limit) |
+| CPU time | 14:06.728 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.76 GiB (88% of request) |
+| Disk read / write (max step) | 13 MiB / 509 MiB |
+| Submitted / started / ended | 2026-11-27T23:56:53 / 2026-11-27T23:56:58 / 2026-11-28T00:11:23 (queue wait 5 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713119_5.out`, `logs/*_713119_5.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 12 tasks, 10-18 min each (all on bo13); cgroup peak 1.68-1.87 GiB of 2G (mostly page cache) -> request raised to 3G above 1e7 per task. 6.2 GB of ROOT output. Statistics study, N=1e8 per energy in 4 chunks of 2.5e7 (`N_CHUNKS=4 bash run_pipeline.sh`). |
+
+## 713119_4 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713118 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=2G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:14:49 (48% of limit) |
+| CPU time | 14:33.887 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.77 GiB (88% of request) |
+| Disk read / write (max step) | 13 MiB / 510 MiB |
+| Submitted / started / ended | 2026-11-27T23:56:53 / 2026-11-27T23:56:58 / 2026-11-28T00:11:47 (queue wait 5 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713119_4.out`, `logs/*_713119_4.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 12 tasks, 10-18 min each (all on bo13); cgroup peak 1.68-1.87 GiB of 2G (mostly page cache) -> request raised to 3G above 1e7 per task. 6.2 GB of ROOT output. Statistics study, N=1e8 per energy in 4 chunks of 2.5e7 (`N_CHUNKS=4 bash run_pipeline.sh`). |
+
+## 713119_11 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713118 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=2G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:13:32 (44% of limit) |
+| CPU time | 13:16.219 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.77 GiB (89% of request) |
+| Disk read / write (max step) | 13 MiB / 530 MiB |
+| Submitted / started / ended | 2026-11-27T23:56:53 / 2026-11-27T23:56:58 / 2026-11-28T00:10:30 (queue wait 5 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713119_11.out`, `logs/*_713119_11.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 12 tasks, 10-18 min each (all on bo13); cgroup peak 1.68-1.87 GiB of 2G (mostly page cache) -> request raised to 3G above 1e7 per task. 6.2 GB of ROOT output. Statistics study, N=1e8 per energy in 4 chunks of 2.5e7 (`N_CHUNKS=4 bash run_pipeline.sh`). |
+
+## 713119_9 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713118 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=2G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:17:50 (58% of limit) |
+| CPU time | 17:35.762 (99% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.80 GiB (90% of request) |
+| Disk read / write (max step) | 13 MiB / 538 MiB |
+| Submitted / started / ended | 2026-11-27T23:56:53 / 2026-11-27T23:56:58 / 2026-11-28T00:14:48 (queue wait 5 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713119_9.out`, `logs/*_713119_9.err` |
+| Environment / notes | Singularity image `g4numi_11.4.2.sif` (Geant4 11.4.2, g4na49); output to SIM_DIR on /sciclone/pscr. 12 tasks, 10-18 min each (all on bo13); cgroup peak 1.68-1.87 GiB of 2G (mostly page cache) -> request raised to 3G above 1e7 per task. 6.2 GB of ROOT output. Statistics study, N=1e8 per energy in 4 chunks of 2.5e7 (`N_CHUNKS=4 bash run_pipeline.sh`). |
+
+## 713120 — analyze (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713119 --kill-on-invalid-dep=yes slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:01:01 (7% of limit) |
+| CPU time | 00:53.020 (87% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.64 GiB (82% of request) |
+| Disk read / write (max step) | 3.72 GiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:56:53 / 2026-11-28T00:14:48 / 2026-11-28T00:15:49 (queue wait 1075 s) |
+| State / exit code | OUT_OF_MEMORY / 0:125 |
+| Logs | `logs/*_713120.out`, `logs/*_713120.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Stage 04 for N=1e8 (4 chunks): OUT_OF_MEMORY at 2G after the 31 GeV/c energy: read batches of 200k interactions were too large. Default batch cut to 50k; run_pipeline.sh now requests 4G/30 min above N=1e7. Compare 713121 cancelled by the dependency. |
+
+## 713187 — analyze (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:02:09 (14% of limit) |
+| CPU time | 02:04.777 (97% CPU efficiency) |
+| Peak memory (MaxRSS) | 2.00 GiB (100% of request) |
+| Disk read / write (max step) | 17.28 GiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:16:26 / 2026-11-28T00:16:26 / 2026-11-28T00:18:35 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713187.out`, `logs/*_713187.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Stage 04 rerun for N=1e8 (4 chunks, --step 50000), manual sbatch: COMPLETED in 2:09, MaxRSS 2.0 GiB (at the 2G request -> 4G above 1e7). |
+
+## 713188 — compare (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --dependency=afterok:713187 --kill-on-invalid-dep=yes --export=ALL,N_PROTONS=100000000,N_CHUNKS=4 slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:36 (4% of limit) |
+| CPU time | 00:30.188 (83% CPU efficiency) |
+| Peak memory (MaxRSS) | 246 MiB (12% of request) |
+| Disk read / write (max step) | 89 MiB / 2 MiB |
+| Submitted / started / ended | 2026-11-28T00:16:26 / 2026-11-28T00:18:35 / 2026-11-28T00:19:11 (queue wait 129 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713188.out`, `logs/*_713188.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Stage 05 for N=1e8 (tag N100000000_c4). |
+
+## 713012 — compare_dbg (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun -p batch -t 10 --mem=2G -c1 -J compare_dbg bash -c module load miniforge3; eval $(conda shell.bash hook); conda activate pion-pipeline; [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] ` |
+| Working dir / commit | `` @ `unknown` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:06.894 (88% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:44:21 / 2026-11-27T23:44:22 / 2026-11-27T23:44:30 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713012.out`, `logs/*_713012.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Interactive srun of 05_compare.py to see the error hidden in 713001 (ValueError from Path.relative_to for FIG_DIR on scratch). |
+
+## 713135 — statistics (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable -p batch -t 00:10:00 --mem=2G -c 1 -J statistics -o logs/statistics_%j.out -e logs/statistics_%j.err --wrap=module load miniforge3; eval $(conda shell.bash hook); conda activate pion-pipeline; [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] ` |
+| Working dir / commit | `` @ `unknown` |
+| Cluster / partition / node(s) | bora / batch / bo13 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:04.002 (80% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T23:56:59 / 2026-11-27T23:56:59 / 2026-11-27T23:57:04 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713135.out`, `logs/*_713135.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). `scripts/07_statistics.py N1000000 N10000000` via sbatch --wrap (no hook; recorded manually): preview, superseded by 713199. |
+
+## 713199 — statistics (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --wait --parsable -p batch -t 00:10:00 --mem=2G -c 1 -J statistics -o logs/statistics_%j.out -e logs/statistics_%j.err --wrap=module load miniforge3; eval $(conda shell.bash hook); conda activate pion-pipeline; [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] ` |
+| Working dir / commit | `` @ `unknown` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:04.109 (80% CPU efficiency) |
+| Peak memory (MaxRSS) | 2 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:19:55 / 2026-11-28T00:19:55 / 2026-11-28T00:20:00 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713199.out`, `logs/*_713199.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). `python -I scripts/07_statistics.py N1000000 N10000000 N100000000_c4` via sbatch --wrap (no hook; recorded manually): wrote statistics.csv, statistics_projection.csv, accuracy.csv, accuracy_slices.csv and plots. 1e8 meets the 90% criterion. |
+
+## 713121 — compare (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=0,FORCE_SIF=0 --dependency=afterok:713120 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `374ca2c+dirty` |
+| Cluster / partition / node(s) | bora / batch / none (never started) |
+| Node hardware | n/a |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:00 (never started) |
+| CPU time | 0 |
+| Peak memory (MaxRSS) | n/a |
+| Disk read / write (max step) | n/a |
+| Submitted / started / ended | 2026-11-27T23:56:53 / never / 2026-11-28T00:15:49 |
+| State / exit code | CANCELLED / 0:0 |
+| Logs | none |
+| Environment / notes | Never started: cancelled by `--kill-on-invalid-dep=yes` after analyze 713120 ran out of memory. Recorded by hand. |
