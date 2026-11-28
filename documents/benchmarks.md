@@ -688,3 +688,309 @@ Slurm accounting (`sacct`, `scontrol`). Fill in the "Environment / notes" row by
 | State / exit code | COMPLETED / 0:0 |
 | Logs | `logs/*_625531.out`, `logs/*_625531.err` |
 | Environment / notes | Conda env `pion-pipeline` (checked; matplotlib Agg). `sbatch slurm/05_compare.slurm` on the job-625494 histograms (N=1000): 8 figures (PNG+PDF) in `results/figures/`, `results/benchmarks/accuracy_test_N1000.csv`. ~30 s, mostly matplotlib import and PDF output; 2G / 15 min is ample. Final run for this commit: dataset-specific legends. Agreement (functional test only): χ²/ndf 0.64/0.74 (158 π+/π−), 0.84/0.91 (31 π+/π−); all-bins sim/data 0.98±0.15, 1.12±0.18, 1.18±0.23, 1.37±0.26. |
+
+## 712554 — net_probe (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun -p batch -c 1 --mem=256M -t 00:02:00 -J net_probe bash -c hostname; for u in https://arxiv.org/e-print/1102.0983 https://github.com; do curl -sS -o /dev/null -m 15 -w "%{http_code} %{time_total}s $u\n" -I "$u" ` |
+| Working dir / commit | `` @ `0b0d0eb` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 256M memory, no GPU, 00:02:00 time limit |
+| Wall-clock time | 00:00:02 (2% of limit) |
+| CPU time | 00:00.185 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 8 MiB (3% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:23:24 / 2026-11-27T22:23:24 / 2026-11-27T22:23:26 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712554.out`, `logs/*_712554.err` |
+| Environment / notes | Interactive `srun` probe (no hook): compute-node internet access. bo03 reached arxiv.org e-print (HTTP 301, 0.07 s) and github.com (200); `wget --spider` ok. So 01/02 run as Slurm jobs in run_pipeline.sh. |
+
+## 712558 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone_20261127` @ `6d32dbc` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.421 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 6 MiB (1% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:25:34 / 2026-11-27T22:25:34 / 2026-11-27T22:25:37 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712558.out`, `logs/*_712558.err` |
+| Environment / notes | Run 1 of `N_PROTONS=1000 bash run_pipeline.sh` from a fresh clone (`/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone_20261127`, commit 6d32dbc). Submitted by run_pipeline.sh with afterok chaining; the hook recorded it in the clone. The clone stamped jobs after the first as `6d32dbc+dirty` because the hook's own benchmark entries made the tree dirty (fixed in 7f24a95). Downloaded both arXiv sources on the compute node; both checksums OK against `data/raw/checksums.sha256`. No Python. |
+
+## 712559 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0 --dependency=afterok:712558 --kill-on-invalid-dep=yes slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone_20261127` @ `6d32dbc` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:07 (1% of limit) |
+| CPU time | 00:00.865 (14% CPU efficiency) |
+| Peak memory (MaxRSS) | 47 MiB (5% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:25:34 / 2026-11-27T22:25:37 / 2026-11-27T22:25:44 (queue wait 3 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712559.out`, `logs/*_712559.err` |
+| Environment / notes | Run 1 of `N_PROTONS=1000 bash run_pipeline.sh` from a fresh clone (`/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone_20261127`, commit 6d32dbc). Submitted by run_pipeline.sh with afterok chaining; the hook recorded it in the clone. The clone stamped jobs after the first as `6d32dbc+dirty` because the hook's own benchmark entries made the tree dirty (fixed in 7f24a95). Conda env `pion-pipeline` (checked). Regenerated `data/processed/*.csv`, identical to the committed files. |
+
+## 712560_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0 --dependency=afterok:712559 --kill-on-invalid-dep=yes slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone_20261127` @ `6d32dbc` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:11 (1% of limit) |
+| CPU time | 00:03.976 (36% CPU efficiency) |
+| Peak memory (MaxRSS) | 29 MiB (1% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:25:34 / 2026-11-27T22:25:44 / 2026-11-27T22:25:55 (queue wait 10 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712560_0.out`, `logs/*_712560_0.err` |
+| Environment / notes | Run 1 of `N_PROTONS=1000 bash run_pipeline.sh` from a fresh clone (`/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone_20261127`, commit 6d32dbc). Submitted by run_pipeline.sh with afterok chaining; the hook recorded it in the clone. The clone stamped jobs after the first as `6d32dbc+dirty` because the hook's own benchmark entries made the tree dirty (fixed in 7f24a95). `g4numi_11.4.2.sif`, FTFP_BERT, N=1000, SEED_BASE 1000. Task 0, p = 31 GeV/c. Tree contents identical to the earlier N=1000 file. |
+
+## 712560_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0 --dependency=afterok:712559 --kill-on-invalid-dep=yes slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone_20261127` @ `6d32dbc` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:11 (1% of limit) |
+| CPU time | 00:03.980 (36% CPU efficiency) |
+| Peak memory (MaxRSS) | 15 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:25:34 / 2026-11-27T22:25:44 / 2026-11-27T22:25:55 (queue wait 10 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712560_1.out`, `logs/*_712560_1.err` |
+| Environment / notes | Run 1 of `N_PROTONS=1000 bash run_pipeline.sh` from a fresh clone (`/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone_20261127`, commit 6d32dbc). Submitted by run_pipeline.sh with afterok chaining; the hook recorded it in the clone. The clone stamped jobs after the first as `6d32dbc+dirty` because the hook's own benchmark entries made the tree dirty (fixed in 7f24a95). `g4numi_11.4.2.sif`, FTFP_BERT, N=1000, SEED_BASE 1000. Task 1, p = 120 GeV/c. Tree contents identical to the earlier N=1000 file. |
+
+## 712560_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0 --dependency=afterok:712559 --kill-on-invalid-dep=yes slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone_20261127` @ `6d32dbc` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:10 (1% of limit) |
+| CPU time | 00:04.021 (40% CPU efficiency) |
+| Peak memory (MaxRSS) | 92 MiB (2% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:25:34 / 2026-11-27T22:25:44 / 2026-11-27T22:25:54 (queue wait 10 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712560_2.out`, `logs/*_712560_2.err` |
+| Environment / notes | Run 1 of `N_PROTONS=1000 bash run_pipeline.sh` from a fresh clone (`/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone_20261127`, commit 6d32dbc). Submitted by run_pipeline.sh with afterok chaining; the hook recorded it in the clone. The clone stamped jobs after the first as `6d32dbc+dirty` because the hook's own benchmark entries made the tree dirty (fixed in 7f24a95). `g4numi_11.4.2.sif`, FTFP_BERT, N=1000, SEED_BASE 1000. Task 2, p = 158 GeV/c. Tree contents identical to the earlier N=1000 file. |
+
+## 712561 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0 --dependency=afterok:712560 --kill-on-invalid-dep=yes slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone_20261127` @ `6d32dbc` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:22 (2% of limit) |
+| CPU time | 00:04.790 (23% CPU efficiency) |
+| Peak memory (MaxRSS) | 83 MiB (4% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:25:34 / 2026-11-27T22:25:55 / 2026-11-27T22:26:17 (queue wait 21 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712561.out`, `logs/*_712561.err` |
+| Environment / notes | Run 1 of `N_PROTONS=1000 bash run_pipeline.sh` from a fresh clone (`/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone_20261127`, commit 6d32dbc). Submitted by run_pipeline.sh with afterok chaining; the hook recorded it in the clone. The clone stamped jobs after the first as `6d32dbc+dirty` because the hook's own benchmark entries made the tree dirty (fixed in 7f24a95). Conda env `pion-pipeline` (checked). Wrote `results/hist/*_N1000.csv`; bodies identical to the earlier run. |
+
+## 712562 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0 --dependency=afterok:712561 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone_20261127` @ `6d32dbc` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:37 (4% of limit) |
+| CPU time | 00:28.219 (76% CPU efficiency) |
+| Peak memory (MaxRSS) | 247 MiB (12% of request) |
+| Disk read / write (max step) | 89 MiB / 2 MiB |
+| Submitted / started / ended | 2026-11-27T22:25:34 / 2026-11-27T22:26:17 / 2026-11-27T22:26:54 (queue wait 43 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712562.out`, `logs/*_712562.err` |
+| Environment / notes | Run 1 of `N_PROTONS=1000 bash run_pipeline.sh` from a fresh clone (`/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone_20261127`, commit 6d32dbc). Submitted by run_pipeline.sh with afterok chaining; the hook recorded it in the clone. The clone stamped jobs after the first as `6d32dbc+dirty` because the hook's own benchmark entries made the tree dirty (fixed in 7f24a95). Conda env `pion-pipeline` (checked). 8 figures (PNG+PDF) and `accuracy_test_N1000.csv`; numbers identical to the earlier run. |
+
+## 712585 — clone_check (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun -p batch -c 1 --mem=2G -t 00:15:00 -J clone_check bash -c module load miniforge3; eval $(conda shell.bash hook); conda activate pion-pipeline; [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] ` |
+| Working dir / commit | `` @ `7f24a95` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:06 (1% of limit) |
+| CPU time | 00:01.531 (33% CPU efficiency) |
+| Peak memory (MaxRSS) | 91 MiB (4% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:27:15 / 2026-11-27T22:27:15 / 2026-11-27T22:27:21 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712585.out`, `logs/*_712585.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Interactive `srun` (`logs/inspect_sim/clonecheck.py`): compared fresh clone 1 with the working copy's earlier N=1000 outputs. The hAinfo/setup trees at 31/120/158 GeV/c, all 8 histogram CSVs, summary, bin edges, accuracy table (minus date/commit) and the 4 processed CSVs were all identical. |
+
+## 712587 — download (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone2_20261127` @ `7f24a95` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.427 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 10 MiB (1% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:28:16 / 2026-11-27T22:28:17 / 2026-11-27T22:28:19 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712587.out`, `logs/*_712587.err` |
+| Environment / notes | Run 2 of `N_PROTONS=1000 bash run_pipeline.sh` from a second fresh clone (`/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone2_20261127`, commit 7f24a95; every stamp clean). The hook recorded it in the clone. Downloaded both arXiv sources on the compute node; both checksums OK against `data/raw/checksums.sha256`. No Python. |
+
+## 712588 — parse (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0 --dependency=afterok:712587 --kill-on-invalid-dep=yes slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone2_20261127` @ `7f24a95` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:00.827 (20% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:28:16 / 2026-11-27T22:28:19 / 2026-11-27T22:28:24 (queue wait 3 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712588.out`, `logs/*_712588.err` |
+| Environment / notes | Run 2 of `N_PROTONS=1000 bash run_pipeline.sh` from a second fresh clone (`/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone2_20261127`, commit 7f24a95; every stamp clean). The hook recorded it in the clone. Conda env `pion-pipeline` (checked). Regenerated `data/processed/*.csv`, identical to the committed files. |
+
+## 712589_0 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0 --dependency=afterok:712588 --kill-on-invalid-dep=yes slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone2_20261127` @ `7f24a95` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:11 (1% of limit) |
+| CPU time | 00:03.951 (36% CPU efficiency) |
+| Peak memory (MaxRSS) | 14 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:28:16 / 2026-11-27T22:28:24 / 2026-11-27T22:28:35 (queue wait 8 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712589_0.out`, `logs/*_712589_0.err` |
+| Environment / notes | Run 2 of `N_PROTONS=1000 bash run_pipeline.sh` from a second fresh clone (`/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone2_20261127`, commit 7f24a95; every stamp clean). The hook recorded it in the clone. `g4numi_11.4.2.sif`, FTFP_BERT, N=1000, SEED_BASE 1000. Task 0, p = 31 GeV/c. Tree contents identical to the earlier N=1000 file. |
+
+## 712589_1 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0 --dependency=afterok:712588 --kill-on-invalid-dep=yes slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone2_20261127` @ `7f24a95` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:10 (1% of limit) |
+| CPU time | 00:03.981 (40% CPU efficiency) |
+| Peak memory (MaxRSS) | 45 MiB (1% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:28:16 / 2026-11-27T22:28:24 / 2026-11-27T22:28:34 (queue wait 8 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712589_1.out`, `logs/*_712589_1.err` |
+| Environment / notes | Run 2 of `N_PROTONS=1000 bash run_pipeline.sh` from a second fresh clone (`/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone2_20261127`, commit 7f24a95; every stamp clean). The hook recorded it in the clone. `g4numi_11.4.2.sif`, FTFP_BERT, N=1000, SEED_BASE 1000. Task 1, p = 120 GeV/c. Tree contents identical to the earlier N=1000 file. |
+
+## 712589_2 — sim_pC (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0 --dependency=afterok:712588 --kill-on-invalid-dep=yes slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone2_20261127` @ `7f24a95` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:00:10 (1% of limit) |
+| CPU time | 00:03.975 (40% CPU efficiency) |
+| Peak memory (MaxRSS) | 78 MiB (2% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:28:16 / 2026-11-27T22:28:24 / 2026-11-27T22:28:34 (queue wait 8 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712589_2.out`, `logs/*_712589_2.err` |
+| Environment / notes | Run 2 of `N_PROTONS=1000 bash run_pipeline.sh` from a second fresh clone (`/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone2_20261127`, commit 7f24a95; every stamp clean). The hook recorded it in the clone. `g4numi_11.4.2.sif`, FTFP_BERT, N=1000, SEED_BASE 1000. Task 2, p = 158 GeV/c. Tree contents identical to the earlier N=1000 file. |
+
+## 712590 — analyze (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0 --dependency=afterok:712589 --kill-on-invalid-dep=yes slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone2_20261127` @ `7f24a95` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:06 (1% of limit) |
+| CPU time | 00:04.548 (83% CPU efficiency) |
+| Peak memory (MaxRSS) | 40 MiB (2% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:28:16 / 2026-11-27T22:28:35 / 2026-11-27T22:28:41 (queue wait 19 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712590.out`, `logs/*_712590.err` |
+| Environment / notes | Run 2 of `N_PROTONS=1000 bash run_pipeline.sh` from a second fresh clone (`/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone2_20261127`, commit 7f24a95; every stamp clean). The hook recorded it in the clone. Conda env `pion-pipeline` (checked). Wrote `results/hist/*_N1000.csv`; bodies identical to the earlier run. |
+
+## 712591 — compare (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,FORCE=0 --dependency=afterok:712590 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone2_20261127` @ `7f24a95` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:36 (4% of limit) |
+| CPU time | 00:28.604 (81% CPU efficiency) |
+| Peak memory (MaxRSS) | 256 MiB (12% of request) |
+| Disk read / write (max step) | 89 MiB / 2 MiB |
+| Submitted / started / ended | 2026-11-27T22:28:16 / 2026-11-27T22:28:41 / 2026-11-27T22:29:17 (queue wait 25 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712591.out`, `logs/*_712591.err` |
+| Environment / notes | Run 2 of `N_PROTONS=1000 bash run_pipeline.sh` from a second fresh clone (`/sciclone/pscr/aelangovan/pion-pipeline/fresh_clone2_20261127`, commit 7f24a95; every stamp clean). The hook recorded it in the clone. Conda env `pion-pipeline` (checked). 8 figures (PNG+PDF) and `accuracy_test_N1000.csv`; numbers identical to the earlier run. |
+
+## 712602 — clone_check2 (2026-11-27)
+
+| Field | Value |
+| --- | --- |
+| Command | `srun -p batch -c 1 --mem=2G -t 00:15:00 -J clone_check2 bash -c module load miniforge3; eval $(conda shell.bash hook); conda activate pion-pipeline; [[ "$(which python)" == "${CONDA_PREFIX}"/bin/python ]] ` |
+| Working dir / commit | `` @ `7f24a95` |
+| Cluster / partition / node(s) | bora / batch / bo10 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:01.413 (33% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-27T22:29:30 / 2026-11-27T22:29:30 / 2026-11-27T22:29:33 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_712602.out`, `logs/*_712602.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Interactive `srun`: the same comparison for fresh clone 2. ALL MATCH. |
