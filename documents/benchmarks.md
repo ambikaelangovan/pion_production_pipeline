@@ -5188,3 +5188,309 @@ Slurm accounting (`sacct`, `scontrol`). Fill in the "Environment / notes" row by
 | State / exit code | COMPLETED / 0:0 |
 | Logs | `logs/*_713294.out`, `logs/*_713294.err` |
 | Environment / notes | Conda env `pion-pipeline` (checked). Report N=1000 with computed open-issue note. report test, REPORT_DIR on scratch. |
+
+## 713301 — download (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:04 (0% of limit) |
+| CPU time | 00:00.390 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 4 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T00:47:08 / 2026-11-28T00:47:12 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713301.out`, `logs/*_713301.err` |
+| Environment / notes | No Conda (bash). Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: archives verified, re-extracted. |
+
+## 713302 — parse (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 --dependency=afterok:713301 --kill-on-invalid-dep=yes slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:00.823 (20% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T00:47:12 / 2026-11-28T00:47:17 (queue wait 4 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713302.out`, `logs/*_713302.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: six data/processed CSVs rewritten, content unchanged. |
+
+## 713303_3 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 --dependency=afterok:713302 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=3G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 3G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:10:04 (32% of limit) |
+| CPU time | 09:51.890 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.64 GiB (55% of request) |
+| Disk read / write (max step) | 13 MiB / 373 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T00:47:17 / 2026-11-28T00:57:21 (queue wait 9 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713303_3.out`, `logs/*_713303_3.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: 31 GeV/c chunk 3/4, 2.5e7 protons; all 12 tasks ran together on bo03. |
+
+## 713303_1 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 --dependency=afterok:713302 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=3G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 3G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:10:08 (33% of limit) |
+| CPU time | 09:58.834 (99% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.62 GiB (54% of request) |
+| Disk read / write (max step) | 13 MiB / 357 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T00:47:17 / 2026-11-28T00:57:25 (queue wait 9 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713303_1.out`, `logs/*_713303_1.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: 31 GeV/c chunk 1/4, 2.5e7 protons; all 12 tasks ran together on bo03. |
+
+## 713303_2 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 --dependency=afterok:713302 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=3G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 3G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:10:16 (33% of limit) |
+| CPU time | 10:03.748 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.61 GiB (54% of request) |
+| Disk read / write (max step) | 13 MiB / 356 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T00:47:17 / 2026-11-28T00:57:33 (queue wait 9 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713303_2.out`, `logs/*_713303_2.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: 31 GeV/c chunk 2/4, 2.5e7 protons; all 12 tasks ran together on bo03. |
+
+## 713303_0 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 --dependency=afterok:713302 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=3G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 3G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:10:14 (33% of limit) |
+| CPU time | 10:03.978 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.61 GiB (54% of request) |
+| Disk read / write (max step) | 13 MiB / 357 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T00:47:17 / 2026-11-28T00:57:31 (queue wait 9 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713303_0.out`, `logs/*_713303_0.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: 31 GeV/c chunk 0/4, 2.5e7 protons; all 12 tasks ran together on bo03. |
+
+## 713303_4 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 --dependency=afterok:713302 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=3G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 3G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:13:30 (44% of limit) |
+| CPU time | 13:19.078 (99% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.74 GiB (58% of request) |
+| Disk read / write (max step) | 13 MiB / 497 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T00:47:17 / 2026-11-28T01:00:47 (queue wait 9 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713303_4.out`, `logs/*_713303_4.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: 120 GeV/c chunk 0/4, 2.5e7 protons; all 12 tasks ran together on bo03. |
+
+## 713303_5 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 --dependency=afterok:713302 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=3G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 3G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:13:31 (44% of limit) |
+| CPU time | 13:20.683 (99% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.73 GiB (58% of request) |
+| Disk read / write (max step) | 13 MiB / 496 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T00:47:17 / 2026-11-28T01:00:48 (queue wait 9 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713303_5.out`, `logs/*_713303_5.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: 120 GeV/c chunk 1/4, 2.5e7 protons; all 12 tasks ran together on bo03. |
+
+## 713303_8 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 --dependency=afterok:713302 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=3G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 3G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:13:41 (44% of limit) |
+| CPU time | 13:25.754 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.80 GiB (60% of request) |
+| Disk read / write (max step) | 13 MiB / 541 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T00:47:17 / 2026-11-28T01:00:58 (queue wait 9 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713303_8.out`, `logs/*_713303_8.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: 158 GeV/c chunk 0/4, 2.5e7 protons; all 12 tasks ran together on bo03. |
+
+## 713303_6 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 --dependency=afterok:713302 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=3G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 3G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:13:44 (44% of limit) |
+| CPU time | 13:33.463 (99% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.77 GiB (59% of request) |
+| Disk read / write (max step) | 13 MiB / 514 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T00:47:17 / 2026-11-28T01:01:01 (queue wait 9 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713303_6.out`, `logs/*_713303_6.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: 120 GeV/c chunk 2/4, 2.5e7 protons; all 12 tasks ran together on bo03. |
+
+## 713303_9 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 --dependency=afterok:713302 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=3G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 3G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:13:49 (45% of limit) |
+| CPU time | 13:37.925 (99% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.79 GiB (60% of request) |
+| Disk read / write (max step) | 13 MiB / 538 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T00:47:17 / 2026-11-28T01:01:06 (queue wait 9 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713303_9.out`, `logs/*_713303_9.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: 158 GeV/c chunk 1/4, 2.5e7 protons; all 12 tasks ran together on bo03. |
+
+## 713303_7 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 --dependency=afterok:713302 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=3G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 3G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:13:48 (45% of limit) |
+| CPU time | 13:32.177 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.77 GiB (59% of request) |
+| Disk read / write (max step) | 13 MiB / 513 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T00:47:17 / 2026-11-28T01:01:05 (queue wait 9 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713303_7.out`, `logs/*_713303_7.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: 120 GeV/c chunk 3/4, 2.5e7 protons; all 12 tasks ran together on bo03. |
+
+## 713303_10 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 --dependency=afterok:713302 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=3G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 3G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:17:49 (57% of limit) |
+| CPU time | 17:35.227 (99% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.80 GiB (60% of request) |
+| Disk read / write (max step) | 13 MiB / 541 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T00:47:17 / 2026-11-28T01:05:06 (queue wait 9 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713303_10.out`, `logs/*_713303_10.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: 158 GeV/c chunk 2/4, 2.5e7 protons; all 12 tasks ran together on bo03. Straggler: 17.8 min vs 13.5-13.8 min for the other 120/158 GeV/c tasks (node shared by 12 tasks). |
+
+## 713303_11 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 --dependency=afterok:713302 --kill-on-invalid-dep=yes --array=0-11 --time=31 --mem=3G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 3G memory, no GPU, 00:31:00 time limit |
+| Wall-clock time | 00:13:47 (44% of limit) |
+| CPU time | 13:30.418 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 1.80 GiB (60% of request) |
+| Disk read / write (max step) | 13 MiB / 544 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T00:47:17 / 2026-11-28T01:01:04 (queue wait 9 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713303_11.out`, `logs/*_713303_11.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: 158 GeV/c chunk 3/4, 2.5e7 protons; all 12 tasks ran together on bo03. |
+
+## 713304 — analyze (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 --dependency=afterok:713303 --kill-on-invalid-dep=yes --mem=4G --time=00:30:00 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 4G memory, no GPU, 00:30:00 time limit |
+| Wall-clock time | 00:02:09 (7% of limit) |
+| CPU time | 02:06.804 (98% CPU efficiency) |
+| Peak memory (MaxRSS) | 680 MiB (17% of request) |
+| Disk read / write (max step) | 17.21 GiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T01:05:06 / 2026-11-28T01:07:15 (queue wait 1078 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713304.out`, `logs/*_713304.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: 12 chunk files (6.1 GB) merged; counts identical to the earlier 374ca2c+dirty run (713187). Now also writes xf_N100000000_c4.csv. |
+
+## 713305 — compare (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 --dependency=afterok:713304 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:31 (3% of limit) |
+| CPU time | 00:29.576 (97% CPU efficiency) |
+| Peak memory (MaxRSS) | 203 MiB (10% of request) |
+| Disk read / write (max step) | 89 MiB / 3 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T01:07:15 / 2026-11-28T01:07:46 (queue wait 1207 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713305.out`, `logs/*_713305.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: accuracy and slice tables identical to the earlier run apart from date/commit. |
+
+## 713306 — report (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=100000000,N_CHUNKS=4,FORCE=1,FORCE_SIF=0 --dependency=afterok:713305 --kill-on-invalid-dep=yes slurm/06_report.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `888be28` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:06 (1% of limit) |
+| CPU time | 00:03.741 (67% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:47:08 / 2026-11-28T01:07:46 / 2026-11-28T01:07:52 (queue wait 1238 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713306.out`, `logs/*_713306.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: report written to results/report/ (5 PNG + summary.md). |

@@ -359,6 +359,33 @@ The report has one set of file names, so a test run overwrites the tracked one. 
 elsewhere for tests (`REPORT_DIR=/sciclone/pscr/... N_PROTONS=1000 bash run_pipeline.sh`), or
 restore it with `git checkout results/report`.
 
+## Full run (N = 10⁸ per momentum)
+
+`FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from a clean tree at `888be28`
+(2026-11-28, jobs 713301–713306, batch partition, all on bo03). `FORCE=1` was needed because
+the earlier N = 10⁸ outputs looked current but were stamped `374ca2c+dirty`. Every output and
+benchmark entry is now stamped `888be28`, with no `+dirty`. The event counts, pion counts and
+agreement tables are identical to that earlier run, which used the same seeds.
+
+| Stage | Wall time |
+| --- | --- |
+| 01 download, 02 parse | 4 s, 5 s |
+| 03 simulate (12 tasks of 2.5·10⁷, in parallel) | 10.1–10.3 min (31 GeV/c), 13.5–13.8 min (120, 158), one 158 task 17.8 min |
+| 04 analyze | 2 min 9 s (MaxRSS 680 MiB) |
+| 05 compare, 06 report | 31 s, 6 s |
+| **Submit → report done** | **20 min 44 s** |
+
+The simulate stage dominates. Its last task ended 4 min after the others, so the stage took
+17.8 min. Disk:
+- **Scratch:** 6.10 GB, of which 6.097 GB is ROOT output in `SIM_DIR` (1.56 / 2.20 / 2.33 GB
+  at 31 / 120 / 158 GeV/c) and 2.5 MB is figures in `FIG_DIR`.
+- **Repository:** 0.6 MB of histograms in `results/hist/`, 0.4 MB of report and 1.9 MB of
+  PNGs in `results/figures/final/`.
+- **Logs:** 11 MB in `logs/`.
+
+The report is in `results/report/` (see `summary.md`), and the eight comparison figures of this
+run are in `results/figures/final/`. The PDFs stay on scratch.
+
 ## Statistics and accuracy vs N
 
 Runs (2026-11-27/28, batch partition): N = 10⁶ and 10⁷ per energy as one task each
@@ -424,25 +451,35 @@ Where Geant4 FTFP_BERT agrees or disagrees (`accuracy_slices_*.png`):
   above 100 mrad.
 - **31 GeV/c π⁻:** a nearly flat ~1.45–1.55 at all angles (1.70 at 0–20 mrad).
 
-> **Open issue, not yet a physics conclusion.** The simulation's total pion multiplicity at
-> 158 GeV/c is 4.84 π⁺ and 4.42 π⁻ per production interaction (`summary_N100000000_c4.csv`).
-> NA49 measures 3.279 and 2.909 per inelastic interaction (pcpaper.tex:1696–1697). That is
-> 1.47× and 1.52×, against 1.10× and 1.24× inside NA49's bins, so most of the extra pions sit
-> outside NA49's acceptance (backward, target region). The absolute normalisation gives the
-> same numbers, because σ_G4,prod agrees with the papers to 3%.
+> **Open issue, not yet a physics conclusion.** Inside NA49's x_F range Geant4 FTFP_BERT makes
+> more pions than NA49 measures at 158 GeV/c: 4.10 π⁺ and 3.77 π⁻ per production interaction for
+> −0.1 ≤ x_F < 0.5, against NA49's 3.279 and 2.909 (pcpaper.tex Sect. 9), i.e. **1.25× and 1.29×**
+> (`results/report/summary.md`).
+>
+> An earlier version of this note compared NA49's numbers with the simulation's total over all
+> x_F (4.84 and 4.42, 1.47× and 1.52×). NA49 quotes them for −0.1 < x_F < 0.5 only, so that
+> mixed two ranges: of the 1.56 extra π⁺ per interaction, 0.73 lie at x_F < −0.1 (outside NA49's
+> range) and 0.82 inside it.
+>
+> The like-for-like 1.25×/1.29× is larger than the stage-05 integrated ratios (1.10/1.24), because
+> those integrate F = ∫ f dp_T², which weights each pion by its c.m. energy. The shape (Geant4 /
+> NA49 dn/dx_F, Table 6):
+> - **π⁺:** 1.36 at x_F = 0, 0.65 at x_F = 0.4.
+> - **π⁻:** 1.27–1.32 throughout.
+> - **π⁻/π⁺:** Geant4 stays at 0.83 at 0.3 ≤ x_F < 0.4, where NA49 falls to 0.42–0.53.
 >
 > Checks that passed:
 > - the parsed data match the papers' tables;
 > - no feed-down or re-interaction pions are stored;
 > - per-interaction momentum balance held to 5 MeV/c at N=1000, so pions are not stored twice;
-> - chunked and unchunked runs agree.
+> - chunked and unchunked runs agree;
+> - NA49's Table 6 integrated over −0.05..0.5 is consistent with its quoted total.
 >
-> Whether the excess is genuine FTFP_BERT behaviour in Geant4 11.4.2, or comes from how
-> g4na49 selects the "primary chain" of secondaries, is not established. **The cause is left
-> as future work** (a first step would be the momentum and x_F distribution of the extra
-> pions). The project's goal is a pipeline that runs end to end, not agreement with data, so
-> these ratios are reported as measured and should not be used as a physics result until
-> this is resolved.
+> Whether the excess is genuine FTFP_BERT behaviour in Geant4 11.4.2, or comes from how g4na49
+> selects the "primary chain" of secondaries, is not established. **The cause is left as future
+> work.** The project's goal is a pipeline that runs end to end, not agreement with data, so these
+> ratios are reported as measured and should not be used as a physics result until this is
+> resolved.
 
 ## Benchmarks: simulate-stage scaling
 
