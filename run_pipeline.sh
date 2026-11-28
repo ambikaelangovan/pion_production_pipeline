@@ -17,15 +17,16 @@
 #   02 parse      slurm/02_parse.slurm      data/processed/*.csv
 #   03 simulate   slurm/03_simulate.slurm   array, one task per (beam momentum, chunk)
 #   04 analyze    slurm/04_analyze.slurm    results/hist/*_N<N>.csv
-#   05 compare    slurm/05_compare.slurm    results/figures/, results/benchmarks/
+#   05 compare    slurm/05_compare.slurm    FIG_DIR (scratch), results/benchmarks/
+#   06 report     slurm/06_report.slurm     REPORT_DIR (results/report/: figures, summary.md)
 #
 # Settings (environment): N_PROTONS (default 1000), N_CHUNKS (default 1; N_PROTONS
 # must divide by it), FORCE and FORCE_SIF (default 0)
 # are passed to every stage. Each stage skips itself when its outputs for this N
 # are newer than its inputs, and fails if a required input is missing
-# (documents/flow_control.md). FORCE=1 reruns 01-05 regardless; it does not
+# (documents/flow_control.md). FORCE=1 reruns 01-06 regardless; it does not
 # rebuild the image (~18 min, 8G), which needs FORCE_SIF=1.
-# Other overrides (ENERGIES, SEED_BASE, PHYSICS_LIST, SBATCH_PARTITION) are passed
+# Other overrides (ENERGIES, SEED_BASE, PHYSICS_LIST, SBATCH_PARTITION, REPORT_DIR) are passed
 # through as well, because every job is submitted with --export=ALL.
 # A stage that fails cancels the stages after it (--kill-on-invalid-dep=yes).
 # =============================================================================
@@ -38,7 +39,7 @@ DRY_RUN=0
 for arg in "$@"; do
     case "${arg}" in
         --dry-run|-n) DRY_RUN=1 ;;
-        -h|--help) sed -n '2,29p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "Unknown option: ${arg} (use --dry-run or --help)" >&2; exit 2 ;;
     esac
 done
@@ -152,6 +153,7 @@ submit "03 simulate"  "${SUBMITTED_ID}"  slurm/03_simulate.slurm "${SIM_RES[@]}"
 ANA_RES=(); (( N_PROTONS > 10000000 )) && ANA_RES=(--mem=4G --time=00:30:00)
 submit "04 analyze"   "${SUBMITTED_ID}"  slurm/04_analyze.slurm "${ANA_RES[@]}"
 submit "05 compare"   "${SUBMITTED_ID}"  slurm/05_compare.slurm
+submit "06 report"    "${SUBMITTED_ID}"  slurm/06_report.slurm
 
 (( DRY_RUN )) && { echo "Dry run: nothing submitted."; exit 0; }
 

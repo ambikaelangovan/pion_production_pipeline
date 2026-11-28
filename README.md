@@ -29,7 +29,8 @@ download data -> build environment -> simulate (SLURM array) -> analyze -> compa
 - `scripts/`: download, simulation, analysis, and reporting commands.
 - `slurm/`: SLURM array-job submissions and configuration.
 - `logs/`: scheduler and workflow logs.
-- `results/`: simulation, analysis, comparison, and report products.
+- `results/`: simulation, analysis, comparison, and report products. Tracked in git: `results/benchmarks/`,
+  `results/report/` (stage 06) and `results/figures/final/` (comparison figures of the full run).
 
 ## Requirements
 
@@ -109,6 +110,7 @@ environment. The N=1000 chain finished in 1–1.5 min of wall time on an empty q
 | 03 simulate | `slurm/03_simulate.slurm` (array, one task per momentum × chunk) | `SIF`, `ENERGIES`, `N_PROTONS`, `N_CHUNKS` | `${SIM_DIR}/p<p>GeV_C_N<N>[_c<i>of<k>].root`, `.runinfo.txt` | `logs/sim_<array>_<task>.out/.err` |
 | 04 analyze | `slurm/04_analyze.slurm` → `scripts/04_analyze.py` | every `${SIM_DIR}/*_N<N>*.root` of the run, `data/processed/`, NA49 `bin_scheme.eps` | `results/hist/*_<tag>.csv`, `summary_<tag>.csv`, `chunks_<tag>.csv`, `na49_158gev_bin_edges.csv` | `logs/analyze_<id>.out/.err` |
 | 05 compare | `slurm/05_compare.slurm` → `scripts/05_compare.py` | `results/hist/*_<tag>.csv`, `data/processed/` | `${FIG_DIR}/*_<tag>.{png,pdf}`, `results/benchmarks/accuracy_test_<tag>.csv`, `slices_<tag>.csv`, `results/hist/compare_bins_<tag>.csv` | `logs/compare_<id>.out/.err` |
+| 06 report | `slurm/06_report.slurm` → `scripts/06_report.py` | `results/hist/{summary,xf}_<tag>.csv`, `accuracy_test_<tag>.csv`, `data/processed/na49_158gev_{integrated,multiplicity}.csv` | `${REPORT_DIR}/` (default `results/report/`): 5 PNG figures and `summary.md` | `logs/report_<id>.out/.err` |
 
 ### Flow control
 
@@ -130,6 +132,7 @@ Every stage applies the same two rules (`slurm/lib/flow.sh`), in this order:
 | 03 simulate | `SIF` and `SIF.sha256` (which must name the SIF and be newer than it) | `p<p>GeV_C_N<N>.root`, `.runinfo.txt` per task | `SIF` |
 | 04 analyze | every simulation file of the run (3 energies × `N_CHUNKS`), `data/processed/*.csv`, `bin_scheme.eps` | the 8 histograms, `summary_<tag>.csv`, `chunks_<tag>.csv` | `scripts/04_analyze.py` |
 | 05 compare | the 8 `results/hist/sim_*_N<N>.csv`, `data/processed/*.csv` | 16 figures (PNG+PDF) and `accuracy_test_N<N>.csv` | `scripts/05_compare.py` |
+| 06 report | `summary_<tag>.csv`, `xf_<tag>.csv`, `accuracy_test_<tag>.csv`, the two NA49 integrated CSVs | the 5 figures and `summary.md` in `REPORT_DIR`; also reruns if `summary.md` is for another run tag | `scripts/06_report.py` |
 
 Settings that are not part of a file name (`SEED_BASE`, `PHYSICS_LIST`, `TARGET`,
 `ENERGIES` order) are not compared; after changing one, run with `FORCE=1`.
@@ -152,6 +155,10 @@ After the N=1000 run, beyond the logs and the benchmark entries, you should have
 - **Figures:** 8 figures in `${FIG_DIR}` (scratch), each as PNG and PDF:
   158 GeV/c vs NA49, 31 GeV/c vs NA61 and the 120 GeV/c prediction, for π⁺ and π⁻.
 - **Agreement:** `results/benchmarks/accuracy_test_N1000.csv`.
+- **Report:** 5 figures and `summary.md` in `REPORT_DIR`, labelled "functional test". The default
+  `results/report/` holds the tracked full-run report, so set `REPORT_DIR` to a scratch directory for
+  the test (section "Report" below).
+- **Histograms** also include `xf_N1000.csv` and `chunks_N1000.csv`.
 
 **N=1000 is a functional test, not a physics result.** With ~15 interactions
 per momentum, most bins are empty and χ²/ndf is meaningless. The figures are
@@ -273,7 +280,7 @@ to scratch (`/sciclone/pscr`, Lustre, no user quota, 272 TB free). Set the locat
 | `SIM_TMP_DIR` | `${PIPELINE_SCRATCH}/tmp` | per-task `TMPDIR` for g4na49, removed after each task |
 | `FIG_DIR` | `${PIPELINE_SCRATCH}/figures` | stage-05 comparison figures, per run |
 
-Only `results/hist/` and `results/benchmarks/` stay in the repo. Inputs (`data/raw/`,
+Only `results/hist/`, `results/benchmarks/`, `results/report/` and `results/figures/final/` stay in the repo. Inputs (`data/raw/`,
 `data/processed/`) and `logs/` stay where they were.
 
 **ROOT output size** per 10⁶ protons, measured from the N = 2·10⁵, 10⁶ and 10⁷ runs:
@@ -322,6 +329,35 @@ as 4 chunks (`SEED_BASE=5000`, an independent sample, jobs 713029–713033).
 - **Consistent within statistics:** 1 chunk vs 4 chunks give χ²/ndf = 1503/1532 over all
   bins with ≥10 pions (p = 0.70). Every histogram has p > 0.09, and N_prod/N_beam and the
   pion totals agree within 2.3σ.
+
+## Report (stage 06)
+
+`slurm/06_report.slurm` runs `scripts/06_report.py` after compare and answers the project
+question from the simulation, with data overlaid where they exist. It writes to `REPORT_DIR`
+(`config/pipeline.env`, default `results/report/`, tracked in git):
+
+| File | Contents |
+| --- | --- |
+| `multiplicity_vs_momentum.png` | π⁺ and π⁻ per production interaction vs beam momentum, over all x_F and over −0.1 ≤ x_F < 0.5, with NA49's 3.279 / 2.909 (which cover only that range) at 158 GeV/c |
+| `mean_pt_vs_momentum.png` | mean p_T vs beam momentum, over all x_F and over −0.05 ≤ x_F ≤ 0.5 with NA49 (same trapezoid rule on NA49's Table 6 points for both) |
+| `dndxf_pi_plus.png`, `dndxf_pi_minus.png` | dn/dx_F for the three momenta, NA49 Table 6 at 158 GeV/c |
+| `ratio_vs_xf.png` | π⁻/π⁺ vs x_F for the three momenta, NA49 at 158 GeV/c |
+| `summary.md` | the numbers, a one-line caption per figure, the stage-05 agreement table and the open-issue note |
+
+Its inputs come from two additions upstream:
+- **Stage 02** also parses NA49's p_T-integrated Table 6 (`tab:integr`: F, dn/dx_F, ⟨p_T⟩, ⟨p_T²⟩
+  vs x_F) and the total multiplicities of Sect. 9 into `data/processed/na49_158gev_integrated.csv`
+  and `na49_158gev_multiplicity.csv`.
+- **Stage 04** also writes `results/hist/xf_<tag>.csv`: a full-phase-space x_F histogram (0.005 bins
+  from −1 to 1, plus under- and overflow) of every π± of the production interactions, with Σp_T and
+  Σp_T². `summary_<tag>.csv` gains the mean multiplicity per production interaction over all x_F
+  and over −0.1 ≤ x_F < 0.5, its error from the per-interaction spread, and the mean p_T.
+
+The NA61/SHINE paper gives only (p, θ) spectra, so there is no data overlay at 31 GeV/c in the
+report; that comparison is in stage 05. Figures are labelled "functional test" below N = 10⁷.
+The report has one set of file names, so a test run overwrites the tracked one. Point it
+elsewhere for tests (`REPORT_DIR=/sciclone/pscr/... N_PROTONS=1000 bash run_pipeline.sh`), or
+restore it with `git checkout results/report`.
 
 ## Statistics and accuracy vs N
 

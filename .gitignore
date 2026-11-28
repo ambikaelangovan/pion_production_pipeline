@@ -15,6 +15,10 @@ data/raw/*
 # Regenerated analysis/report products; keep benchmark records
 results/*
 !results/benchmarks/
+!results/report/
+!results/figures/
+results/figures/*
+!results/figures/final/
 
 # Logs
 logs/*
