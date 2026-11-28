@@ -1,0 +1,4 @@
+# array vs sequential at the same N, 2026-11-27. total_wall_s: sum of task wall times (array) or job wall (sequential); time_to_results_s: last end - first submit (includes queue wait).
+run_type,job_ids,n_protons,submit,first_start,last_end,queue_wait_s,total_wall_s,total_cpu_s,time_to_results_s,peak_mem_cgroup_mib,nodes,tasks
+array,712756,10000,2026-11-27T23:01:55,2026-11-27T23:01:56,2026-11-27T23:02:05,1,27,12.508,10,529.2,bo07,3
+sequential,712757,10000,2026-11-27T23:01:55,2026-11-27T23:01:56,2026-11-27T23:02:13,1,17,12.435,18,471.2,bo07,1
