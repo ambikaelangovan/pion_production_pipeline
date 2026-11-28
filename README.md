@@ -121,8 +121,17 @@ name or path in step 3. The stage scripts activate the env themselves and check
 pipeline stage, so no hook records it).
 
 **3. Configure.** `config/pipeline.env` holds every site setting. Each one can be
-overridden by exporting it in your shell before step 5. That keeps the git tree clean, so
-outputs are stamped with a clean commit. You can also edit the file and commit the change.
+overridden by exporting it in the shell you use for steps 4 and 5. That keeps the git tree
+clean, so outputs are stamped with a clean commit. You can also edit the file and commit the
+change. The defaults are the maintainer's paths on bora. Another user must at least set
+`PIPELINE_SCRATCH` to a writable directory and `CONTAINER_DIR` to where the image tarball is.
+For example:
+
+```bash
+export PIPELINE_SCRATCH=/sciclone/pscr/$USER/pion-pipeline      # large outputs
+export CONTAINER_DIR=/sciclone/pscr/$USER/pion-pipeline/container
+export PIPELINE_CONDA_ENV=pion-pipeline                         # or the -n name / -p path of step 2
+```
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
@@ -208,7 +217,6 @@ Running single stages, chunking, the disk layout and every setting are covered i
 | [`documents/flow_control.md`](documents/flow_control.md) | flow-control tests |
 | [`documents/reproducibility.md`](documents/reproducibility.md) | fresh-clone test of these instructions |
 | [`documents/benchmarks.md`](documents/benchmarks.md) | one record per Slurm job |
-| [`documents/milestones_checklist.md`](documents/milestones_checklist.md) | milestones and where each is shown done |
 | [`documents/AGENTS.md`](documents/AGENTS.md) | rules for AI agents working in this repo |
 
 ## Citations

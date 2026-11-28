@@ -5494,3 +5494,165 @@ Slurm accounting (`sacct`, `scontrol`). Fill in the "Environment / notes" row by
 | State / exit code | COMPLETED / 0:0 |
 | Logs | `logs/*_713306.out`, `logs/*_713306.err` |
 | Environment / notes | Conda env `pion-pipeline` (checked). Full run `FORCE=1 N_PROTONS=100000000 N_CHUNKS=4 bash run_pipeline.sh` from clean tree 888be28: report written to results/report/ (5 PNG + summary.md). |
+
+## 713372 — conda_env (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch -p batch -t 01:00:00 --mem=8G -c 2 -J conda_env -o logs/conda_env_%j.out -e logs/conda_env_%j.err --wrap=module load miniforge3; eval "$(conda shell.bash hook)"; conda env create -f envs/environment.lock.yml -p /sciclone/pscr/aelangovan/repro_test_20261128/env` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_test_20261128/pion_production_pipeline` @ `unknown` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 2 CPU, 8G memory, no GPU, 01:00:00 time limit |
+| Wall-clock time | 00:05:39 (9% of limit) |
+| CPU time | 01:26.897 (13% CPU efficiency) |
+| Peak memory (MaxRSS) | 4.53 GiB (57% of request) |
+| Disk read / write (max step) | 3.05 GiB / 2.49 GiB |
+| Submitted / started / ended | 2026-11-28T01:18:58 / 2026-11-28T01:18:58 / 2026-11-28T01:24:37 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713372.out`, `logs/*_713372.err` |
+| Environment / notes | miniforge3 conda (base). README step 2 in the reproducibility test: `conda env create -f envs/environment.lock.yml -p /sciclone/pscr/aelangovan/repro_test_20261128/env` via sbatch --wrap from the fresh clone (no hook; recorded manually). Env built in 5 min 39 s; deleted after the test. |
+
+## 713379 — download (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_test_20261128/pion_production_pipeline` @ `293dd4a` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.425 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 5 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T01:25:17 / 2026-11-28T01:25:17 / 2026-11-28T01:25:20 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713379.out`, `logs/*_713379.err` |
+| Environment / notes | No Conda (bash). Reproducibility test (documents/reproducibility.md): fresh clone of 293dd4a in /sciclone/pscr/aelangovan/repro_test_20261128, README step 4 run literally: both arXiv archives downloaded fresh, checksums OK. |
+
+## 713380 — parse (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713379 --kill-on-invalid-dep=yes slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_test_20261128/pion_production_pipeline` @ `293dd4a` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:04 (1% of limit) |
+| CPU time | 00:00.881 (25% CPU efficiency) |
+| Peak memory (MaxRSS) | 4 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T01:25:17 / 2026-11-28T01:25:20 / 2026-11-28T01:25:24 (queue wait 3 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713380.out`, `logs/*_713380.err` |
+| Environment / notes | Conda env /sciclone/pscr/aelangovan/repro_test_20261128/env (fresh from envs/environment.lock.yml via PIPELINE_CONDA_ENV; checked). Reproducibility test (documents/reproducibility.md): fresh clone of 293dd4a in /sciclone/pscr/aelangovan/repro_test_20261128, README step 4 run literally: data/processed identical to the committed files. |
+
+## 713381_1 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713380 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_test_20261128/pion_production_pipeline` @ `293dd4a` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:03.923 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T01:25:17 / 2026-11-28T01:25:24 / 2026-11-28T01:25:32 (queue wait 7 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713381_1.out`, `logs/*_713381_1.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. Reproducibility test (documents/reproducibility.md): fresh clone of 293dd4a in /sciclone/pscr/aelangovan/repro_test_20261128, README step 4 run literally: 120 GeV/c, N=1000. |
+
+## 713381_2 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713380 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_test_20261128/pion_production_pipeline` @ `293dd4a` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:03.934 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T01:25:17 / 2026-11-28T01:25:24 / 2026-11-28T01:25:32 (queue wait 7 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713381_2.out`, `logs/*_713381_2.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. Reproducibility test (documents/reproducibility.md): fresh clone of 293dd4a in /sciclone/pscr/aelangovan/repro_test_20261128, README step 4 run literally: 158 GeV/c, N=1000. |
+
+## 713381_0 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713380 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_test_20261128/pion_production_pipeline` @ `293dd4a` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:03.925 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T01:25:17 / 2026-11-28T01:25:24 / 2026-11-28T01:25:32 (queue wait 7 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713381_0.out`, `logs/*_713381_0.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. Reproducibility test (documents/reproducibility.md): fresh clone of 293dd4a in /sciclone/pscr/aelangovan/repro_test_20261128, README step 4 run literally: 31 GeV/c, N=1000, SIM_DIR /sciclone/pscr/aelangovan/repro_test_20261128/scratch/sim. |
+
+## 713382 — analyze (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713381 --kill-on-invalid-dep=yes slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_test_20261128/pion_production_pipeline` @ `293dd4a` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:05.055 (62% CPU efficiency) |
+| Peak memory (MaxRSS) | 2 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T01:25:17 / 2026-11-28T01:25:32 / 2026-11-28T01:25:40 (queue wait 15 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713382.out`, `logs/*_713382.err` |
+| Environment / notes | Conda env /sciclone/pscr/aelangovan/repro_test_20261128/env (fresh from envs/environment.lock.yml via PIPELINE_CONDA_ENV; checked). Reproducibility test (documents/reproducibility.md): fresh clone of 293dd4a in /sciclone/pscr/aelangovan/repro_test_20261128, README step 4 run literally: histogram data rows identical to the working copy's N=1000 run; only the ROOT sha256s in chunks_N1000.csv differ (ROOT header timestamps). |
+
+## 713383 — compare (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713382 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_test_20261128/pion_production_pipeline` @ `293dd4a` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:33 (4% of limit) |
+| CPU time | 00:28.465 (85% CPU efficiency) |
+| Peak memory (MaxRSS) | 5 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T01:25:17 / 2026-11-28T01:25:40 / 2026-11-28T01:26:13 (queue wait 23 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713383.out`, `logs/*_713383.err` |
+| Environment / notes | Conda env /sciclone/pscr/aelangovan/repro_test_20261128/env (fresh from envs/environment.lock.yml via PIPELINE_CONDA_ENV; checked). Reproducibility test (documents/reproducibility.md): fresh clone of 293dd4a in /sciclone/pscr/aelangovan/repro_test_20261128, README step 4 run literally: accuracy_test_N1000.csv and slices_N1000.csv identical to the committed ones apart from date/commit. |
+
+## 713384 — report (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=0,FORCE_SIF=0 --dependency=afterok:713383 --kill-on-invalid-dep=yes slurm/06_report.slurm` |
+| Working dir / commit | `/sciclone/pscr/aelangovan/repro_test_20261128/pion_production_pipeline` @ `293dd4a` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:06 (1% of limit) |
+| CPU time | 00:03.956 (67% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T01:25:17 / 2026-11-28T01:26:13 / 2026-11-28T01:26:19 (queue wait 56 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713384.out`, `logs/*_713384.err` |
+| Environment / notes | Conda env /sciclone/pscr/aelangovan/repro_test_20261128/env (fresh from envs/environment.lock.yml via PIPELINE_CONDA_ENV; checked). Reproducibility test (documents/reproducibility.md): fresh clone of 293dd4a in /sciclone/pscr/aelangovan/repro_test_20261128, README step 4 run literally: report written to REPORT_DIR=/sciclone/pscr/aelangovan/repro_test_20261128/scratch/report_N1000. |
