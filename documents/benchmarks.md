@@ -4792,3 +4792,399 @@ Slurm accounting (`sacct`, `scontrol`). Fill in the "Environment / notes" row by
 | State / exit code | CANCELLED / 0:0 |
 | Logs | none |
 | Environment / notes | Never started: cancelled by `--kill-on-invalid-dep=yes` after analyze 713120 ran out of memory. Recorded by hand. |
+
+## 713241 — download (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1,FORCE_SIF=0 slurm/01_download.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.388 (0% CPU efficiency) |
+| Peak memory (MaxRSS) | 4 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:41:01 / 2026-11-28T00:41:01 / 2026-11-28T00:41:03 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713241.out`, `logs/*_713241.err` |
+| Environment / notes | No Conda (bash). Stage-06 development: N=1000 FORCE=1 end-to-end test of `run_pipeline.sh` with stage 06 added (REPORT_DIR=/sciclone/pscr/.../report_test_N1000). Archives present, verified and re-extracted. |
+
+## 713242 — parse (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1,FORCE_SIF=0 --dependency=afterok:713241 --kill-on-invalid-dep=yes slurm/02_parse.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:00.820 (20% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:41:01 / 2026-11-28T00:41:03 / 2026-11-28T00:41:08 (queue wait 2 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713242.out`, `logs/*_713242.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). N=1000 stage-06 test chain: parse now also writes `na49_158gev_integrated.csv` (40 rows) and `na49_158gev_multiplicity.csv` (2 rows); the four spectra files unchanged. |
+
+## 713243_1 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1,FORCE_SIF=0 --dependency=afterok:713242 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:03.908 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:41:01 / 2026-11-28T00:41:08 / 2026-11-28T00:41:16 (queue wait 7 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713243_1.out`, `logs/*_713243_1.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. N=1000 stage-06 test chain, FORCE=1, 120 GeV/c. |
+
+## 713243_0 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1,FORCE_SIF=0 --dependency=afterok:713242 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:03.957 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 65 MiB (6% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:41:01 / 2026-11-28T00:41:08 / 2026-11-28T00:41:16 (queue wait 7 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713243_0.out`, `logs/*_713243_0.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. N=1000 stage-06 test chain, FORCE=1, 31 GeV/c. |
+
+## 713243_2 — sim_pC (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1,FORCE_SIF=0 --dependency=afterok:713242 --kill-on-invalid-dep=yes --array=0-2 --time=10 --mem=1G slurm/03_simulate.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 1G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:11 (2% of limit) |
+| CPU time | 00:03.933 (36% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:41:01 / 2026-11-28T00:41:08 / 2026-11-28T00:41:19 (queue wait 7 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713243_2.out`, `logs/*_713243_2.err` |
+| Environment / notes | Singularity g4numi_11.4.2.sif. N=1000 stage-06 test chain, FORCE=1, 158 GeV/c. |
+
+## 713244 — analyze (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1,FORCE_SIF=0 --dependency=afterok:713243 --kill-on-invalid-dep=yes slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:04.594 (62% CPU efficiency) |
+| Peak memory (MaxRSS) | 10 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:41:01 / 2026-11-28T00:41:19 / 2026-11-28T00:41:27 (queue wait 18 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713244.out`, `logs/*_713244.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). N=1000 test chain, first run of the new x_F histogram (`xf_N1000.csv`). |
+
+## 713245 — compare (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1,FORCE_SIF=0 --dependency=afterok:713244 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:32 (4% of limit) |
+| CPU time | 00:28.139 (88% CPU efficiency) |
+| Peak memory (MaxRSS) | 3 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:41:01 / 2026-11-28T00:41:27 / 2026-11-28T00:41:59 (queue wait 26 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713245.out`, `logs/*_713245.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). N=1000 test chain; agreement table identical to the committed one apart from date/commit. |
+
+## 713246 — report (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1,FORCE_SIF=0 --dependency=afterok:713245 --kill-on-invalid-dep=yes slurm/06_report.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:02.151 (67% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:41:01 / 2026-11-28T00:41:59 / 2026-11-28T00:42:02 (queue wait 58 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_713246.out`, `logs/*_713246.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). FAILED (bug in my new code): 06_report.py read `n_pi_plus_na49win` from the summary, which 04 did not write yet. Fixed in 04 (count added to summary_<tag>.csv). |
+
+## 713264 — analyze (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000000,N_CHUNKS=1,FORCE=1 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:06.420 (75% CPU efficiency) |
+| Peak memory (MaxRSS) | 60 MiB (3% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:42:16 / 2026-11-28T00:42:17 / 2026-11-28T00:42:25 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713264.out`, `logs/*_713264.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Analyze N=1e6 FORCE=1 (existing ROOT files) with the new x_F histogram; per-bin agreement tables afterwards identical to the committed ones. |
+
+## 713261 — analyze (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1 slurm/04_analyze.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:07 (1% of limit) |
+| CPU time | 00:04.852 (71% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:42:16 / 2026-11-28T00:42:16 / 2026-11-28T00:42:23 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713261.out`, `logs/*_713261.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Rerun of analyze N=1000 FORCE=1 after adding n_pi_<c>_na49win to the summary. |
+
+## 713265 — compare (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000000,N_CHUNKS=1,FORCE=1 --dependency=afterok:713264 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:31 (3% of limit) |
+| CPU time | 00:30.235 (97% CPU efficiency) |
+| Peak memory (MaxRSS) | 202 MiB (10% of request) |
+| Disk read / write (max step) | 89 MiB / 2 MiB |
+| Submitted / started / ended | 2026-11-28T00:42:16 / 2026-11-28T00:42:25 / 2026-11-28T00:42:56 (queue wait 9 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713265.out`, `logs/*_713265.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Compare N=1e6 FORCE=1 (chain 713264-713266). |
+
+## 713266 — report (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000000,N_CHUNKS=1,FORCE=1 --dependency=afterok:713265 --kill-on-invalid-dep=yes slurm/06_report.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:02.278 (40% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:42:16 / 2026-11-28T00:42:56 / 2026-11-28T00:43:01 (queue wait 40 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_713266.out`, `logs/*_713266.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). FAILED (same rel_tol bug as 713263). |
+
+## 713262 — compare (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1 --dependency=afterok:713261 --kill-on-invalid-dep=yes slurm/05_compare.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:15:00 time limit |
+| Wall-clock time | 00:00:34 (4% of limit) |
+| CPU time | 00:28.687 (85% CPU efficiency) |
+| Peak memory (MaxRSS) | 3 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:42:16 / 2026-11-28T00:42:24 / 2026-11-28T00:42:58 (queue wait 8 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713262.out`, `logs/*_713262.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Compare N=1000 FORCE=1 (chain 713261-713263). |
+
+## 713263 — report (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1 --dependency=afterok:713262 --kill-on-invalid-dep=yes slurm/06_report.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:08 (1% of limit) |
+| CPU time | 00:02.187 (25% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:42:16 / 2026-11-28T00:42:58 / 2026-11-28T00:43:06 (queue wait 42 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_713263.out`, `logs/*_713263.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). FAILED (bug): <p_T> cross-check against summary_<tag>.csv used rel_tol 1e-6, but the summary is printed with 6 significant digits. Tolerance set to 1e-5. |
+
+## 713276 — report (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1 slurm/06_report.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:03 (0% of limit) |
+| CPU time | 00:00.804 (33% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:43:21 / 2026-11-28T00:43:21 / 2026-11-28T00:43:24 (queue wait 0 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_713276.out`, `logs/*_713276.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). FAILED (syntax error I introduced in 06_report.py with sed; cancelled/failed at start). report test, REPORT_DIR on scratch. |
+
+## 713277 — report (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000000,N_CHUNKS=1,FORCE=1 slurm/06_report.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:02 (0% of limit) |
+| CPU time | 00:00.804 (50% CPU efficiency) |
+| Peak memory (MaxRSS) | 0 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:43:21 / 2026-11-28T00:43:22 / 2026-11-28T00:43:24 (queue wait 1 s) |
+| State / exit code | FAILED / 1:0 |
+| Logs | `logs/*_713277.out`, `logs/*_713277.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). FAILED (same syntax error as 713276). report test, REPORT_DIR on scratch. |
+
+## 713280 — report (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1 slurm/06_report.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:07 (1% of limit) |
+| CPU time | 00:03.925 (57% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:43:28 / 2026-11-28T00:43:28 / 2026-11-28T00:43:35 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713280.out`, `logs/*_713280.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). First complete report, N=1000. report test, REPORT_DIR on scratch. |
+
+## 713281 — report (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000000,N_CHUNKS=1,FORCE=1 slurm/06_report.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:07 (1% of limit) |
+| CPU time | 00:03.938 (57% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:43:28 / 2026-11-28T00:43:28 / 2026-11-28T00:43:35 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713281.out`, `logs/*_713281.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). First complete report, N=1e6. Captions then reworded (claims made conditional on the numbers), layout fixed. report test, REPORT_DIR on scratch. |
+
+## 713289 — report (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000000,N_CHUNKS=1,FORCE=1 slurm/06_report.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:03.789 (80% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:45:06 / 2026-11-28T00:45:07 / 2026-11-28T00:45:12 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713289.out`, `logs/*_713289.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Report N=1e6 after caption/layout changes. report test, REPORT_DIR on scratch. |
+
+## 713288 — report (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1 slurm/06_report.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:03.713 (80% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:45:06 / 2026-11-28T00:45:06 / 2026-11-28T00:45:11 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713288.out`, `logs/*_713288.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Report N=1000 after caption/layout changes. report test, REPORT_DIR on scratch. |
+
+## 713295 — report (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000000,N_CHUNKS=1,FORCE=1 slurm/06_report.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:03.726 (80% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:45:24 / 2026-11-28T00:45:25 / 2026-11-28T00:45:30 (queue wait 1 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713295.out`, `logs/*_713295.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Report N=1e6 with computed open-issue note; superseded only by a stamp-wrap tweak. report test, REPORT_DIR on scratch. |
+
+## 713294 — report (2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Command | `sbatch --parsable --export=ALL,N_PROTONS=1000,N_CHUNKS=1,FORCE=1 slurm/06_report.slurm` |
+| Working dir / commit | `/sciclone/home/aelangovan/pion_production_pipeline` @ `c764911+dirty` |
+| Cluster / partition / node(s) | bora / batch / bo03 |
+| Node hardware | 20 CPUs, 125.16 GiB RAM, Linux 5.14.0-687.15.1.el9_8.x86_64 |
+| Requested | 1 CPU, 2G memory, no GPU, 00:10:00 time limit |
+| Wall-clock time | 00:00:05 (1% of limit) |
+| CPU time | 00:03.687 (80% CPU efficiency) |
+| Peak memory (MaxRSS) | 1 MiB (0% of request) |
+| Disk read / write (max step) | 0 MiB / 0 MiB |
+| Submitted / started / ended | 2026-11-28T00:45:24 / 2026-11-28T00:45:24 / 2026-11-28T00:45:29 (queue wait 0 s) |
+| State / exit code | COMPLETED / 0:0 |
+| Logs | `logs/*_713294.out`, `logs/*_713294.err` |
+| Environment / notes | Conda env `pion-pipeline` (checked). Report N=1000 with computed open-issue note. report test, REPORT_DIR on scratch. |
