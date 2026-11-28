@@ -31,6 +31,103 @@ download data -> build environment -> simulate (SLURM array) -> analyze -> compa
 - `logs/`: scheduler and workflow logs.
 - `results/`: simulation, analysis, comparison, and report products.
 
+## Requirements
+
+- **Cluster access** with Slurm (`sbatch`, `squeue`, `sacct`). The scripts were
+  developed on W&M's bora cluster (`batch` partition). Compute nodes need internet
+  access for the download stage; bora's do.
+- **Conda via the `miniforge3` module.** Load it with
+  `module load miniforge3; eval $(conda shell.bash hook)`. Never run `conda init`
+  (`documents/AGENTS.md`).
+- **Singularity** (`singularity-ce`; the jobs run `module load singularity` if it
+  is not already on PATH).
+- **The simulation image.** It is built from the `g4numi-11.4.2.tar`
+  docker-archive tarball (2.7 GB, not in git; ask the maintainer for a copy) by
+  `slurm/00_build_sif.slurm`, which takes ~18 min and 8 GiB. `run_pipeline.sh`
+  submits that build automatically when the `.sif` is missing or fails its
+  checksum. Details are in `documents/container.md`.
+
+## Setup
+
+```bash
+git clone https://github.com/ambikaelangovan/pion_production_pipeline.git
+cd pion_production_pipeline
+
+module load miniforge3
+eval $(conda shell.bash hook)
+conda env create -f envs/environment.lock.yml      # creates "pion-pipeline"
+```
+
+Then edit `config/pipeline.env`:
+- `CONTAINER_DIR` is where the tarball lives and where the image is built.
+- `IMAGE_TAR` and `SIF` follow from `CONTAINER_DIR`.
+- `SBATCH_PARTITION` is the Slurm partition for every job.
+
+The Slurm scripts activate `pion-pipeline` themselves, so you do not need to
+activate it before submitting.
+
+## Run the test
+
+From the repository root:
+
+```bash
+N_PROTONS=1000 bash run_pipeline.sh --dry-run   # show the sbatch commands only
+N_PROTONS=1000 bash run_pipeline.sh             # submit the whole chain
+```
+
+`run_pipeline.sh` runs on the login node and does the following:
+- sources `config/pipeline.env` with `set -a`;
+- checks the image against its `.sha256` (~8 s) and submits a build only if the
+  check fails;
+- submits each stage with `--dependency=afterok` on the previous one. A failed
+  stage cancels the rest (`--kill-on-invalid-dep=yes`);
+- prints the job IDs plus a `squeue` and an `sacct` command to follow them.
+
+It warns if the git tree has uncommitted changes, because outputs and benchmark
+entries record the commit.
+
+`N_PROTONS` (default 1000) and `FORCE` (default 0) are passed to every stage.
+`FORCE=1` does the following:
+- rebuilds the image (~18 min);
+- downloads the sources again;
+- re-simulates even if the ROOT files exist.
+
+Stages 02, 04 and 05 always rewrite their outputs. Other settings such as
+`ENERGIES`, `SEED_BASE` and `PHYSICS_LIST` are passed through from the
+environment. The N=1000 chain finished in 1–1.5 min of wall time on an empty queue (fresh-clone tests, jobs 712558–712562 and 712587–712591).
+
+### Stages
+
+| Stage | Script | Inputs | Outputs | Log |
+| --- | --- | --- | --- | --- |
+| 00 build image | `slurm/00_build_sif.slurm` | `IMAGE_TAR` | `SIF`, `SIF.sha256` | `logs/build_sif_<id>.out/.err` |
+| 01 download | `slurm/01_download.slurm` → `scripts/01_download_data.sh` | `config/data_sources.tsv`, `data/raw/checksums.sha256` | `data/raw/*.tar.gz`, `data/raw/extracted/` | `logs/download_<id>.out/.err`, `logs/download_<date>.log` |
+| 02 parse | `slurm/02_parse.slurm` → `scripts/02_parse_data.py` | `data/raw/extracted/` | `data/processed/{na49_158gev,na61_31gev}_pi_{plus,minus}.csv` | `logs/parse_<id>.out/.err` |
+| 03 simulate | `slurm/03_simulate.slurm` (array, one task per momentum) | `SIF`, `ENERGIES`, `N_PROTONS` | `data/sim/p<p>GeV_C_N<N>.root`, `.runinfo.txt` | `logs/sim_<array>_<task>.out/.err` |
+| 04 analyze | `slurm/04_analyze.slurm` → `scripts/04_analyze.py` | `data/sim/*_N<N>.root`, `data/processed/`, NA49 `bin_scheme.eps` | `results/hist/*_N<N>.csv`, `summary_N<N>.csv`, `na49_158gev_bin_edges.csv` | `logs/analyze_<id>.out/.err` |
+| 05 compare | `slurm/05_compare.slurm` → `scripts/05_compare.py` | `results/hist/*_N<N>.csv`, `data/processed/` | `results/figures/*_N<N>.{png,pdf}`, `results/benchmarks/accuracy_test_N<N>.csv` | `logs/compare_<id>.out/.err` |
+
+Every job also queues a `bench_<id>` follow-up job (log `logs/bench_<id>.out`).
+It appends the job's Slurm accounting to `documents/benchmarks.md`.
+
+### What to expect
+
+After the N=1000 run, beyond the logs and the benchmark entries, you should have:
+- **Simulation:** `data/sim/p{31,120,158}GeV_C_N1000.root` (~30 KB each, 13–18
+  inelastic interactions per file) and their `.runinfo.txt`.
+- **Histograms:** 8 histogram CSVs, `summary_N1000.csv` and
+  `na49_158gev_bin_edges.csv` in `results/hist/`.
+- **Figures:** 8 figures in `results/figures/`, each as PNG and PDF:
+  158 GeV/c vs NA49, 31 GeV/c vs NA61 and the 120 GeV/c prediction, for π⁺ and π⁻.
+- **Agreement:** `results/benchmarks/accuracy_test_N1000.csv`.
+
+**N=1000 is a functional test, not a physics result.** With ~15 interactions
+per momentum, most bins are empty and χ²/ndf is meaningless. The figures are
+labelled "functional test, N=1000". The same seeds give the same tree
+contents on every run. The ROOT files are not byte-identical because their
+headers hold a timestamp. Physics results need N of about 10⁷–10⁸
+(`documents/analysis_plan.md`).
+
 ## Download experimental data
 
 ```bash
@@ -92,11 +189,13 @@ sbatch --output=logs/container_info_%j.out \
 Verify an existing image with `sha256sum -c <sif>.sha256`. Software versions,
 checksums, and `g4na49` usage are documented in `documents/container.md`.
 
-## Simulate, analyze and compare
+## Simulate, analyze and compare (stage by stage)
+
+`run_pipeline.sh` runs all of these for you. To run single stages:
 
 ```bash
 sbatch slurm/03_simulate.slurm      # p = 31, 120, 158 GeV/c (ENERGIES are beam momenta)
-sbatch slurm/04_analyze.slurm       # reads data/sim/p<p>GeV_C_N<N>.root, writes results/hist/
+sbatch slurm/04_analyze.slurm       # reads data/sim/p<p>GeV_C_N<N>.root, writes results/hist/*_N<N>.csv
 sbatch --export=ALL,N_PROTONS=100000 slurm/04_analyze.slurm   # analyse a larger run
 sbatch slurm/05_compare.slurm       # figures in results/figures/, agreement table in results/benchmarks/
 ```
@@ -108,8 +207,10 @@ sbatch slurm/05_compare.slurm       # figures in results/figures/, agreement tab
   (p, θ) binning (31 and 120 GeV/c), each with a paper-normalised and an
   absolute value;
 - the NA49 bin edges read from the paper's binning figure;
-- `summary.csv` (event counts, quasi-elastic fraction, Geant4 production cross
-  section).
+- `summary_N<N>.csv` (event counts, quasi-elastic fraction, Geant4 production
+  cross section).
+
+Every histogram name ends in `_N<N>`, so runs with different N don't mix.
 
 `05_compare.slurm` runs `scripts/05_compare.py`, which overlays the simulation on
 the data and writes:
