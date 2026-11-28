@@ -1,0 +1,120 @@
+#!/usr/bin/env bash
+# =============================================================================
+# run_pipeline.sh -- submit every stage of the p+C pion pipeline with one command.
+#
+#   N_PROTONS=1000 bash run_pipeline.sh            # functional test
+#   N_PROTONS=1000 bash run_pipeline.sh --dry-run  # print the sbatch commands only
+#   FORCE=1 bash run_pipeline.sh                   # redo every stage (see below)
+#
+# Stages (each a Slurm job, chained with --dependency=afterok so each starts only
+# after the previous one succeeded; afterok on the simulate array waits for all
+# of its tasks):
+#   00 build SIF  slurm/00_build_sif.slurm  skipped if the .sif exists and its
+#                                           .sha256 verifies (unless FORCE=1)
+#   01 download   slurm/01_download.slurm   arXiv sources + checksum check
+#   02 parse      slurm/02_parse.slurm      data/processed/*.csv
+#   03 simulate   slurm/03_simulate.slurm   array, one task per beam momentum
+#   04 analyze    slurm/04_analyze.slurm    results/hist/*_N<N>.csv
+#   05 compare    slurm/05_compare.slurm    results/figures/, results/benchmarks/
+#
+# Settings (environment): N_PROTONS (default 1000) and FORCE (default 0) are
+# passed to every stage. FORCE=1 rebuilds the image (~18 min, 8G), downloads
+# the sources again and re-simulates; 02, 04 and 05 always rewrite their outputs.
+# Other overrides (ENERGIES, SEED_BASE, PHYSICS_LIST, SBATCH_PARTITION) are passed
+# through as well, because every job is submitted with --export=ALL.
+# A stage that fails cancels the stages after it (--kill-on-invalid-dep=yes).
+# =============================================================================
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")"
+REPO="$(pwd)"
+
+DRY_RUN=0
+for arg in "$@"; do
+    case "${arg}" in
+        --dry-run|-n) DRY_RUN=1 ;;
+        -h|--help) sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        *) echo "Unknown option: ${arg} (use --dry-run or --help)" >&2; exit 2 ;;
+    esac
+done
+
+export N_PROTONS="${N_PROTONS:-1000}"
+export FORCE="${FORCE:-0}"
+[[ "${N_PROTONS}" =~ ^[1-9][0-9]*$ ]] || { echo "ERROR: N_PROTONS must be a positive integer, got '${N_PROTONS}'" >&2; exit 2; }
+[[ "${FORCE}" == 0 || "${FORCE}" == 1 ]] || { echo "ERROR: FORCE must be 0 or 1, got '${FORCE}'" >&2; exit 2; }
+
+# set -a exports everything in pipeline.env, so sbatch sees SBATCH_PARTITION
+set -a
+source config/pipeline.env
+set +a
+
+log() { echo "[$(date '+%H:%M:%S')] $*"; }
+
+# --- checks before submitting ----------------------------------------------------
+command -v sbatch >/dev/null || { echo "ERROR: sbatch not found (run this on the cluster)" >&2; exit 1; }
+if ! git diff --quiet HEAD 2>/dev/null; then
+    echo "WARNING: the git tree has uncommitted changes to tracked files." >&2
+    echo "         Outputs and benchmark entries record the commit as '$(git rev-parse --short HEAD)+dirty'," >&2
+    echo "         so they cannot be traced to an exact version. Commit first for a reproducible run." >&2
+fi
+if [[ -n "${VIRTUAL_ENV:-}" ]]; then
+    echo "NOTE: VIRTUAL_ENV=${VIRTUAL_ENV} is set; jobs inherit it, but every Python stage activates" >&2
+    echo "      pion-pipeline itself and checks 'which python' (documents/AGENTS.md)." >&2
+fi
+mkdir -p logs
+
+log "repo ${REPO} @ $(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
+log "N_PROTONS=${N_PROTONS} FORCE=${FORCE} partition=${SBATCH_PARTITION} dry-run=${DRY_RUN}"
+
+# --- submit helper ---------------------------------------------------------------------
+# submit <stage label> <dependency job id or ""> <script>; sets SUBMITTED_ID
+declare -a JOB_IDS=() JOB_LABELS=()
+fake_id=0
+submit() {
+    local label="$1" dep="$2" script="$3"
+    local cmd=(sbatch --parsable --export=ALL,N_PROTONS="${N_PROTONS}",FORCE="${FORCE}")
+    [[ -n "${dep}" ]] && cmd+=(--dependency="afterok:${dep}" --kill-on-invalid-dep=yes)
+    cmd+=("${script}")
+    if (( DRY_RUN )); then
+        fake_id=$((fake_id + 1))
+        SUBMITTED_ID="<job${fake_id}>"
+        echo "  ${label}: ${cmd[*]}"
+    else
+        SUBMITTED_ID="$("${cmd[@]}")"
+        SUBMITTED_ID="${SUBMITTED_ID%%;*}"      # --parsable may append ";cluster"
+        log "${label}: job ${SUBMITTED_ID}  (${cmd[*]})"
+    fi
+    JOB_IDS+=("${SUBMITTED_ID}"); JOB_LABELS+=("${label}")
+}
+
+(( DRY_RUN )) && echo "Dry run: these sbatch commands would be submitted (job IDs are placeholders):"
+
+# --- 00 build SIF (only if needed) -------------------------------------------------------
+dep=""
+if [[ "${FORCE}" != 1 && -f "${SIF}" && -f "${SIF}.sha256" ]] && sha256sum --check --status "${SIF}.sha256"; then
+    log "00 build SIF: skipped, ${SIF} exists and matches ${SIF}.sha256"
+else
+    [[ "${FORCE}" == 1 ]] && log "00 build SIF: FORCE=1, rebuilding" \
+                          || log "00 build SIF: ${SIF} missing or failed its checksum, building"
+    submit "00 build SIF" "" slurm/00_build_sif.slurm; dep="${SUBMITTED_ID}"
+fi
+
+# --- 01..05 ------------------------------------------------------------------------------
+submit "01 download"  "${dep}"           slurm/01_download.slurm
+submit "02 parse"     "${SUBMITTED_ID}"  slurm/02_parse.slurm
+submit "03 simulate"  "${SUBMITTED_ID}"  slurm/03_simulate.slurm
+submit "04 analyze"   "${SUBMITTED_ID}"  slurm/04_analyze.slurm
+submit "05 compare"   "${SUBMITTED_ID}"  slurm/05_compare.slurm
+
+(( DRY_RUN )) && { echo "Dry run: nothing submitted."; exit 0; }
+
+ids="$(IFS=,; echo "${JOB_IDS[*]}")"
+echo
+echo "Submitted ${#JOB_IDS[@]} stages:"
+for i in "${!JOB_IDS[@]}"; do printf '  %-13s %s\n' "${JOB_LABELS[$i]}" "${JOB_IDS[$i]}"; done
+echo
+echo "Follow them with:"
+echo "  squeue -u \$USER -j ${ids}"
+echo "  sacct -j ${ids} --format=JobID,JobName%14,State,ExitCode,Elapsed,NodeList"
+echo "Logs: logs/<stage>_<jobid>.out|.err (simulate: logs/sim_<jobid>_<task>.out); each job's"
+echo "benchmark entry is appended to documents/benchmarks.md by a bench_<jobid> follow-up job."

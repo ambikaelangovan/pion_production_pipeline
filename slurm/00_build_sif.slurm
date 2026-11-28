@@ -12,8 +12,8 @@
 #                          FORCE=1 sbatch slurm/00_build_sif.slurm   # rebuild
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR}"
-source config/pipeline.env
 source slurm/lib/benchmark_hook.sh   # records this job in documents/benchmarks.md when it ends
+source config/pipeline.env
 
 command -v singularity >/dev/null || module load singularity   # adjust module name if needed
 echo "singularity: $(singularity --version)"

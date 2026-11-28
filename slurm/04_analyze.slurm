@@ -12,13 +12,15 @@
 # 04_analyze.slurm -- Stage 4: g4na49 output -> NA49 / NA61 pion observables
 #
 # Runs scripts/04_analyze.py on data/sim/p{31,120,158}GeV_C_N<N>.root and writes
-# CSV histograms plus summary.csv to results/hist/ (documents/analysis_plan.md).
+# CSV histograms plus summary_N<N>.csv to results/hist/, all named *_N<N>.csv
+# (documents/analysis_plan.md).
 #
 # Usage (from the repo root):
 #   sbatch slurm/04_analyze.slurm                            # N_PROTONS=1000 files
 #   sbatch --export=ALL,N_PROTONS=100000 slurm/04_analyze.slurm
 #
-# Resources are sized for the N=1000 test files; update from sacct for large N.
+# Outputs are always rewritten (FORCE has no effect). Resources are sized for
+# the N=1000 test files; update from sacct for large N.
 # =============================================================================
 set -euo pipefail
 

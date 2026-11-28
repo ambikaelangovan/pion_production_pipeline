@@ -350,13 +350,13 @@ def main() -> int:
                 h = na49_hist(edges, k, sel, k["sqrt_s"], norm, norm_abs)
                 h["value_unit"] = f"{unit_sfx} (GeV^2/c^3)^-1" if p_nom == 120 else "mb/(GeV^2/c^3)"
                 h["value_absolute_unit"] = "mb/(GeV^2/c^3)"
-                write_csv(h, args.out_dir / f"{tag}_na49.csv",
+                write_csv(h, args.out_dir / f"{tag}_na49_N{args.n_protons}.csv",
                           header + [f"E d3sigma/dp3 in NA49 (x_F, p_T) bins, sqrt(s) = {k['sqrt_s']:.4f} GeV"])
             if p_nom in (31, 120):
                 h = na61_hist(data[charge]["na61_31gev"], k, sel, norm, norm_abs)
                 h["value_unit"] = f"{unit_sfx} (GeV/c)^-1" if p_nom == 120 else "mb/(GeV/c)"
                 h["value_absolute_unit"] = "mb/(GeV/c)"
-                write_csv(h, args.out_dir / f"{tag}_na61.csv",
+                write_csv(h, args.out_dir / f"{tag}_na61_N{args.n_protons}.csv",
                           header + ["dsigma/dp in NA61 (p, theta) bins, integrated over theta within each bin"])
         ratio = sigma_g4 / sigma if p_nom in SIGMA_NORM else float("nan")
         summary.append(dict(
@@ -373,12 +373,12 @@ def main() -> int:
             f"pi+={n_pi['plus']} pi-={n_pi['minus']}; max npart={s['max_npart']}")
 
     sm = pd.DataFrame(summary)
-    with (args.out_dir / "summary.csv").open("w") as f:
+    with (args.out_dir / f"summary_N{args.n_protons}.csv").open("w") as f:
         f.write(f"# Stage 04 summary, git {commit}, {today}. qe_fraction = 1 - N_prod/N_int (binomial error); "
                 f"NA61 reference (257.2-229.3)/257.2 at 31 GeV/c (submit.tex:1501,1509). "
                 f"absolute_over_paper = sigma_G4,prod / sigma_norm.\n")
         sm.to_csv(f, index=False, float_format="%.6g")
-    log("wrote results/hist/summary.csv")
+    log(f"wrote results/hist/summary_N{args.n_protons}.csv")
     return 0
 
 

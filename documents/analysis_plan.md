@@ -235,11 +235,11 @@ N_beam ~10⁷–10⁸. Size this from the Week 11 scaling runs.
 
 | File | Contents |
 | --- | --- |
-| `sim_158gev_pi_{plus,minus}_na49.csv` | E d³σ/dp³ in the 264 placed NA49 bins (6 flagged `ok_overlapping`) |
-| `sim_31gev_pi_{plus,minus}_na61.csv` | dσ/dp in that charge's NA61 bins |
-| `sim_120gev_pi_{plus,minus}_na49.csv`, `..._na61.csv` | Both binnings at 120 GeV/c (multiplicity + absolute) |
+| `sim_158gev_pi_{plus,minus}_na49_N<N>.csv` | E d³σ/dp³ in the 264 placed NA49 bins (6 flagged `ok_overlapping`) |
+| `sim_31gev_pi_{plus,minus}_na61_N<N>.csv` | dσ/dp in that charge's NA61 bins |
+| `sim_120gev_pi_{plus,minus}_na49_N<N>.csv`, `..._na61_N<N>.csv` | Both binnings at 120 GeV/c (multiplicity + absolute) |
 | `na49_158gev_bin_edges.csv` | Edges for all 270 NA49 centres, `status` = `ok` or `excluded_shared_box` |
-| `summary.csv` | Per momentum: N_beam, N_int, N_prod, f_QE ± error, NA61 reference f_QE, σ_G4,prod, σ_norm, absolute/paper ratio, pion counts, max `npart`, events with `npart` ≥ 140, interactions outside the target |
+| `summary_N<N>.csv` | Per momentum: N_beam, N_int, N_prod, f_QE ± error, NA61 reference f_QE, σ_G4,prod, σ_norm, absolute/paper ratio, pion counts, max `npart`, events with `npart` ≥ 140, interactions outside the target |
 
 Histogram columns: the bin edges (`xF_low, xF_high, pT_low_GeV_c, pT_high_GeV_c` or
 `theta_low_mrad, theta_high_mrad, p_low_GeV_c, p_high_GeV_c`), `xF, pT_GeV_c` (NA49 table
@@ -257,7 +257,7 @@ One single-CPU job:
 - explicit `--partition=batch`;
 - the benchmark hook right after `cd`;
 - the AGENTS.md Python-env check;
-- `python -I scripts/04_analyze.py --sim-dir data/sim --data-dir data/processed --out-dir results/hist`.
+- `python -I scripts/04_analyze.py --sim-dir data/sim --data-dir data/processed --out-dir results/hist --n-protons <N>`. Every histogram and summary file name ends in `_N<N>`, so runs with different N never overwrite or mix with each other, and stage 05 reads only the files for its own N.
 
 `N_PROTONS` (default 1000) selects which `p<p>GeV_C_N<N>.root` files are read.
 
@@ -277,7 +277,7 @@ One single-CPU job:
   data". **At 120 GeV/c the figures use the absolute (target-thickness) normalisation
   `value_absolute` = 1/(N_beam n L) per pion, because neither paper gives a cross section at
   120 GeV/c.** Its accuracy rests on the Geant4 cross section; the paper-normalised values at
-  31 and 158 GeV/c can be compared with it through `absolute_over_paper` in `summary.csv`.
+  31 and 158 GeV/c can be compared with it through `absolute_over_paper` in `summary_N<N>.csv`.
 - **Agreement** per energy and charge, in `results/benchmarks/accuracy_test_N<N>.csv`:
   χ² = Σ (sim − data)² / (data_stat² + data_syst² + sim_stat²) with ndf = number of bins used
   (no fitted parameters), and the mean sim/data ratio (error std/√n). Only bins where both the

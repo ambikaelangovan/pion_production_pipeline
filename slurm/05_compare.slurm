@@ -18,7 +18,8 @@
 #   sbatch slurm/05_compare.slurm                            # N_PROTONS=1000 histograms
 #   sbatch --export=ALL,N_PROTONS=100000 slurm/05_compare.slurm
 #
-# Resources are sized for the N=1000 test histograms; update from sacct if needed.
+# Outputs are always rewritten (FORCE has no effect). Resources are sized for
+# the N=1000 test histograms; update from sacct if needed.
 # =============================================================================
 set -euo pipefail
 

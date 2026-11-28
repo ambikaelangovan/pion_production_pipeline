@@ -265,7 +265,7 @@ def main() -> int:
 
     for charge, clabel in CHARGES.items():
         # ---- 158 GeV/c vs NA49 ----
-        sim, meta = read_hist(args.hist_dir / f"sim_158gev_pi_{charge}_na49.csv")
+        sim, meta = read_hist(args.hist_dir / f"sim_158gev_pi_{charge}_na49_N{N}.csv")
         check_meta(meta, 158, "158 GeV/c NA49 histogram")
         m = match_na49(sim, pd.read_csv(args.data_dir / f"na49_158gev_pi_{charge}.csv"))
         slices = sorted(m.slice.unique())
@@ -287,7 +287,7 @@ def main() -> int:
                               "sim errors, ignored in chi2; 6 bins excluded (no unique edges)"))
 
         # ---- 31 GeV/c vs NA61 ----
-        sim, meta = read_hist(args.hist_dir / f"sim_31gev_pi_{charge}_na61.csv")
+        sim, meta = read_hist(args.hist_dir / f"sim_31gev_pi_{charge}_na61_N{N}.csv")
         check_meta(meta, 31, "31 GeV/c NA61 histogram")
         m = match_na61(sim, pd.read_csv(args.data_dir / f"na61_31gev_pi_{charge}.csv"))
         slices = sorted(m.slice.unique())
@@ -311,7 +311,7 @@ def main() -> int:
                  r"$E\,d^3\sigma/dp^3$ [mb/(GeV$^2$/c$^3$)]", lambda s: f"$x_F$ = {s:g}"),
                 ("na61", f"na61_31gev_pi_{charge}.csv", r"$p$ [GeV/c]",
                  r"$d\sigma/dp$ [mb/(GeV/c)]", lambda s: f"{s[0]:g}-{s[1]:g} mrad")):
-            sim, meta = read_hist(args.hist_dir / f"sim_120gev_pi_{charge}_{grid_name}.csv")
+            sim, meta = read_hist(args.hist_dir / f"sim_120gev_pi_{charge}_{grid_name}_N{N}.csv")
             check_meta(meta, 120, f"120 GeV/c {grid_name} histogram")
             d = pd.read_csv(args.data_dir / data_file)
             m = match_na49(sim, d) if grid_name == "na49" else match_na61(sim, d)
