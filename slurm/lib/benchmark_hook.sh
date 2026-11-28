@@ -9,7 +9,9 @@
 
 if [[ -n "${SLURM_JOB_ID:-}" && "${NO_BENCHMARK:-0}" != 1 ]]; then
     _bench_commit="$(git -C "${SLURM_SUBMIT_DIR}" rev-parse --short HEAD 2>/dev/null || echo unknown)"
-    if ! git -C "${SLURM_SUBMIT_DIR}" diff --quiet HEAD 2>/dev/null; then
+    # Ignore the pipeline's own records: earlier jobs' entries in benchmarks.md and
+    # files in results/ would otherwise mark every later job of a run "+dirty".
+    if ! git -C "${SLURM_SUBMIT_DIR}" diff --quiet HEAD -- . ':(exclude)documents/benchmarks.md' ':(exclude)results' 2>/dev/null; then
         _bench_commit="${_bench_commit}+dirty"
     fi
     # Array tasks: record by <array>_<task>. SLURM_JOB_ID is the task's raw ID,

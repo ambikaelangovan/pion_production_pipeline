@@ -52,7 +52,9 @@ log() { echo "[$(date '+%H:%M:%S')] $*"; }
 
 # --- checks before submitting ----------------------------------------------------
 command -v sbatch >/dev/null || { echo "ERROR: sbatch not found (run this on the cluster)" >&2; exit 1; }
-if ! git diff --quiet HEAD 2>/dev/null; then
+# benchmarks.md and results/ are written by the pipeline itself and are ignored here,
+# as in the commit stamp of the benchmark hook and of stages 04/05.
+if ! git diff --quiet HEAD -- . ':(exclude)documents/benchmarks.md' ':(exclude)results' 2>/dev/null; then
     echo "WARNING: the git tree has uncommitted changes to tracked files." >&2
     echo "         Outputs and benchmark entries record the commit as '$(git rev-parse --short HEAD)+dirty'," >&2
     echo "         so they cannot be traced to an exact version. Commit first for a reproducible run." >&2
